@@ -52,7 +52,6 @@ nav.main a{text-decoration:none;padding:8px 0}nav.main a.cur{color:var(--gold)}
 <a href="#program">Program</a><a href="#sekal">Hráli jsme</a><a href="#galerie">Galerie</a><a href="#pronajem">Pronájem sálu</a><a href="#krouzek">Dětský kroužek</a><a href="#kontakt">Kontakt</a>
 </nav>
 <button class="burger" id="burger" aria-label="Otevřít menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
-<a class="btn" href="#rezervace">Vstupenky</a>
 </div></header>
 
 <main>
@@ -123,7 +122,7 @@ textarea{height:110px;padding:12px}
 </div>
 
 <div class="wrap duo" style="padding-bottom:clamp(36px,5vw,72px)">
-<div><span class="note">Pronájem</span><h2 style="font-size:32px">Sál a klub pro vaši akci</h2><p style="margin:0;color:var(--ink2)">Svatby, plesy, oslavy i firemní akce. Sál pro 150 hostů u stolů, klub s kuchyní pro 60.</p><a class="btn ghost" href="#pronajem">Volné termíny a ceník</a></div>
+<div><span class="note">Pronájem</span><h2 style="font-size:32px">Sál a klub pro vaši akci</h2><p style="margin:0;color:var(--ink2)">Svatby, plesy, oslavy i firemní akce. Sál pro 150 hostů u stolů, klub s kuchyní pro 30.</p><a class="btn ghost" href="#pronajem">Volné termíny a ceník</a></div>
 <div><span class="note">Pro děti</span><h2 style="font-size:32px">Divadelní kroužek</h2><p style="margin:0;color:var(--ink2)">Každý čtvrtek pro 2.–5. třídu a pro 6.–9. třídu se středoškoláky. Maximálně 15 dětí ve skupině.</p><a class="btn ghost" href="#krouzek">Více o kroužku</a></div>
 </div>
 <div class="wrap" style="padding-block:40px;border-top:1px solid var(--line)">
@@ -148,7 +147,7 @@ textarea{height:110px;padding:12px}
 </style>
 <div class="wrap" style="padding-block:clamp(28px,4vw,56px)">
 <div class="sechead"><h1 style="font-size:clamp(40px,5vw,60px)">Program</h1><a href="#program" class="note" id="ical">Přidat do kalendáře (iCal)</a></div>
-<div class="filters" role="group" aria-label="Filtr"><button aria-pressed="true" data-f="all">Vše</button><button aria-pressed="false" data-f="deti">Pro děti</button><button aria-pressed="false" data-f="dosp">Pro dospělé</button><button aria-pressed="false" data-f="past">Odehráno</button></div>
+<div class="filters"><button id="pastBtn" aria-pressed="false">Odehráno</button></div>
 <div class="prog" id="prog"></div>
 <p class="note">Termín další reprízy představení Je třeba zabít Sekala je v náhledu ukázkový.</p>
 </div>
@@ -288,7 +287,7 @@ textarea{height:110px;padding:12px}
 <div class="wrap" style="padding-block:clamp(28px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(24px,4vw,56px)">
 <div style="display:flex;flex-direction:column;gap:16px">
 <h1 style="font-size:clamp(40px,5vw,60px)">Pronájem sálu a klubu</h1>
-<p style="margin:0;font-size:19px;color:var(--ink2)">Sál s jevištěm pro 200 diváků nebo 150 hostů u stolů, klub s kuchyní a nádobím pro 60 osob. Ozvučení, projektor i světla na přání.</p>
+<p style="margin:0;font-size:19px;color:var(--ink2)">Sál s jevištěm pro 200 diváků nebo 150 hostů u stolů, klub s kuchyní pro 30 osob. Ozvučení, projektor i světla na přání.</p>
 <div class="box"><div class="line" style="display:flex;justify-content:space-between"><span>Svatba místních</span><b>5 000 Kč</b></div><div style="display:flex;justify-content:space-between"><span>Oslava narozenin místních</span><b>5 000 Kč</b></div><div style="display:flex;justify-content:space-between"><span>Ples spolků z obce</span><b>6 000 Kč</b></div><div style="display:flex;justify-content:space-between"><span>Komerční akce</span><b>15 000 Kč</b></div><a href="#pronajem" style="font-size:15px">Celý ceník a smlouva (PDF)</a></div>
 <p style="margin:0">Správce budovy: Ing. Vladimír Jonášek<br><a href="#kontakt">+420 604 296 127</a> · vjonasek@seznam.cz</p>
 </div>
@@ -351,7 +350,7 @@ const shows=[
 $('#homeCards').innerHTML=shows.filter(s=>s.k!=='past').slice(1,4).map(s=>`<article class="card"><div class="poster" style="background:${s.bg}"><b style="font-size:28px">${s.p}</b></div><div class="bd"><span class="dt">${s.d} · ${s.t}</span><h3>${s.title}</h3><span style="font-size:15px;color:var(--ink2)">${s.m}</span><div class="ft"><span></span><a class="btn ghost" style="min-height:44px;padding:0 18px" href="${s.h}">${s.cta}</a></div></div></article>`).join('');
 function prog(f){$('#prog').innerHTML=shows.filter(s=>f==='all'?s.k!=='past':s.k===f).map(s=>`<div class="row${s.k==='past'?' past':''}"><span class="d">${s.d}<small>${s.t}</small></span><span class="p" style="background:${s.bg}">${s.p}</span><span><h3>${s.title}</h3><span class="m">${s.m}</span></span><a class="btn${s.k==='past'||s.cta==='Více'?' ghost':''} act" style="min-height:44px;padding:0 18px" href="${s.h}">${s.cta}</a></div>`).join('')}
 prog('all');
-$$('.filters button').forEach(b=>b.onclick=()=>{$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));prog(b.dataset.f)});
+$('#pastBtn').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);prog(on?'past':'all')};
 const cast=[['Ivan Sekal','Jakub Henzelý'],['Jura Baran','David Langer'],['Páter Flóra','Jaromír Javora'],['Marie','Lenka Murčeková'],['Záprdek','Pavol Fleischmann'],['Lojzek','Adam Janča'],['Starosta','Petr Maštalíř'],['Koukol','Petr Závada'],['Anežka','Karla Zámečníková'],['Včelný','David Zelík'],['Oberva','Pavel Gabrhelík'],['Sehnálek','Luboš Lukašík'],['Sušil','Henrich Řeháček'],['Mladý Oberva','Martin Cuřín'],['Otáhal','Roman Hanáček'],['Hospodský','Lukáš Zámečník'],['Stáza','Renata Hanáčková'],['Smrt','Nikola Sedlářová'],['Ministranti','Tomáš Henzelý, Vojtěch Holcman']];
 const row=([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`;
 let all=false;const dc=()=>{$('#cast').innerHTML=(all?cast:cast.slice(0,8)).map(row).join('');$('#moreCast').textContent=all?'Zobrazit méně':'Zobrazit celé obsazení ('+cast.length+')'};dc();$('#moreCast').onclick=()=>{all=!all;dc()};
@@ -361,7 +360,7 @@ const tog=(list,el,btn,n,lab)=>{let o=false;const d=()=>{$(el).innerHTML=(o?list
 tog(pc,'#pcast','#pMoreCast',8,'Zobrazit celé obsazení');tog(pw,'#pcrew','#pMoreCrew',8,'Zobrazit všechny tvůrce');
 $('#crew').innerHTML=[['Předloha','Jiří Křižan'],['Divadelní adaptace','Martin Františák'],['Režie a scéna','Jan Holcman'],['Pomocná režie','Markéta Bačáková'],['Kostýmy','Veronika Henzelý, Jan Holcman'],['Hudba','David Dominik, Jan Holcman'],['Nápověda','Lukáš Novák']].map(row).join('');
 const partners=[["Obec Hvozdná", "obec-hvozdna", "http://www.hvozdna.cz"], ["IMPROMAT KLIMA", "impromat", "http://www.impromat-klima.cz"], ["H+M Zlín", "ham", "http://www.ham-zlin.cz"], ["OXALIS", "oxalis", "https://www.oxalis.cz"], ["Pekárna VEKA", "", "http://www.firmy.cz/detail/289102-pekarna-veka-zlin-stipa.html"], ["IT-HELP.CZ", "ithelp", "http://www.it-help.cz/"], ["ZOD DELTA Štípa", "zodstipa", "http://www.zodstipa.cz/"], ["Spectra", "spectra", "https://www.spectrachemie.cz/"], ["Jablotron", "jablotron", "https://www.jablotronlt.com/"], ["TRINITAS", "", ""], ["INTERNEXT 2000", "", "https://www.internext.cz/"], ["RS Trnava", "rstrnava", "https://rstrnava.cz/"], ["VABEX", "vabex", "http://strojnisveraky.cz/cz/"], ["FRUNĚK INOX", "frunek", "http://www.frunek.cz/"], ["Stolařství Ivo Juřík", "", ""], ["Herman² studio", "", "http://www.herman2.cz"], ["Z STUDIO", "zstudio", "http://zstudio.cz"], ["IS Reklama", "", "http://www.isreklama.cz/"], ["LIMEX Zlín", "limex", "http://limexzlin.cz"], ["KALINA INDUSTRIES", "kalina", "http://www.kalina.cz"], ["Pilana Group", "", "http://www.pilanagroup.com/"], ["MUDr. Eva Kalabusová", "", "https://www.mudr-kalabusova.cz/"]];
-$('#spons').innerHTML=partners.map(([n,f,u])=>`<a href="${u||'#uvod'}" title="${n}">${f?`<img src="assets/partneri/${f}.png" alt="${n}" loading="lazy">`:`<span>${n}</span>`}</a>`).join('');
+$('#spons').innerHTML=partners.map(([n,f,u])=>`<a href="${u||'#uvod'}" title="${n}"${u?' target="_blank" rel="noopener"':''}>${f?`<img src="assets/partneri/${f}.png" alt="${n}" loading="lazy">`:`<span>${n}</span>`}</a>`).join('');
 $('#people').innerHTML=[['Rezervace vstupenek','Jana Polášková','+420 723 230 621',''],['Pronájem prostor','Ing. Vladimír Jonášek','+420 604 296 127','vjonasek@seznam.cz'],['Předseda','Jakub Henzelý','+420 776 721 361','jakub.henzely@divadlohvozdna.cz'],['Propagace a web','Marek Herman','+420 777 574 679','marek.herman@divadlohvozdna.cz'],['Zájezdy, kostýmy a rekvizity','Veronika Henzelý','+420 777 225 672','info@divadlohvozdna.cz'],['Dětský kroužek','Anna Zelíková','+420 737 776 401','detsky.krouzek@divadlohvozdna.cz']].map(([r,n,t,e])=>`<div class="card"><div class="bd"><span class="note">${r}</span><h3>${n}</h3><span>${t}</span><span style="color:var(--ink2);font-size:15px;overflow-wrap:anywhere">${e}</span></div></div>`).join('');
 $('#albums').innerHTML=[['Je třeba zabít Sekala','2026 · 18 fotek','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-1.webp) center/cover'],['Piráti a Lumie','2026 · 83 fotek','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/pirati-3424.webp) center/cover'],['Osm žen','2025','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/osm-5.webp) center/cover'],['Vyšetřování ztráty třídní knihy','2026 · 6 fotek','#2B3A2A'],['Je naprosto nezbytné','2025 · 3 fotky','#2D2A44'],['Gin Game','2023 · 3 fotky','#3A2E24'],['Kocour v botách','2020 · 25 fotek','#43361A'],['Kupéčko','2020 · 40 fotek','#24363F']].map(([t,m,c])=>`<a class="card" href="#galerie" style="text-decoration:none"><div class="poster" style="aspect-ratio:3/2;border-radius:0;background:${c}"><small></small><b style="font-size:24px">${t}</b></div><div class="bd"><span class="note">${m}</span></div></a>`).join('');
 /* sál */
