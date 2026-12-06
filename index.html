@@ -144,7 +144,7 @@ textarea{height:110px;padding:12px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 .filters button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line2);background:none;color:var(--ink);font:500 15px Inter;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media(max-width:700px){.row{grid-template-columns:84px 1fr;gap:6px 14px}.row>a.blk{grid-row:span 3}.row .p{grid-row:span 3;width:84px;height:104px}.row .d{font-size:18px}.row .act{grid-column:2}}
+@media(max-width:700px){.row{grid-template-columns:104px minmax(0,1fr);grid-template-areas:'p d' 'p t' 'b b';gap:6px 16px;align-items:start;padding:20px 0}.row>:nth-child(1){grid-area:d}.row>:nth-child(2){grid-area:p}.row>:nth-child(3){grid-area:t}.row>:nth-child(4){grid-area:b}.row .p{width:104px;height:130px;font-size:0;padding:0;background-size:cover!important}.row .d{font-size:21px;line-height:1.1;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.row .d small{display:inline;font-size:14px}.row h3{font-size:18px;line-height:1.25;margin-top:2px}.row .m{display:block;font-size:14px;margin-top:4px}.row .act{width:100%;margin-top:10px}.row>span:empty{display:none}}
 </style>
 <div class="wrap" style="padding-block:clamp(28px,4vw,56px)">
 <div class="sechead"><h1 style="font-size:clamp(40px,5vw,60px)">Program</h1><a href="#program" class="note" id="ical">Přidat do kalendáře (iCal)</a></div>
