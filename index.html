@@ -82,8 +82,8 @@ nav.main a{text-decoration:none;padding:8px 0}nav.main a.cur{color:var(--gold)}
 @media(max-width:760px){.news{grid-template-columns:1fr}.news a.it{grid-template-columns:1fr;gap:2px}}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .duo>div{background:var(--card);border-radius:10px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.spons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.spons a{height:66px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;font-weight:500;text-decoration:none;padding:0 8px}
+.spons{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.spons a{height:96px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;text-align:center;color:#CFC8BC;text-decoration:none;padding:12px 16px;opacity:.78;transition:opacity .2s,border-color .2s}.spons a:hover{opacity:1;border-color:var(--line2)}.spons img{max-width:100%;max-height:56px;width:auto;height:auto;display:block}.spons span{font:400 21px/1.05 Fish,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 .field{display:flex;flex-direction:column;gap:6px}.field label{font-size:14px;font-weight:500}
 input[type=email],input[type=text],input[type=tel],input[type=date],select,textarea{height:48px;background:var(--card);border:1px solid var(--line2);border-radius:7px;color:var(--ink);padding:0 13px;font:16px Inter,sans-serif;width:100%}
 textarea{height:110px;padding:12px}
@@ -99,7 +99,7 @@ textarea{height:110px;padding:12px}
 <div><dt>Pro koho</dt><dd>Pro děti<em>od 3 let</em></dd></div>
 <div><dt>Vstupné</dt><dd>150 Kč<em>děti 100 Kč</em></dd></div>
 </dl>
-<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a class="btn" href="#rezervace">Rezervovat místa</a><span style="color:var(--gold);font-weight:500" class="freeTxt">Zbývá 16 volných míst</span></div>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a class="btn" href="#pirati">Rezervovat místa</a><span style="color:var(--gold);font-weight:500" class="freeTxt">Zbývá 16 volných míst</span></div>
 <p class="note" style="margin:0">Délka a věk jsou v náhledu ukázkové.</p>
 </div>
 </div></div>
@@ -125,6 +125,10 @@ textarea{height:110px;padding:12px}
 <div class="wrap duo" style="padding-bottom:clamp(36px,5vw,72px)">
 <div><span class="note">Pronájem</span><h2 style="font-size:32px">Sál a klub pro vaši akci</h2><p style="margin:0;color:var(--ink2)">Svatby, plesy, oslavy i firemní akce. Sál pro 150 hostů u stolů, klub s kuchyní pro 60.</p><a class="btn ghost" href="#pronajem">Volné termíny a ceník</a></div>
 <div><span class="note">Pro děti</span><h2 style="font-size:32px">Divadelní kroužek</h2><p style="margin:0;color:var(--ink2)">Každý čtvrtek pro 2.–5. třídu a pro 6.–9. třídu se středoškoláky. Maximálně 15 dětí ve skupině.</p><a class="btn ghost" href="#krouzek">Více o kroužku</a></div>
+</div>
+<div class="wrap" style="padding-block:40px;border-top:1px solid var(--line)">
+<div class="sechead"><h2 style="font-size:22px;color:var(--ink2)">Podporují nás</h2><a href="#kontakt" style="font-weight:500">Staňte se partnerem divadla</a></div>
+<div class="spons" id="spons"></div>
 </div>
 </section>
 
@@ -189,6 +193,41 @@ textarea{height:110px;padding:12px}
 <button class="btn ghost" id="moreCast" style="align-self:flex-start">Zobrazit celé obsazení</button>
 <h2 style="font-size:34px;margin-top:12px">Tvůrci</h2>
 <div class="crew" id="crew"></div>
+</div></div></div>
+</section>
+
+<!-- DETAIL PIRÁTI -->
+<section class="view" id="v-pirati">
+<style>.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.awards div{background:var(--card);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:4px}.awards b{font:400 22px/1.1 Fish,sans-serif;text-transform:uppercase;color:var(--gold)}</style>
+<div class="wrap" style="padding-block:24px clamp(36px,5vw,72px)">
+<p class="note" style="margin:0 0 20px"><a href="#program" style="color:var(--mute)">Program</a> / Piráti a Lumie</p>
+<div class="det">
+<div class="poster" style="background:url(assets/pirati-3759.webp) 50% center/cover" role="img" aria-label="Kapitán Grogan u kormidla, fotka z inscenace"></div>
+<div style="display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag">Pohádka pro děti</span><span class="tag">Oceněná inscenace</span></div>
+<h1 style="font-size:clamp(42px,5.5vw,72px)">Piráti a Lumie <span style="display:block;font-size:.55em;color:var(--ink2)">Ostrov splněných přání</span></h1>
+<p style="margin:0;font-size:20px;color:var(--ink2)">Vydejte se s odvážnou Morwen a piráty na dobrodružnou plavbu k magickému ostrovu Lumie, kde se prý sny stávají skutečností. Čeká vás napětí, humor i kouzla.</p>
+<div class="box">
+<dl><div><dt>Scénář</dt><dd>Vendula Kořínková</dd></div><div><dt>Režie</dt><dd>Anna Zelíková</dd></div><div><dt>Hudba a texty</dt><dd>Jakub Novotný</dd></div></dl>
+<div><div class="note" style="margin-bottom:4px">Nejbližší termín</div>
+<div class="term"><span class="os" style="color:var(--gold)">ne 6. 12. 2026 · 17:00</span><span>150 Kč / děti 100 Kč</span><a class="btn" href="#rezervace" style="min-height:44px;padding:0 18px">Rezervovat</a></div>
+<p class="note" style="margin:8px 0 0"><span class="freeTxt">Zbývá 16 volných míst</span> · Mikulášské představení · od června 2024 jsme hráli už 13×</p>
+</div>
+<div style="display:flex;gap:18px;flex-wrap:wrap;font-size:15px"><a href="#pirati">Přidat do kalendáře</a><a href="#kontakt">Objednat zájezdové představení</a></div>
+</div>
+<h2 style="font-size:34px;margin-top:12px">Ocenění</h2>
+<div class="awards">
+<div><b>Hanácký divadelní máj 2025</b><span>Cena dětské poroty za nejlepší inscenaci, ceny za kostýmy, scénografii a hudbu</span></div>
+<div><b>Divadelní Fimfárum 2025</b><span>3. místo, cena za scénář, čestná uznání za kostýmy a za roli Morwen</span></div>
+</div>
+<h2 style="font-size:34px;margin-top:12px">Fotky</h2>
+<div class="gal" tabindex="0" aria-label="Fotky z inscenace Piráti a Lumie"><img src="assets/pirati-3588.webp" alt="Pirát s pistolí za pasem, v pozadí kormidlo" loading="lazy"><img src="assets/pirati-3519.webp" alt="Morwen s kordem v modrém světle" loading="lazy"><img src="assets/pirati-3424.webp" alt="Posádka v objetí" loading="lazy"><img src="assets/pirati-3690.webp" alt="Kapitán a Morwen u tajemné skály" loading="lazy"><img src="assets/pirati-3618.webp" alt="Siréna z profilu" loading="lazy"><img src="assets/pirati-3322.webp" alt="Dáma v paruce se zrcátkem" loading="lazy"></div>
+<h2 style="font-size:34px;margin-top:12px">Hrají</h2>
+<div class="crew" id="pcast"></div>
+<button class="btn ghost" id="pMoreCast" style="align-self:flex-start"></button>
+<h2 style="font-size:34px;margin-top:12px">Tvůrci</h2>
+<div class="crew" id="pcrew"></div>
+<button class="btn ghost" id="pMoreCrew" style="align-self:flex-start"></button>
 </div></div></div>
 </section>
 
@@ -288,10 +327,6 @@ footer{background:#080707;border-top:1px solid var(--line)}
 .ft4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;padding-block:44px;font-size:15px;color:var(--ink2)}
 .ft4 div{display:flex;flex-direction:column;gap:4px}.ft4 b{color:var(--ink)}
 </style>
-<div class="wrap" style="padding-block:40px;border-top:1px solid var(--line)">
-<div class="sechead"><h2 style="font-size:22px;color:var(--ink2)">Podporují nás</h2><a href="#kontakt" style="font-weight:500">Staňte se partnerem divadla</a></div>
-<div class="spons" id="spons"></div>
-</div>
 <footer><div class="wrap ft4">
 <div><b class="os" style="font-size:20px;font-weight:500">Divadlo Hvozdná</b><span>Kroužek divadelních ochotníků ve Hvozdné, z. s.</span><span>IČO 66597714</span></div>
 <div><b>Kde nás najdete</b><span>Hlavní 148, 763 10 Hvozdná</span><a href="https://mapy.cz/zakladni?q=Hlavn%C3%AD%20148%20Hvozdn%C3%A1">Mapa a parkování</a></div>
@@ -305,7 +340,7 @@ footer{background:#080707;border-top:1px solid var(--line)}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const shows=[
- {k:'deti',d:'ne 6. 12.',t:'17:00',title:'Piráti a Lumie: Ostrov splněných přání',m:'Mikulášské představení · 150 / děti 100 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/pirati-3588.webp) 70% center/cover',p:'Piráti a Lumie',h:'#rezervace',cta:'Rezervovat',tag:'Dnes'},
+ {k:'deti',d:'ne 6. 12.',t:'17:00',title:'Piráti a Lumie: Ostrov splněných přání',m:'Mikulášské představení · 150 / děti 100 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/pirati-3588.webp) 70% center/cover',p:'Piráti a Lumie',h:'#pirati',cta:'Rezervovat',tag:'Dnes'},
  {k:'deti',d:'ne 13. 12.',t:'14–18 h',title:'Adventní okénko',m:'Svařák, punč a vánoční atmosféra u kašny · vstup volný',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/advent.webp) center 35%/cover',p:'Adventní okénko',h:'#program',cta:'Více',tag:'Advent'},
  {k:'deti',d:'ne 20. 12.',t:'15, 16, 17 h',title:'Vánoce v divadle: O Šípkové Růžence',m:'Pohádka cca 30 min · občerstvení a stanoviště pro děti od 14 h',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/vanoce.webp) 30% center/cover',p:'Vánoce v divadle',h:'#rezervace',cta:'Rezervovat',tag:'Pro děti'},
  {k:'dosp',d:'so 16. 1. 2027',t:'19:00',title:'Je třeba zabít Sekala',m:'Drama · 120 min · od 15 let · 180 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-4.webp) center/cover',p:'Je třeba zabít Sekala',h:'#sekal',cta:'Rezervovat',tag:'Repríza'},
@@ -320,8 +355,13 @@ $$('.filters button').forEach(b=>b.onclick=()=>{$$('.filters button').forEach(x=
 const cast=[['Ivan Sekal','Jakub Henzelý'],['Jura Baran','David Langer'],['Páter Flóra','Jaromír Javora'],['Marie','Lenka Murčeková'],['Záprdek','Pavol Fleischmann'],['Lojzek','Adam Janča'],['Starosta','Petr Maštalíř'],['Koukol','Petr Závada'],['Anežka','Karla Zámečníková'],['Včelný','David Zelík'],['Oberva','Pavel Gabrhelík'],['Sehnálek','Luboš Lukašík'],['Sušil','Henrich Řeháček'],['Mladý Oberva','Martin Cuřín'],['Otáhal','Roman Hanáček'],['Hospodský','Lukáš Zámečník'],['Stáza','Renata Hanáčková'],['Smrt','Nikola Sedlářová'],['Ministranti','Tomáš Henzelý, Vojtěch Holcman']];
 const row=([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`;
 let all=false;const dc=()=>{$('#cast').innerHTML=(all?cast:cast.slice(0,8)).map(row).join('');$('#moreCast').textContent=all?'Zobrazit méně':'Zobrazit celé obsazení ('+cast.length+')'};dc();$('#moreCast').onclick=()=>{all=!all;dc()};
+const pc=[['Morwen','Anna Krajčová'],['Theodor','Vojta Mikulášek'],['Kapitán Grogan','David Zelík'],['Kormidelník pan Smetíčko','Pavol Fleischmann'],['Admirál Hyn / Pirát','Jakub Henzelý'],['Valerie / Tanečnice','Alžběta Blahová'],['Obchodník Ploutev','Pavel Gabrhelík'],['Hostinská Greta','Kateřina Novotná'],['Společnice Sára','Kateřina Sýkorová'],['Námořník Horác / Pirát Rudolf','Martin Cuřín'],['Námořník Ignác / Pirát Arnošt','David Julina'],['Sirény','Alžběta Zelíková, Nikola Sedlářová, Zuzana Jonášková'],['Voják Otto','Roman Hanáček'],['Cizinec / Voják','František Holeňák'],['Sirénky','Alžběta Blahová, Kateřina Sýkorová, Kateřina Novotná']];
+const pw=[['Scénář','Vendula Kořínková'],['Režie','Anna Zelíková'],['Pomocná režie','Markéta Bačáková'],['Hudba a texty','Jakub Novotný'],['Choreografie','Anna Zelíková, Nikola Sedlářová, Lukáš Zámečník'],['Kostýmy – návrhy','Kateřina Novotná, Anna Zelíková'],['Kostýmy – výroba','Kateřina Novotná, Martina Novotná, Radka Jehličková, Alžběta Zelíková'],['Scénografie','Kateřina Novotná, Markéta Bačáková, Anna Zelíková, Josef Murček'],['Světla a zvuk','Marek Herman, Pavel Maštalíř'],['Šermířský kurz','Petr „Hrabje“ Mertlík (Nuntius Regis)'],['Účesy','Nikola Sedlářová'],['Líčení','Anna Krajčová, Jana Krajčová, Alžběta Zelíková, Nikola Sedlářová, Petra Javorová'],['Nahrávky zvuků','Michal Stolička'],['Nahrávací studio','Martin Kožucharov'],['Plakát','Kateřina Novotná'],['Fotky na plakát','Pavel Maštalíř'],['Foto dokumentace','Adam Lokša'],['Catering a zázemí','Josef Bačák, Roman Hanáček']];
+const tog=(list,el,btn,n,lab)=>{let o=false;const d=()=>{$(el).innerHTML=(o?list:list.slice(0,n)).map(row).join('');$(btn).textContent=o?'Zobrazit méně':lab+' ('+list.length+')'};d();$(btn).onclick=()=>{o=!o;d()}};
+tog(pc,'#pcast','#pMoreCast',8,'Zobrazit celé obsazení');tog(pw,'#pcrew','#pMoreCrew',8,'Zobrazit všechny tvůrce');
 $('#crew').innerHTML=[['Předloha','Jiří Křižan'],['Divadelní adaptace','Martin Františák'],['Režie a scéna','Jan Holcman'],['Pomocná režie','Markéta Bačáková'],['Kostýmy','Veronika Henzelý, Jan Holcman'],['Hudba','David Dominik, Jan Holcman'],['Nápověda','Lukáš Novák']].map(row).join('');
-$('#spons').innerHTML=['Obec Hvozdná','OXALIS','Jablotron','Pekárna VEKA','Pilana Group','TRINITAS','IMPROMAT KLIMA','Spectra','VABEX','Herman² studio','IS Reklama','KALINA INDUSTRIES'].map(n=>`<a href="#kontakt">${n}</a>`).join('');
+const partners=[["Obec Hvozdná", "obec-hvozdna", "http://www.hvozdna.cz"], ["IMPROMAT KLIMA", "impromat", "http://www.impromat-klima.cz"], ["H+M Zlín", "ham", "http://www.ham-zlin.cz"], ["OXALIS", "oxalis", "https://www.oxalis.cz"], ["Pekárna VEKA", "", "http://www.firmy.cz/detail/289102-pekarna-veka-zlin-stipa.html"], ["IT-HELP.CZ", "ithelp", "http://www.it-help.cz/"], ["ZOD DELTA Štípa", "zodstipa", "http://www.zodstipa.cz/"], ["Spectra", "spectra", "https://www.spectrachemie.cz/"], ["Jablotron", "jablotron", "https://www.jablotronlt.com/"], ["TRINITAS", "", ""], ["INTERNEXT 2000", "", "https://www.internext.cz/"], ["RS Trnava", "rstrnava", "https://rstrnava.cz/"], ["VABEX", "vabex", "http://strojnisveraky.cz/cz/"], ["FRUNĚK INOX", "frunek", "http://www.frunek.cz/"], ["Stolařství Ivo Juřík", "", ""], ["Herman² studio", "", "http://www.herman2.cz"], ["Z STUDIO", "zstudio", "http://zstudio.cz"], ["IS Reklama", "", "http://www.isreklama.cz/"], ["LIMEX Zlín", "limex", "http://limexzlin.cz"], ["KALINA INDUSTRIES", "kalina", "http://www.kalina.cz"], ["Pilana Group", "", "http://www.pilanagroup.com/"], ["MUDr. Eva Kalabusová", "", "https://www.mudr-kalabusova.cz/"]];
+$('#spons').innerHTML=partners.map(([n,f,u])=>`<a href="${u||'#uvod'}" title="${n}">${f?`<img src="assets/partneri/${f}.png" alt="${n}" loading="lazy">`:`<span>${n}</span>`}</a>`).join('');
 $('#people').innerHTML=[['Rezervace vstupenek','Jana Polášková','+420 723 230 621',''],['Pronájem prostor','Ing. Vladimír Jonášek','+420 604 296 127','vjonasek@seznam.cz'],['Předseda','Jakub Henzelý','+420 776 721 361','jakub.henzely@divadlohvozdna.cz'],['Propagace a web','Marek Herman','+420 777 574 679','marek.herman@divadlohvozdna.cz'],['Zájezdy, kostýmy a rekvizity','Veronika Henzelý','+420 777 225 672','info@divadlohvozdna.cz'],['Dětský kroužek','Anna Zelíková','+420 737 776 401','detsky.krouzek@divadlohvozdna.cz']].map(([r,n,t,e])=>`<div class="card"><div class="bd"><span class="note">${r}</span><h3>${n}</h3><span>${t}</span><span style="color:var(--ink2);font-size:15px;overflow-wrap:anywhere">${e}</span></div></div>`).join('');
 $('#albums').innerHTML=[['Je třeba zabít Sekala','2026 · 18 fotek','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-1.webp) center/cover'],['Piráti a Lumie','2026 · 83 fotek','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/pirati-3424.webp) center/cover'],['Osm žen','2025','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/osm-5.webp) center/cover'],['Vyšetřování ztráty třídní knihy','2026 · 6 fotek','#2B3A2A'],['Je naprosto nezbytné','2025 · 3 fotky','#2D2A44'],['Gin Game','2023 · 3 fotky','#3A2E24'],['Kocour v botách','2020 · 25 fotek','#43361A'],['Kupéčko','2020 · 40 fotek','#24363F']].map(([t,m,c])=>`<a class="card" href="#galerie" style="text-decoration:none"><div class="poster" style="aspect-ratio:3/2;border-radius:0;background:${c}"><small></small><b style="font-size:24px">${t}</b></div><div class="bd"><span class="note">${m}</span></div></a>`).join('');
 /* sál */
@@ -349,7 +389,7 @@ function freeSetRemove(){sel.forEach(id=>freeSet.delete(id))}
 $('#nl').onsubmit=e=>{e.preventDefault();$('#nlok').hidden=false};
 $('#pf').onsubmit=e=>{e.preventDefault();$('#pok').hidden=false};
 /* router */
-const views=['uvod','program','sekal','rezervace','pronajem','kontakt','krouzek','galerie'];
+const views=['uvod','program','sekal','pirati','rezervace','pronajem','kontakt','krouzek','galerie'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'uvod';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav.main a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+v));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();draw();
 $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
