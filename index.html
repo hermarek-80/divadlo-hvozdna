@@ -72,7 +72,7 @@ nav.main a{text-decoration:none;padding:8px 0}nav.main a.cur{color:var(--gold)}
 .sechead h2{font-size:clamp(32px,4vw,46px)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
 .card{background:var(--card);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.card .poster{aspect-ratio:3/2;border-radius:0}
+.card .poster{aspect-ratio:3/2;border-radius:0;justify-content:flex-end}
 .card .bd{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card .dt{font:400 24px Fish,sans-serif;color:var(--gold)}.card h3{font:500 19px/1.3 Inter,sans-serif;text-transform:none}
 .card .ft{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -313,7 +313,7 @@ const shows=[
  {k:'past',d:'so 21. 11.',t:'19:00',title:'Je třeba zabít Sekala',m:'Premiéra',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-14.webp) center 30%/cover',p:'Je třeba zabít Sekala',h:'#sekal',cta:'Detail'},
  {k:'past',d:'pá 20. 11.',t:'',title:'Osm žen',m:'Zájezd · KD Vésky',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/osm-1.webp) 70% center/cover',p:'Osm žen',h:'#program',cta:'Detail'},
  {k:'past',d:'so 14. 11.',t:'15:00',title:'Kocour v botách',m:'Derniéra',bg:'#43361A',p:'Kocour v botách',h:'#program',cta:'Detail'}];
-$('#homeCards').innerHTML=shows.filter(s=>s.k!=='past').slice(1,4).map(s=>`<article class="card"><div class="poster" style="background:${s.bg}"><span class="tag" style="align-self:flex-start;background:var(--bg);border-color:var(--bg);color:var(--ink)">${s.tag}</span><b style="font-size:28px">${s.p}</b></div><div class="bd"><span class="dt">${s.d} · ${s.t}</span><h3>${s.title}</h3><span style="font-size:15px;color:var(--ink2)">${s.m}</span><div class="ft"><span></span><a class="btn ghost" style="min-height:44px;padding:0 18px" href="${s.h}">${s.cta}</a></div></div></article>`).join('');
+$('#homeCards').innerHTML=shows.filter(s=>s.k!=='past').slice(1,4).map(s=>`<article class="card"><div class="poster" style="background:${s.bg}"><b style="font-size:28px">${s.p}</b></div><div class="bd"><span class="dt">${s.d} · ${s.t}</span><h3>${s.title}</h3><span style="font-size:15px;color:var(--ink2)">${s.m}</span><div class="ft"><span></span><a class="btn ghost" style="min-height:44px;padding:0 18px" href="${s.h}">${s.cta}</a></div></div></article>`).join('');
 function prog(f){$('#prog').innerHTML=shows.filter(s=>f==='all'?s.k!=='past':s.k===f).map(s=>`<div class="row${s.k==='past'?' past':''}"><span class="d">${s.d}<small>${s.t}</small></span><span class="p" style="background:${s.bg}">${s.p}</span><span><h3>${s.title}</h3><span class="m">${s.m}</span></span><a class="btn${s.k==='past'||s.cta==='Více'?' ghost':''} act" style="min-height:44px;padding:0 18px" href="${s.h}">${s.cta}</a></div>`).join('')}
 prog('all');
 $$('.filters button').forEach(b=>b.onclick=()=>{$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));prog(b.dataset.f)});
