@@ -176,6 +176,7 @@ textarea{height:110px;padding:12px}
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .photos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block;background:#2A2420}
 .photos img:first-child{grid-column:span 2;grid-row:span 2;height:100%;aspect-ratio:auto}
+@media(max-width:1180px){.dmain .crew{grid-template-columns:1fr}}
 @media(max-width:860px){.dbody{grid-template-columns:1fr}.dside{position:static}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.dhero{background-size:auto 460px;background-position:var(--mpos,center) top;min-height:0}.dhero::before{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) calc(100% - 460px),rgba(14,13,12,.5) calc(100% - 260px),rgba(14,13,12,0) calc(100% - 150px)),linear-gradient(180deg,rgba(14,13,12,.5),rgba(14,13,12,0) 90px)}.dhero .wrap{padding-top:330px}.crew{grid-template-columns:1fr}}
 </style>
@@ -208,7 +209,7 @@ textarea{height:110px;padding:12px}
 <div class="wrap"><div class="in">
 <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag">Pohádka pro děti</span><span class="tag">Oceněná inscenace</span></div>
 <h1>Piráti a Lumie <span>Ostrov splněných přání</span></h1>
-<p class="lead">Vydejte se s odvážnou Morwen a piráty na dobrodružnou plavbu k magickému ostrovu Lumie, kde se prý sny stávají skutečností. Čeká vás napětí, humor i kouzla.</p>
+<p class="lead">Vydejte se s odvážnou Morwen a piráty na dobrodružnou plavbu k magickému ostrovu Lumie, kde se prý sny stávají skutečností. Dokáže toto místo obklopené tajemstvím a nebezpečím pomoct Morwen najít, co hledá? Přijďte se podívat na napínavý příběh plný legrace, nebezpečí a kouzla od scénáristky Venduly Kořínkové a režisérky Anny Zelíkové.</p>
 </div></div></div>
 <div class="wrap dbody">
 <aside class="dside"><div class="box"><dl><div><dt>Žánr</dt><dd>Pohádka pro děti</dd></div><div><dt>Vstupné</dt><dd>150 Kč<br><span style="font-weight:400;color:var(--ink2)">děti 100 Kč</span></dd></div></dl>
