@@ -149,7 +149,6 @@ textarea{height:110px;padding:12px}
 <div class="sechead"><h1 style="font-size:clamp(40px,5vw,60px)">Program</h1><a href="#program" class="note" id="ical">Přidat do kalendáře (iCal)</a></div>
 <div class="filters"><button id="pastBtn" aria-pressed="false">Odehráno</button></div>
 <div class="prog" id="prog"></div>
-<p class="note">Termín další reprízy představení Je třeba zabít Sekala je v náhledu ukázkový.</p>
 </div>
 </section>
 
@@ -193,8 +192,7 @@ textarea{height:110px;padding:12px}
 <div class="wrap dbody">
 <aside class="dside"><div class="box"><dl><div><dt>Délka</dt><dd>120 min s přestávkou</dd></div><div><dt>Věk</dt><dd>Od 15 let</dd></div><div><dt>Žánr</dt><dd>Drama</dd></div><div><dt>Premiéra</dt><dd>21. 11. 2026</dd></div></dl>
 <div><div class="note">Nejbližší termín · 2. repríza</div>
-<div class="term"><span class="os" style="color:var(--gold)">so 16. 1. 2027 · 19:00</span><span>180 Kč</span><a class="btn" href="#rezervace" style="width:100%">Rezervovat místa</a></div>
-<p class="note" style="margin:6px 0 0">Termín další reprízy je v náhledu ukázkový.</p></div>
+<div class="term"><span class="os" style="color:var(--gold)">pá 8. 1. 2027 · 19:00</span><span>180 Kč</span><a class="btn" href="#rezervace" style="width:100%">Rezervovat místa</a></div></div>
 <div class="hist"><div class="hh">Hráli jsme</div><ol id="h-sekal"></ol></div>
 <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:15px"><a href="#sekal">Přidat do kalendáře</a><a href="#kontakt">Objednat zájezd</a></div></div></aside>
 <div class="dmain">
@@ -340,7 +338,7 @@ const shows=[
  {k:'deti',d:'ne 6. 12.',t:'17:00',title:'Piráti a Lumie: Ostrov splněných přání',m:'Mikulášské představení · 150 / děti 100 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/pirati-3588.webp) 70% center/cover',p:'Piráti a Lumie',h:'#pirati',cta:'Rezervovat',tag:'Dnes'},
  {k:'deti',d:'ne 13. 12.',t:'14–18 h',title:'Adventní okénko',m:'Svařák, punč a vánoční atmosféra u kašny · vstup volný',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/advent.webp) center 35%/cover',p:'Adventní okénko',h:'#program',cta:'Více',tag:'Advent'},
  {k:'deti',d:'ne 20. 12.',t:'15, 16, 17 h',title:'Vánoce v divadle: O Šípkové Růžence',m:'Pohádka cca 30 min · občerstvení a stanoviště pro děti od 14 h',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/vanoce.webp) 30% center/cover',p:'Vánoce v divadle',h:'#rezervace',cta:'Rezervovat',tag:'Pro děti'},
- {k:'dosp',d:'so 16. 1. 2027',t:'19:00',title:'Je třeba zabít Sekala',m:'Drama · 120 min · od 15 let · 180 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-4.webp) center/cover',p:'Je třeba zabít Sekala',h:'#sekal',cta:'Rezervovat',tag:'Repríza'},
+ {k:'dosp',d:'pá 8. 1. 2027',t:'19:00',title:'Je třeba zabít Sekala',m:'Drama · 120 min · od 15 let · 180 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-4.webp) center/cover',p:'Je třeba zabít Sekala',h:'#sekal',cta:'Rezervovat',tag:'Repríza'},
  {k:'past',d:'pá 27. 11.',t:'19:00',title:'Je třeba zabít Sekala',m:'1. repríza',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-14.webp) center 30%/cover',p:'Je třeba zabít Sekala',h:'#sekal',cta:'Detail'},
  {k:'past',d:'so 21. 11.',t:'19:00',title:'Je třeba zabít Sekala',m:'Premiéra',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-14.webp) center 30%/cover',p:'Je třeba zabít Sekala',h:'#sekal',cta:'Detail'},
  {k:'past',d:'pá 20. 11.',t:'',title:'Osm žen',m:'Zájezd · KD Vésky',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/osm-1.webp) 70% center/cover',p:'Osm žen',h:'#program',cta:'Detail'},
