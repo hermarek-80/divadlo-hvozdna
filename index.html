@@ -105,7 +105,7 @@ textarea{height:110px;padding:12px}
 <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag hot">Hrajeme naposledy</span><span class="tag">ne 27. 12. 2026 · 19:00</span></div>
 <h1>Šťovík, pečené brambory</h1>
 <p style="margin:0;font-size:19px;color:var(--ink2);max-width:36em">3 rozhodčí, 2 poločasy, 1 píšťalka. Hořká komedie maďarského autora Zoltána Egréssyho naposledy na jevišti ve Hvozdné.</p>
-<dl class="facts"><div><dt>Kdy</dt><dd>ne 27. 12. 2026<em>19:00</em></dd></div><div><dt>Žánr</dt><dd>Hořká komedie</dd></div><div><dt>Pro koho</dt><dd>Pro dospělé</dd></div><div><dt>Vstupné</dt><dd>180 Kč</dd></div></dl>
+<dl class="facts"><div><dt>Kdy</dt><dd>ne 27. 12. 2026<em>19:00</em></dd></div><div><dt>Žánr</dt><dd>Hořká komedie</dd></div><div><dt>Pro koho</dt><dd>Pro dospělé</dd></div><div><dt>Vstupné</dt><dd>200 Kč</dd></div></dl>
 <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a class="btn" href="#rezervace-stovik">Rezervovat místa</a><a class="btn ghost" href="#h-stovik-pecene-brambory">O představení</a></div>
 </div>
 </div></div>
@@ -114,7 +114,7 @@ textarea{height:110px;padding:12px}
 <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag hot">Repríza v lednu</span><span class="tag">pá 8. 1. 2027 · 19:00</span></div>
 <h1>Je třeba zabít Sekala</h1>
 <p style="margin:0;font-size:19px;color:var(--ink2);max-width:36em">Syrové drama z hanácké dědiny z doby německé okupace. Moravský western o nesnášenlivosti, vině a touze po pomstě, jdoucí za jistých okolností na ostří nože.</p>
-<dl class="facts"><div><dt>Kdy</dt><dd>pá 8. 1. 2027<em>19:00</em></dd></div><div><dt>Délka</dt><dd>120 min<em>s přestávkou</em></dd></div><div><dt>Pro koho</dt><dd>Od 15 let</dd></div><div><dt>Vstupné</dt><dd>180 Kč</dd></div></dl>
+<dl class="facts"><div><dt>Kdy</dt><dd>pá 8. 1. 2027<em>19:00</em></dd></div><div><dt>Délka</dt><dd>120 min<em>s přestávkou</em></dd></div><div><dt>Pro koho</dt><dd>Od 15 let</dd></div><div><dt>Vstupné</dt><dd>200 Kč</dd></div></dl>
 <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a class="btn" href="#rezervace-sekal">Rezervovat místa</a><a class="btn ghost" href="#sekal">O představení</a></div>
 </div>
 </div></div>
@@ -228,7 +228,7 @@ textarea{height:110px;padding:12px}
 <div class="wrap dbody">
 <aside class="dside"><div class="box"><dl><div><dt>Délka</dt><dd>120 min s přestávkou</dd></div><div><dt>Věk</dt><dd>Od 15 let</dd></div><div><dt>Žánr</dt><dd>Drama</dd></div><div><dt>Premiéra</dt><dd>21. 11. 2026</dd></div></dl>
 <div><div class="note">Nejbližší termín · 2. repríza</div>
-<div class="term"><span class="os" style="color:var(--gold)">pá 8. 1. 2027 · 19:00</span><span>180 Kč</span><a class="btn" href="#rezervace-sekal" style="width:100%">Rezervovat místa</a></div></div>
+<div class="term"><span class="os" style="color:var(--gold)">pá 8. 1. 2027 · 19:00</span><span>200 Kč</span><a class="btn" href="#rezervace-sekal" style="width:100%">Rezervovat místa</a></div></div>
 <div class="hist"><div class="hh">Hráli jsme</div><ol id="h-sekal"></ol></div>
 <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:15px"><a href="#sekal">Přidat do kalendáře</a><a href="#kontakt">Objednat zájezd</a></div></div></aside>
 <div class="dmain">
@@ -405,9 +405,9 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const shows=[
   {k:'deti',d:'ne 13. 12.',t:'14–18 h',title:'Adventní okénko',m:'Svařák, punč a vánoční atmosféra u kašny · vstup volný',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/advent.webp) center 35%/cover',p:'Adventní okénko',h:'',cta:'',tag:'Advent'},
  {k:'deti',d:'ne 20. 12.',t:'15, 16, 17 h',title:'Vánoce v divadle: O Šípkové Růžence',m:'Pohádka cca 30 min · občerstvení a stanoviště pro děti od 14 h',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/vanoce.webp) 30% center/cover',p:'Vánoce v divadle',h:'',cta:'',tag:'Pro děti'},
- {k:'dosp',d:'ne 27. 12.',t:'19:00',title:'Šťovík, pečené brambory',m:'Hořká komedie · hrajeme naposledy · 180 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/h/stovik-pecene-brambory/stovik-019.webp) 65% center/cover',p:'Šťovík, pečené brambory',h:'#rezervace-stovik',cta:'Rezervovat',tag:'Derniéra'},
- {k:'dosp',d:'pá 8. 1. 2027',t:'19:00',title:'Je třeba zabít Sekala',m:'Drama · 120 min · od 15 let · 180 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-4.webp) center/cover',p:'Je třeba zabít Sekala',h:'#sekal',cta:'Rezervovat',tag:'Repríza'},
- {k:'dosp',d:'pá 15. 1. 2027',t:'19:00',title:'Osm žen',m:'Detektivní komedie · 180 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/osm-1.webp) 70% center/cover',p:'Osm žen',h:'#rezervace-osm',cta:'Rezervovat',tag:'Repríza'},
+ {k:'dosp',d:'ne 27. 12.',t:'19:00',title:'Šťovík, pečené brambory',m:'Hořká komedie · hrajeme naposledy · 200 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/h/stovik-pecene-brambory/stovik-019.webp) 65% center/cover',p:'Šťovík, pečené brambory',h:'#rezervace-stovik',cta:'Rezervovat',tag:'Derniéra'},
+ {k:'dosp',d:'pá 8. 1. 2027',t:'19:00',title:'Je třeba zabít Sekala',m:'Drama · 120 min · od 15 let · 200 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-4.webp) center/cover',p:'Je třeba zabít Sekala',h:'#sekal',cta:'Rezervovat',tag:'Repríza'},
+ {k:'dosp',d:'pá 15. 1. 2027',t:'19:00',title:'Osm žen',m:'Detektivní komedie · 200 Kč',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/osm-1.webp) 70% center/cover',p:'Osm žen',h:'#rezervace-osm',cta:'Rezervovat',tag:'Repríza'},
  {k:'past',d:'ne 6. 12.',t:'17:00',title:'Piráti a Lumie: Ostrov splněných přání',m:'Mikulášské představení · 13. repríza',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/pirati-3588.webp) 70% center/cover',p:'Piráti a Lumie',h:'#pirati',cta:'Detail'},
  {k:'past',d:'pá 27. 11.',t:'19:00',title:'Je třeba zabít Sekala',m:'1. repríza',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-14.webp) center 30%/cover',p:'Je třeba zabít Sekala',h:'#sekal',cta:'Detail'},
  {k:'past',d:'so 21. 11.',t:'19:00',title:'Je třeba zabít Sekala',m:'Premiéra',bg:'linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-14.webp) center 30%/cover',p:'Je třeba zabít Sekala',h:'#sekal',cta:'Detail'},
@@ -447,7 +447,7 @@ function renderHD(slug){const inRep=REP.find(x=>x.s===slug);const h=inRep||HR.fi
  const more=h.lead.slice(1);
  const row=([a,c])=>`<div>${a?`<span>${esc(a)}</span>`:''}<b${a?'':' style="text-align:left"'}>${esc(c)}</b></div>`;
  $('#hdMain').innerHTML=(more.length?`<div><h2>O představení</h2>${more.map(p=>`<p style="margin:0 0 12px;color:var(--ink2)">${esc(p)}</p>`).join('')}</div>`:'')+(h.cast.length?`<div><h2>Hráli</h2><div class="crew">${h.cast.map(row).join('')}</div></div>`:'')+(h.crew.length?`<div><h2>Tvůrci</h2><div class="crew">${h.crew.map(row).join('')}</div></div>`:'');
- $('#hdBox').innerHTML=`<dl>${h.prem?`<div><dt>Premiéra</dt><dd>${h.prem}</dd></div>`:(h.y?`<div><dt>Rok</dt><dd>${h.y}</dd></div>`:'')}${h.rep!=null?`<div><dt>Počet repríz</dt><dd>${h.rep}</dd></div>`:''}${h.last&&!inRep?`<div><dt>Derniéra</dt><dd>${h.last}</dd></div>`:''}${h.last&&inRep?`<div><dt>Naposledy</dt><dd>${h.last}</dd></div>`:''}${Object.entries(h.meta).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>Fotek</dt><dd>${h.ph.length}</dd></div></dl>${inRep&&NEXT[h.s]?`<div class="term"><span class="os" style="color:var(--gold)">${NEXT[h.s][0]}</span><span>180 Kč</span><a class="btn" href="${NEXT[h.s][1]}" style="width:100%">Rezervovat místa</a></div>`:''}${inRep?'<a class="btn ghost" href="#program" style="width:100%">Termíny v programu</a><a href="#repertoar" style="font-size:15px">Celý repertoár</a>':'<a class="btn ghost" href="#archiv" style="width:100%">Archiv inscenací</a>'}`;
+ $('#hdBox').innerHTML=`<dl>${h.prem?`<div><dt>Premiéra</dt><dd>${h.prem}</dd></div>`:(h.y?`<div><dt>Rok</dt><dd>${h.y}</dd></div>`:'')}${h.rep!=null?`<div><dt>Počet repríz</dt><dd>${h.rep}</dd></div>`:''}${h.last&&!inRep?`<div><dt>Derniéra</dt><dd>${h.last}</dd></div>`:''}${h.last&&inRep?`<div><dt>Naposledy</dt><dd>${h.last}</dd></div>`:''}${Object.entries(h.meta).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>Fotek</dt><dd>${h.ph.length}</dd></div></dl>${inRep&&NEXT[h.s]?`<div class="term"><span class="os" style="color:var(--gold)">${NEXT[h.s][0]}</span><span>200 Kč</span><a class="btn" href="${NEXT[h.s][1]}" style="width:100%">Rezervovat místa</a></div>`:''}${inRep?'<a class="btn ghost" href="#program" style="width:100%">Termíny v programu</a><a href="#repertoar" style="font-size:15px">Celý repertoár</a>':'<a class="btn ghost" href="#archiv" style="width:100%">Archiv inscenací</a>'}`;
  $('#hdPhWrap').hidden=!h.ph.length;
  $('#hdPhotos').innerHTML=h.ph.map((f,i)=>`<button class="ph" type="button" data-full="${hImg(h,f)}" aria-label="Zvětšit fotku ${i+1} z ${h.ph.length}"><img src="${hImg(h,f)}" alt="${esc(h.t)}, fotka ${i+1}" loading="lazy"></button>`).join('');
  return true}
@@ -466,7 +466,7 @@ const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 const freeSet=new Set(['III-10','IV-4','V-11','V-12','V-13','VII-10','VIII-4','VIII-13','IX-10','IX-11','XI-1','XI-2','XI-11','XI-12','XII-12','XII-13']);
 let sel=[],kids=0;
 const seatBtn=(id,n)=>{const free=freeSet.has(id),on=sel.includes(id);return `<button type="button" class="st${free?'':' x'}${on?' on':''}${n===8?' gap':''}" data-id="${id}" ${free?'':'disabled'} aria-label="Řada ${id.split('-')[0]}, místo ${n}${free?(on?', vybráno':', volné'):', obsazeno'}" aria-pressed="${on}">${free?n:''}</button>`};
-const RZ={pirati:{t:'Piráti a Lumie',w:'ne 6. 12. 2026 · 17:00',na:'Piráty a Lumii v neděli 6. 12. v 17:00',p:150,k:100},sekal:{t:'Je třeba zabít Sekala',w:'pá 8. 1. 2027 · 19:00',na:'Je třeba zabít Sekala v pátek 8. 1. v 19:00',p:180,k:0},stovik:{t:'Šťovík, pečené brambory',w:'ne 27. 12. 2026 · 19:00 · derniéra',na:'Šťovík, pečené brambory v neděli 27. 12. v 19:00',p:180,k:0},osm:{t:'Osm žen',w:'pá 15. 1. 2027 · 19:00',na:'Osm žen v pátek 15. 1. v 19:00',p:180,k:0}};let rzK='pirati';
+const RZ={pirati:{t:'Piráti a Lumie',w:'ne 6. 12. 2026 · 17:00',na:'Piráty a Lumii v neděli 6. 12. v 17:00',p:150,k:100},sekal:{t:'Je třeba zabít Sekala',w:'pá 8. 1. 2027 · 19:00',na:'Je třeba zabít Sekala v pátek 8. 1. v 19:00',p:200,k:0},stovik:{t:'Šťovík, pečené brambory',w:'ne 27. 12. 2026 · 19:00 · derniéra',na:'Šťovík, pečené brambory v neděli 27. 12. v 19:00',p:200,k:0},osm:{t:'Osm žen',w:'pá 15. 1. 2027 · 19:00',na:'Osm žen v pátek 15. 1. v 19:00',p:200,k:0}};let rzK='pirati';
 const rzSet=k=>{if(k!==rzK){rzK=k;sel=[];kids=0}const c=RZ[k];$('#rzTitle').textContent=c.t;$('#rzWhen').textContent='Rezervace · '+c.w;$('#rzKids').hidden=!c.k;$('#rf').hidden=false;$('#ok').hidden=true;draw()};
 function draw(){
  $('#seats').innerHTML=R.map(r=>`<div class="sr"><em>${r}</em>${Array.from({length:13},(_,i)=>seatBtn(r+'-'+(i+1),i+1)).join('')}</div>`).join('');
