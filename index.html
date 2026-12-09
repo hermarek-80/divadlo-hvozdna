@@ -518,7 +518,7 @@ function renderHD(slug){const inRep=REP.find(x=>x.s===slug);const h=inRep||HR.fi
  return true}
 {const sl=[...document.querySelectorAll('#slides>.herobg')];let si=0,tm;const dots=$('#sDots');dots.innerHTML=sl.map((x,i)=>`<button class="sdot" type="button" aria-label="Snímek ${i+1}: ${x.getAttribute('aria-label')}"></button>`).join('');const db=[...dots.children];
 const go=i=>{si=(i+sl.length)%sl.length;sl.forEach((x,j)=>{x.classList.toggle('on',j===si);x.inert=j!==si});db.forEach((d,j)=>d.setAttribute('aria-current',j===si))};
-const play=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>go(si+1),7000)};
+const play=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>go(si+1),4000)};
 db.forEach((d,i)=>d.onclick=()=>{go(i);play()});$('#sPrev').onclick=()=>{go(si-1);play()};$('#sNext').onclick=()=>{go(si+1);play()};
 const box=$('#slides');box.addEventListener('mouseenter',()=>clearInterval(tm));box.addEventListener('mouseleave',play);box.addEventListener('focusin',()=>clearInterval(tm));
 go(0);play()}
