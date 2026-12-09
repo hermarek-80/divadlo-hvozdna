@@ -554,6 +554,10 @@ $('#pf').onsubmit=e=>{e.preventDefault();$('#pok').hidden=false};
 const views=['vanoce','uvod','program','repertoar','archiv','sekal','pirati','rezervace','pronajem','kontakt','krouzek','galerie'];
 function route(){let h=location.hash.slice(1);if(h==='hrali')h='archiv';let v=views.includes(h)?h:'uvod';if(h==='archiv'||h==='repertoar'){v='repertoar';const ar=h==='archiv';$('#rArch').hidden=!ar;$('#rNow').hidden=ar;$('#tabArch').classList.toggle('cur',ar);$('#tabNow').classList.toggle('cur',!ar)}if(h.startsWith('rezervace')){v='rezervace';rzSet(RZ[h.slice(10)]?h.slice(10):'pirati')}if(h.startsWith('h-')&&renderHD(h.slice(2)))v='hd';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav.main a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(['hd','sekal','pirati','repertoar'].includes(v)?'repertoar':v==='vanoce'?'program':v)));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');window.scrollTo(0,0)}
 $('#nwBtn').onclick=e=>{const r=$('#nwRest'),o=r.hidden;r.hidden=!o;e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Skrýt starší novinky':'Zobrazit další novinky (17)'};
+
+const NBRE=/(^|[\s („"'–—\/])([kKsSvVzZoOuUaAiI])[ \t\n\r]+(?=\S)/g;
+const nbFix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode&&n.parentNode.nodeName;return /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE)$/.test(p)?2:1}});let n;while(n=w.nextNode()){const v=n.nodeValue;if(v.length<2)continue;const t=v.replace(NBRE,'$1$2 ').replace(NBRE,'$1$2 ');if(t!==v)n.nodeValue=t}};
+nbFix(document.body);let nbT;new MutationObserver(()=>{clearTimeout(nbT);nbT=setTimeout(()=>nbFix(document.body),30)}).observe(document.body,{childList:true,subtree:true});
 addEventListener('hashchange',route);route();draw();
 $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
 }
