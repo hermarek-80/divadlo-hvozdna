@@ -52,7 +52,7 @@ nav.main a{text-decoration:none;padding:8px 0}nav.main a.cur{color:var(--gold)}
 <header><div class="wrap hd">
 <a class="logo" href="#uvod" aria-label="Divadlo Hvozdná – úvod"><img src="assets/logo-lockup.png" alt="Divadlo Hvozdná"></a>
 <nav class="main" id="nav" aria-label="Hlavní menu">
-<a href="#program">Program</a><a href="#repertoar">Repertoár</a><a href="#pronajem">Pronájem sálu</a><a href="#krouzek">Dětský kroužek</a><a href="#kontakt">Kontakt</a>
+<a href="#program">Program</a><a href="#repertoar">Repertoár</a><a href="#historie">Historie</a><a href="#pronajem">Pronájem sálu</a><a href="#krouzek">Dětský kroužek</a><a href="#kontakt">Kontakt</a>
 </nav>
 <button class="burger" id="burger" aria-label="Otevřít menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
 </div></header>
@@ -388,6 +388,217 @@ textarea{height:110px;padding:12px}
 <button type="button" class="poster ph" data-full="assets/vanoce-plakat.webp" aria-label="Zvětšit plakát"><img src="assets/vanoce-plakat.webp" alt="Plakát Vánoce v divadle 2026" loading="lazy" width="1100" height="1556"></button></aside>
 </div></div>
 </section>
+<!-- HISTORIE -->
+<section class="view" id="v-historie">
+<style>
+.hz{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.hz-toc{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px;font-size:15px;border-left:1px solid var(--line2);padding-left:16px}
+.hz-toc button{all:unset;cursor:pointer;color:var(--ink2);padding:5px 0;line-height:1.35}
+.hz-toc button:hover,.hz-toc button:focus-visible{color:var(--ink);text-decoration:underline}
+.hz-toc small{display:block;color:var(--mute);font-size:12px}
+.hz-art{max-width:70ch}
+.hz-art section{padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.hz-art section:first-of-type{border-top:0;padding-top:0}
+.hz-art .yr{display:block;color:var(--mute);font-size:14px;letter-spacing:.04em;margin-bottom:6px}
+.hz-art h2{font-size:clamp(28px,3.2vw,40px);margin:0 0 16px}
+.hz-art h3{font:600 18px/1.3 Inter,sans-serif;text-transform:none;margin:22px 0 8px}
+.hz-art p{margin:0 0 14px;color:var(--ink2);line-height:1.7}
+.hz-art p b{color:var(--ink);font-weight:600}
+.hz-art blockquote{margin:20px 0;padding:4px 0 4px 20px;border-left:2px solid var(--ink);color:var(--ink);font-size:18px;line-height:1.6}
+.hz-art blockquote cite{display:block;margin-top:8px;font-size:14px;font-style:normal;color:var(--mute)}
+.hz-art .src{font-size:13px;color:var(--mute);margin-top:18px;line-height:1.5}
+.hz-art .tbl{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
+.hz-art .tbl td{padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+.hz-art .tbl td:last-child{text-align:right;color:var(--ink);font-weight:600;white-space:nowrap;padding-left:16px}
+.hz-tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0 clamp(36px,5vw,56px)}
+.hz-tl div{background:var(--card);border-radius:10px;padding:16px}
+.hz-tl b{display:block;font:400 34px/1 Fish,sans-serif;margin-bottom:6px}
+.hz-tl span{font-size:14px;color:var(--ink2);line-height:1.4;display:block}
+.hz-bib{font-size:14px;color:var(--ink2);padding-left:20px}
+.hz-bib li{margin-bottom:8px;line-height:1.5}
+@media(max-width:900px){.hz{grid-template-columns:1fr}.hz-toc{position:static;border-left:0;padding-left:0;flex-direction:row;flex-wrap:wrap;gap:8px}.hz-toc button{border:1px solid var(--line2);border-radius:20px;padding:6px 12px;font-size:14px}.hz-toc small{display:none}}
+</style>
+<div class="wrap" style="padding-block:clamp(28px,4vw,56px)">
+<h1 style="font-size:clamp(40px,5vw,64px);margin-bottom:14px">Historie</h1>
+<p style="margin:0;color:var(--ink);font-size:clamp(18px,1.6vw,21px);max-width:60ch;line-height:1.6">Kroužek divadelních ochotníků ve Hvozdné hraje divadlo od roku 1909. Začínal v hostinci na vypůjčeném jevišti, o dvacet let později si ochotníci postavili vlastní divadelní budovu. Ta spolku patří dodnes.</p>
+
+<div class="hz-tl" aria-label="Milníky">
+<div><b>1909</b><span>První premiéra a založení spolku</span></div>
+<div><b>1929</b><span>Otevření vlastního spolkového domu</span></div>
+<div><b>1998</b><span>Spolek je znovu samostatný</span></div>
+<div><b>2001</b><span>Maryša na Jiráskově Hronově</span></div>
+<div><b>2009</b><span>Sto let divadla ve Hvozdné</span></div>
+</div>
+
+<div class="hz">
+<nav class="hz-toc" aria-label="Kapitoly">
+<button type="button" data-hz="hz-obec">Obec Hvozdná</button>
+<button type="button" data-hz="hz-pocatky">Počátky a založení<small>1909–1914</small></button>
+<button type="button" data-hz="hz-republika">Válka a první republika<small>1914–1928</small></button>
+<button type="button" data-hz="hz-dum">Stavba spolkového domu<small>1928–1929</small></button>
+<button type="button" data-hz="hz-tricata">Ve vlastním domě<small>1929–1939</small></button>
+<button type="button" data-hz="hz-orel">Druhý divadelní spolek<small>1912–1935</small></button>
+<button type="button" data-hz="hz-valka">Druhá světová válka<small>1939–1945</small></button>
+<button type="button" data-hz="hz-beseda">Pod Osvětovou besedou<small>1948–1989</small></button>
+<button type="button" data-hz="hz-revoluce">Po sametové revoluci<small>1989–1999</small></button>
+<button type="button" data-hz="hz-sitek">Éra Dušana Sitka<small>1999–2009</small></button>
+<button type="button" data-hz="hz-sto">Po stém výročí<small>2010–2020</small></button>
+<button type="button" data-hz="hz-dnes">Po pandemii<small>od 2022</small></button>
+<button type="button" data-hz="hz-zdroje">Zdroje</button>
+</nav>
+
+<article class="hz-art">
+
+<section id="hz-obec">
+<span class="yr">Od roku 1446</span>
+<h2>Obec Hvozdná</h2>
+<p>První písemná zmínka o Hvozdné pochází ze zápisu v zemských deskách z roku 1446. Listina zmiňuje přímo obec Hvozdnou u městečka Slušovice, vesnice tedy musela vzniknout mnohem dříve. Hvozdná patřila pod lukovské panství, které dlouho vlastnil rod Šternberků.</p>
+<p>Od počátku 17. století máme souvislé zprávy o hvozdenském fojtství, které se drželo v jedné rodině. V soupisu z roku 1775 je u fojtství uveden Josef Hvozdenský. Rod Hvozdenských pak sehrál významnou roli i v dějinách obce a její kultury. Dodnes v obci stojí kostel Všech svatých z roku 1785, který byl dlouho jediným kulturním centrem vesnice. První školní budova se ve Hvozdné postavila v letech 1807–1808.</p>
+<p>Od roku 1850 byla Hvozdná samostatnou politickou obcí a prvním představeným se stal Josef Lukeš. Dnes má obec 1 299 obyvatel (sčítání 2021) a kromě divadelního spolku v ní působí asi deset dalších spolků.</p>
+<p class="src">Prameny: Zelíková 2024, s. 22–24; podle Borovský 2016, s. 19–21; Odehnal 2016, s. 49–53; Valůšek 2016, s. 69–75; Zemánková 2016, s. 77–87.</p>
+</section>
+
+<section id="hz-pocatky">
+<span class="yr">1909–1914</span>
+<h2>Počátky a založení spolku</h2>
+<p>V roce 1909 měla Hvozdná jen 130 domů a 750 obyvatel. Mnoho z nich na jaře odcházelo za prací, někdy i do ciziny, a obec postrádala jakýkoli kulturní život. Místní učitel <b>Josef Prášil</b> spolu s hvozdenským občanem <b>Františkem Bergerem</b> ale získali pro myšlenku divadla mladé nadšence.</p>
+<p>První inscenací bylo drama <b>Palackého třída číslo 27</b>. Premiéru sehráli <b>7. února 1909</b> v hostinci pana Staňka na jevišti vypůjčeném z Kostelce u Štípy. Nadšení bylo tak velké, že si ochotníci pořídili vlastní jeviště. Na tehdejší dobu značných 300 korun jim půjčil hostinský Staněk a oni se zavázali splatit je z výdělků z představení.</p>
+<p>Na novém jevišti pak uvedli Tvrdé palice a 21. března 1909 vyrazili na první zájezd, do sousední Veselé. Přestože se část obce k divadlu stavěla odmítavě, rozhodli se ochotníci spolek založit oficiálně. Stanovy, které sepsali Josef Prášil a František Berger, schválilo zemské místodržitelství v Brně <b>6. dubna 1909</b>. Oficiální název spolku zní dodnes stejně: Kroužek divadelních ochotníků ve Hvozdné.</p>
+<h3>První výbor</h3>
+<table class="tbl">
+<tr><td>Předseda</td><td>František Berger</td></tr>
+<tr><td>Místopředseda</td><td>František Krejčí</td></tr>
+<tr><td>Jednatel</td><td>Pavel Hvozdenský</td></tr>
+<tr><td>Pokladník</td><td>František Holeňák</td></tr>
+<tr><td>Výběrčí</td><td>Jan Válek</td></tr>
+<tr><td>Hospodář</td><td>Augustin Berger</td></tr>
+<tr><td>Režiséři</td><td>Josef Prášil, František Berger</td></tr>
+</table>
+<p>Za první rok uvedli ochotníci pět inscenací a 10 korun věnovali do „chudé kasy“ na školní pomůcky pro chudé děti z obce. Spolek měl 17 mužů a 10 žen. Rok skončil se ztrátou 243,35 koruny, protože výdaje dosáhly 511,84 a příjmy jen 268,49 koruny. Na konci roku se ochotníci rozloučili s učitelem Prášilem, který se odstěhoval a spolku při odchodu věnoval 5 korun.</p>
+<p>V letech 1910–1914 následovaly inscenace Ona něco ví, Zmatek nad zmatek, Hospodář a výměnkář, Mlynář a jeho dítě a Černé oči. Na schůzi 16. února 1914 se výbor dohodl na placení členských příspěvků. Ty se ve spolku platí jednou ročně dodnes.</p>
+<p class="src">Prameny: Zelíková 2024, s. 25–26; podle Polášek 1999, s. 9–13.</p>
+</section>
+
+<section id="hz-republika">
+<span class="yr">1914–1928</span>
+<h2>Válka a první republika</h2>
+<p>Spolek hrál i za první světové války, i když mobilizace jeho řady oslabila. V roce 1916 uvedl Kříž u potoka, o rok později Na statku a v chaloupce. Válka si vyžádala 16 obyvatel Hvozdné, mezi nimi tři členy spolku, včetně hostinského <b>Aloise Staňka</b>, v jehož hostinci se hrálo. Alois Staněk je dodnes čestným členem spolku. Představení se pak přesunula do hostince u Zicháčků.</p>
+<p>Po válce byl spolek ještě aktivnější. K desátému výročí připravil hru Pan farář a jeho kostelník, zřídil spolkovou knihovnu a výtěžek z charitativního plesu věnoval žákům na školní potřeby.</p>
+<h3>Památník svobody</h3>
+<p>Nápad oslavit vznik republiky vzešel i ve Hvozdné od ochotníků. Pamětní kniha zaznamenává:</p>
+<blockquote>„Ujednáno zasadit lípy tři, mezi nimi postaviti památník z kamene, do kterého se zasadí pamětní deska a na vrchol položí se z kamene vytesaný lev.“<cite>Pamětní kniha, citováno podle Polášek 1999, s. 17</cite></blockquote>
+<p>Slavnost 23. dubna 1919 měla účast, jakou Hvozdná do té doby nezažila. Na kamenného lva ale nezbyly peníze a část obce chtěla na pomník osadit něco levnějšího. Spolek se nakonec postaral o to, že lev za 2 000 korun byl zhotoven. Na pomník ho slavnostně usadili 16. května 1921.</p>
+<h3>Divadlo v přírodě</h3>
+<p>V letech 1919–1922 sehrál spolek 14 inscenací a dvě v přírodě. S nápadem hrát venku přišel František Berger a vybral historické drama <b>Ondráš, pán Lysé hory</b>. Herečky se musely hledat i mimo obec a některé členy povolali do zbraně kvůli válce na Slovensku. Premiéra se nakonec konala 7. září 1919, dokonce i s živými koňmi od místních rolníků, a hra se uvedla třikrát. O rok později následovala venku Radúz a Mahulena.</p>
+<p>Po požáru v obci v roce 1922 nastudovali ochotníci Závěť, jejíž výtěžek chtěli věnovat postiženým. V roce 1925 pořídili nové jeviště a rozšířili knihovnu, která jen v roce 1924 zaznamenala 858 výpůjček. Na příspěvek se obrátili na továrníka <b>Tomáše Baťu</b>. Ten žádosti vyhověl a přijal čestné členství ve spolku.</p>
+<p class="src">Prameny: Zelíková 2024, s. 26–28; podle Polášek 1999, s. 14–20 a 59–74.</p>
+</section>
+
+<section id="hz-dum">
+<span class="yr">1928–1929</span>
+<h2>Stavba spolkového domu</h2>
+<p>Ani přistavěný sál u Zicháčků ochotníkům nestačil a toužili po vlastním divadle. V roce 1928 se proto rozhodli, i přes nevoli části obce, postavit spolkový dům. Od Josefa Mikulíka koupili pozemek za 5 400 korun, rozeslali prosby o dary a Tomáše Baťu požádali o 40 000 cihel za výrobní cenu.</p>
+<table class="tbl">
+<tr><td>Získáno na stavbu celkem</td><td>114 129,35 Kč</td></tr>
+<tr><td>Půjčky od členů spolku</td><td>63 500,00 Kč</td></tr>
+<tr><td>Dary od členů</td><td>10 445,40 Kč</td></tr>
+<tr><td>Dary od příznivců</td><td>5 706,10 Kč</td></tr>
+<tr><td>Půjčka od Spořitelny ve Zlíně</td><td>30 000,00 Kč</td></tr>
+</table>
+<p>Projekt vypracoval stavitel Pavel Hvozdenský a rozpočet činil 109 180,40 Kč. Základní kámen byl položen <b>12. května 1929</b>, k dvacátému výročí spolku. Už <b>6. října 1929</b> se konala velká slavnost k otevření nového domu a psaly o ní i Baťovy noviny ve Zlíně. Z malého spolku se rázem stal spolek se 119 členy.</p>
+<p class="src">Prameny: Zelíková 2024, s. 28–29; podle Polášek 1999, s. 21–22 a 67–74.</p>
+</section>
+
+<section id="hz-tricata">
+<span class="yr">1929–1939</span>
+<h2>Ve vlastním domě</h2>
+<p>Ještě v březnu 1929 uspořádal spolek kurz studia rolí, režie a maskování. Vedl ho režisér Národního divadla v Brně a v Praze Aleš Podhorský a zúčastnilo se ho 50 členů a 20 hostů z okolních vesnic.</p>
+<p>V roce 1930 připravili ochotníci se školou oslavy 80. narozenin prezidenta T. G. Masaryka: lampionový průvod k památníku svobody, dětské představení a hru Za roboty. Sál spolkového domu začala využívat i škola k tělocviku. Ochotníci z Velíkové, Hrobic a Veselé navrhli založit divadelní okrsek se sídlem ve Hvozdné.</p>
+<p>Při spolku vznikl tělocvičný výbor, pěvecký sbor a taneční odbor. V roce 1934 stál spolek u zrodu místního fotbalového klubu: poskytl mu dům na schůzky i peníze na začátek. Podle účetních knih byl spolkový dům v roce 1939 celý splacený.</p>
+<p class="src">Prameny: Zelíková 2024, s. 29–30; podle Polášek 1999, s. 25–30.</p>
+</section>
+
+<section id="hz-orel">
+<span class="yr">1912–1935</span>
+<h2>Druhý divadelní spolek</h2>
+<p>Ochotníci nebyli jediným divadelním spolkem v obci. Od roku 1912 hrál divadlo i spolek při Sdružení venkovské katolické omladiny, nejprve v hostinci Na Osmeku a od roku 1932 ve vlastním Lidovém domě. Mezi oběma soubory panovala rivalita. Sdružení se rozešlo už v roce 1935 a nahradila ho Jednota československého Orla. Ta hrála divadlo ještě ve 40. letech, ze stínu slavnějšího kroužku ochotníků ale nevystoupila. Z Lidového domu se po válce stala Sokolovna, která dnes slouží obci jako technické zázemí.</p>
+<p class="src">Prameny: Zelíková 2024, s. 30; podle Sladkowski 2016, s. 145; rozhovor s J. Říhou 2024.</p>
+</section>
+
+<section id="hz-valka">
+<span class="yr">1939–1945</span>
+<h2>Druhá světová válka</h2>
+<p>Za války se činnost spolku omezila hlavně na péči o budovu. Učitel a bývalý legionář <b>Molák</b>, který byl čtyřikrát předsedou spolku, se zapojil do odboje Obrana národa. V listopadu 1940 byl zatčen a v roce 1944 zemřel v nacistickém vězení, stejně jako Vladimír Bednařík. Po atentátu na Heydricha byla zakázána veškerá zábava. Jaroslav Berger tehdy sundal z památníku svobody desku se jménem T. G. Masaryka a do konce války ji ukrýval doma.</p>
+<p>V roce 1940 vznikl ve Zlíně Bartošův divadelní okrsek a spolek se do něj zapojil. Od té doby se pravidelně účastnil jeho soutěží a přehlídek, z nichž se některé konaly i ve Hvozdné. Hrát se nepřestalo úplně: do roku 1945, kdy byl do sálu z nařízení úřadů uskladněn nábytek, sehráli ochotníci dvacet inscenací a čtyři se zpěvy.</p>
+<p class="src">Prameny: Zelíková 2024, s. 30–31; podle Polášek 1999, s. 32–34.</p>
+</section>
+
+<section id="hz-beseda">
+<span class="yr">1948–1989</span>
+<h2>Pod Osvětovou besedou</h2>
+<p>Po roce 1948 byl zrušen spolkový zákon z roku 1867 a kroužek tak přišel o právní samostatnost. Spolek musel přejít pod nově zřízenou Osvětovou besedu, mnoho členů za těchto podmínek odmítlo pokračovat a úroveň inscenací klesla. Divadlo znovu vzkřísil až režisér <b>Vít Polášek</b> se <b>Strakonickým dudákem</b>, jehož premiéra přivedla k divadlu spoustu mladých.</p>
+<p>Na okresní soutěži lidové umělecké tvořivosti obsadil spolek s Tylovou <b>Paní Marjánkou, matkou pluku</b> v režii Víta Poláška první místo z 56 souborů okresu. V roce 1959 oslavil spolek 50. výročí a učitel Josef Navrátil k němu vydal publikaci.</p>
+<p>Po dvouleté pauze v letech 1970–1971 přišli Naši furianti a pak <b>Kutnohorští havíři aneb Krvavý soud</b>, s nimiž se spolek dostal až na celostátní přehlídku ve Vysokém nad Jizerou. K 70. výročí uspořádala Hvozdná 23.–26. května 1979 krajskou divadelní přehlídku.</p>
+<p>V 80. letech chyběl spolku režisér. To se změnilo v roce 1986, kdy přišel <b>Dušan Sitek</b>, herec Divadla pracujících v Gottwaldově. Jeho první inscenace Filosofská historie měla premiéru 22. března 1986.</p>
+<p class="src">Prameny: Zelíková 2024, s. 31–32; podle Polášek 1999, s. 34–54.</p>
+</section>
+
+<section id="hz-revoluce">
+<span class="yr">1989–1999</span>
+<h2>Po sametové revoluci</h2>
+<p>V roce 1990 zanikla Osvětová beseda a o kulturu v obci se začalo starat Klubové zařízení. Divadlo se vrátilo v roce 1992 s inscenací Podivné odpoledne dr. Zvonka Burkeho v režii Dušana Sitka. V roce 1996 se spolek zapojil do oslav 550 let od první písemné zmínky o Hvozdné hrou Sluha dvou pánů. O rok později začal pod vedením Ireny Juříkové a Dušana Sitka zkoušet dětský soubor s pohádkou O rohaté princezně.</p>
+<p>Spolek byl ale stále závislý na obci. Před 90. výročím proto Vít Polášek a Jindřich Bednařík připravili s dalšími členy registraci a <b>6. ledna 1998</b> byl kroužek zaregistrován jako samostatné občanské sdružení. K výročí vyšla publikace „90 let svorně a stále vpřed“.</p>
+<p class="src">Prameny: Zelíková 2024, s. 33; podle Polášek 1999, s. 55–58.</p>
+</section>
+
+<section id="hz-sitek">
+<span class="yr">1999–2009</span>
+<h2>Éra Dušana Sitka</h2>
+<p>Samostatnost, nadšení členů a osobnost Dušana Sitka stabilizovaly činnost na další desetiletí. S <b>Maryšou</b> (premiéra 1999) se spolek v roce 2001 probojoval na Jiráskův Hronov. Budovu bylo potřeba zmodernizovat: novou střechu, kabinu pro zvuk a světla, sociální zařízení. Stejně jako při stavbě pomohly půjčky, milion korun od soukromé osoby a 1 118 000 Kč od členů, a dluh byl splacen včas.</p>
+<p>V roce 2001 začala přehlídka divadel pro děti <b>Hvozdenský měšec plný pohádek</b>. Zahajoval ji pohádkový průvod a starosta při něm předával pohádkovému králi klíč od obce. V roce 2002 se v Mysliveckém areálu u chaty Lovka hrála <b>Noc na Karlštejně</b> s koňmi, šermíři a 24 herci.</p>
+<blockquote>„Od roku 2002, kdy byla premiéra tohoto představení, zažívala Hvozdná dopravní kolaps vždy, když ochotníci rozprostřeli své nádobíčko u rybníka.“<cite>Sitek 2004, s. 40</cite></blockquote>
+<p>V roce 2003 padl rekord: 37 představení za rok, z toho 20 doma a 17 na zájezdech. S Motýli se na hvozdenském jevišti představila Milena Marcilisová z Městského divadla Zlín. V roce 2004 přišla <b>Gazdina roba</b>, opět až na Jiráskův Hronov, a v roce 2005 muzikál <b>Balada pro banditu</b> se 37 herci.</p>
+<p>Spolek znovu pořádal i další akce: Výstavu betlémů, Zpívání u stromečku se živým betlémem, Galashow kolem Nového roku a vodění berana s hody. Na výstavu betlémů vzpomíná i starosta Josef Říha:</p>
+<blockquote>„Přijdete někam řešit cestu, a slyšíte ‚Hvozdná, vy tam máte to divadlo.‘ Člověk, kterého jste v životě neviděli, ale on prostě někdy byl na divadle ve Hvozdné.“<cite>Rozhovor s J. Říhou, citováno podle Zelíková 2024, s. 35</cite></blockquote>
+<p>V roce 2009 oslavil kroužek <b>sto let</b> a měl 126 členů.</p>
+<p class="src">Prameny: Zelíková 2024, s. 33–35; podle Polášek ml. 2004, s. 45; Sitek 2004, s. 32–43; Sitek 2009, s. 14–46.</p>
+</section>
+
+<section id="hz-sto">
+<span class="yr">2010–2020</span>
+<h2>Po stém výročí</h2>
+<p>V roce 2010 odešel Dušan Sitek do Prahy, nové inscenace ale dál vznikaly pod vedením režisérů z řad amatérů i profesionálů. V roce 2011 přišel venkovní muzikál <b>Starci na chmelu</b>, který se hrál i v Městském divadle Zlín, a <b>Recitál S+Š</b> s písněmi Suchého a Šlitra. V letech 2011–2018 měla každý rok premiéru alespoň jedna pohádka a ochotníci s nimi jezdili i do slovenského Makova.</p>
+<p>V roce 2016 připravil spolek k výročí Karla IV. dvacet nočních prohlídek zříceniny hradu Lukov se scénkami, hostinou, šermem a královským plesem. Výraznou osobností se stala <b>Alena Herman</b>, autorka a režisérka dramatu <b>Kód nula</b> (2014), oceněného na Hanáckém divadelním máji 2017, a dále her Odpusť, Natašo!, Strýček Harry a Miláčku, už mě nes.r a napiš komedii!. Ve všech hostovali herci Městského divadla Zlín. Činnost pak přerušila pandemie covidu-19.</p>
+<p class="src">Prameny: Zelíková 2024, s. 35–36.</p>
+</section>
+
+<section id="hz-dnes">
+<span class="yr">Od roku 2022</span>
+<h2>Po pandemii</h2>
+<p>Po pauze se nepodařilo hned obnovit členskou základnu v původní síle a aktivní generace začala zakládat rodiny. Spolek přesto obnovil Vánoce v divadle, vánoční okénko, vodění berana i pohádkové odpoledne, které později nahradil Pohádkový les. Ještě během pandemie měly premiéru autorské pohádky <b>Kocour v botách</b> a <b>O princezně Helence a sluhovi, co se nedal</b>, se kterou se soubor v roce 2023 podíval na Jiráskův Hronov v programu Hronoff. Na konci roku 2023 měla premiéru komedie <b>Šťovík, pečené brambory</b>. V roce 2024 měl spolek 138 členů.</p>
+<p class="src">Prameny: Zelíková 2024, s. 36–37.</p>
+</section>
+
+<section id="hz-zdroje">
+<h2>Zdroje</h2>
+<p>Text je zpracován podle bakalářské práce členky spolku:</p>
+<p><b>ZELÍKOVÁ, Anna.</b> <i>Dopady KDO Hvozdná na kulturu v obci Hvozdná.</i> Bakalářská práce. Brno: Janáčkova akademie múzických umění, Divadelní fakulta, 2024. Vedoucí práce MgA. BcA. Petra Vodičková, Ph.D.</p>
+<p>Autorka v ní čerpá z těchto pramenů:</p>
+<ol class="hz-bib">
+<li>POLÁŠEK, Vít. <i>90 let svorně a stále vpřed: Kroužek divadelních ochotníků ve Hvozdné 1909–1999.</i> Hvozdná: Kroužek divadelních ochotníků, 1999.</li>
+<li>SITEK, Dušan. <i>95 let Svorně a stále vpřed.</i> Hvozdná: Kroužek divadelních ochotníků, 2004. (V ní POLÁŠEK ml., Vít.)</li>
+<li>SITEK, Dušan. <i>100 let Svorně a stále vpřed.</i> Hvozdná: Kroužek divadelních ochotníků, 2009.</li>
+<li>VALŮŠEK, David (ed.). <i>Hvozdná 1446–2016. Kapitoly z dějin obce.</i> Hvozdná: Obec Hvozdná, 2016. ISBN 978-80-270-0641-0. Kapitoly: BOROVSKÝ, T. Počátky obce; JANIŠ, D. Třicetiletá válka a valašské povstání; ODEHNAL, P. Na fojtovém; VALŮŠEK, D. Počátky školy; ZEMÁNKOVÁ, M. Obecní samospráva v letech 1850–1990; SLADKOWSKI, M. Kulturní život obce ve 20. století.</li>
+<li>Archiv KDO Hvozdná 1909–2024.</li>
+<li>Rozhovory autorky se starostou obce Josefem Říhou a bývalým předsedou spolku Pavlem Gabrhelíkem, 2024.</li>
+</ol>
+</section>
+
+</article>
+</div>
+</div>
+</section>
+
 <section class="view" id="v-pronajem">
 <style>.pj{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(28px,4vw,64px);align-items:start}
 .pj section{scroll-margin-top:96px;padding-block:28px;border-top:1px solid var(--line)}.pj section:first-child{border-top:0;padding-top:0}
@@ -576,13 +787,14 @@ function freeSetRemove(){sel.forEach(id=>freeSet.delete(id))}
 $('#nl').onsubmit=e=>{e.preventDefault();$('#nlok').hidden=false};
 $('#pf').onsubmit=e=>{e.preventDefault();$('#pok').hidden=false};
 /* router */
-const views=['vanoce','uvod','program','repertoar','archiv','sekal','pirati','rezervace','pronajem','kontakt','krouzek','galerie'];
+const views=['historie','vanoce','uvod','program','repertoar','archiv','sekal','pirati','rezervace','pronajem','kontakt','krouzek','galerie'];
 function route(){let h=location.hash.slice(1);if(h==='hrali')h='archiv';let v=views.includes(h)?h:'uvod';if(h==='archiv'||h==='repertoar'){v='repertoar';const ar=h==='archiv';$('#rArch').hidden=!ar;$('#rNow').hidden=ar;$('#tabArch').classList.toggle('cur',ar);$('#tabNow').classList.toggle('cur',!ar)}if(h.startsWith('rezervace')){v='rezervace';rzSet(RZ[h.slice(10)]?h.slice(10):'pirati')}if(h.startsWith('h-')&&renderHD(h.slice(2)))v='hd';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav.main a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(['hd','sekal','pirati','repertoar'].includes(v)?'repertoar':v==='vanoce'?'program':v)));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');window.scrollTo(0,0)}
 $('#nwBtn').onclick=e=>{const r=$('#nwRest'),o=r.hidden;r.hidden=!o;e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Skrýt starší novinky':'Zobrazit další novinky (17)'};
 
 const NBRE=/(^|[\s („"'–—\/])([kKsSvVzZoOuUaAiI])[ \t\n\r]+(?=\S)/g;
 const nbFix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode&&n.parentNode.nodeName;return /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE)$/.test(p)?2:1}});let n;while(n=w.nextNode()){const v=n.nodeValue;if(v.length<2)continue;const t=v.replace(NBRE,'$1$2 ').replace(NBRE,'$1$2 ');if(t!==v)n.nodeValue=t}};
 nbFix(document.body);let nbT;new MutationObserver(()=>{clearTimeout(nbT);nbT=setTimeout(()=>nbFix(document.body),30)}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hz]');if(!b)return;document.getElementById(b.dataset.hz)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 addEventListener('hashchange',route);route();draw();
 $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
 }
