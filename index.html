@@ -321,6 +321,7 @@ textarea{height:110px;padding:12px}
 <section class="view" id="v-rezervace">
 <style>
 .rz{display:grid;grid-template-columns:7fr 5fr;gap:clamp(20px,3vw,44px);align-items:start}
+.rzback{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;font-size:15px;font-weight:500;color:var(--ink2);text-decoration:none}.rzback:hover{color:var(--ink);text-decoration:underline}
 .hall{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px 10px;overflow-x:auto}
 .stage{margin:0 auto 16px;width:70%;text-align:center;font-size:13px;color:var(--mute);border-bottom:3px solid var(--line2);padding-bottom:6px}
 .seats{display:flex;flex-direction:column;gap:4px;align-items:center;width:max-content;margin:0 auto}
@@ -336,6 +337,7 @@ textarea{height:110px;padding:12px}
 @media(max-width:480px){.st{width:22px;height:22px;font-size:0}.sr{gap:2px}.st.gap{margin-left:10px}}
 </style>
 <div class="wrap" style="padding-block:clamp(24px,4vw,48px)">
+<a id="rzBack" class="rzback" href="#pirati">← Detail představení</a>
 <p class="note" style="margin:0 0 6px" id="rzWhen">Rezervace · ne 6. 12. 2026 · 17:00</p>
 <h1 style="font-size:clamp(34px,4.5vw,54px);margin-bottom:22px" id="rzTitle">Piráti a Lumie</h1>
 <div class="rz">
@@ -764,7 +766,7 @@ const freeSet=new Set(['III-10','IV-4','V-11','V-12','V-13','VII-10','VIII-4','V
 let sel=[],kids=0;
 const seatBtn=(id,n)=>{const free=freeSet.has(id),on=sel.includes(id);return `<button type="button" class="st${free?'':' x'}${on?' on':''}${n===8?' gap':''}" data-id="${id}" ${free?'':'disabled'} aria-label="Řada ${id.split('-')[0]}, místo ${n}${free?(on?', vybráno':', volné'):', obsazeno'}" aria-pressed="${on}">${free?n:''}</button>`};
 const RZ={pirati:{t:'Piráti a Lumie',w:'ne 6. 12. 2026 · 17:00',na:'Piráty a Lumii v neděli 6. 12. v 17:00',p:150,k:100},sekal:{t:'Je třeba zabít Sekala',w:'pá 8. 1. 2027 · 19:00',na:'Je třeba zabít Sekala v pátek 8. 1. v 19:00',p:200,k:0},stovik:{t:'Šťovík, pečené brambory',w:'ne 27. 12. 2026 · 19:00 · derniéra',na:'Šťovík, pečené brambory v neděli 27. 12. v 19:00',p:200,k:0},osm:{t:'Osm žen',w:'pá 15. 1. 2027 · 19:00',na:'Osm žen v pátek 15. 1. v 19:00',p:200,k:0}};let rzK='pirati';
-const rzSet=k=>{if(k!==rzK){rzK=k;sel=[];kids=0}const c=RZ[k];$('#rzTitle').textContent=c.t;$('#rzWhen').textContent='Rezervace · '+c.w;$('#rzKids').hidden=!c.k;$('#rf').hidden=false;$('#ok').hidden=true;draw()};
+const rzSet=k=>{if(k!==rzK){rzK=k;sel=[];kids=0}const c=RZ[k];$('#rzTitle').textContent=c.t;$('#rzBack').href=({pirati:'#pirati',sekal:'#sekal',stovik:'#h-stovik-pecene-brambory',osm:'#h-osm-zen'})[k]||'#program';$('#rzWhen').textContent='Rezervace · '+c.w;$('#rzKids').hidden=!c.k;$('#rf').hidden=false;$('#ok').hidden=true;draw()};
 function draw(){
  $('#seats').innerHTML=R.map(r=>`<div class="sr"><em>${r}</em>${Array.from({length:13},(_,i)=>seatBtn(r+'-'+(i+1),i+1)).join('')}</div>`).join('');
  $('#balc').innerHTML=['XIII','XIV'].map(r=>`<div class="sr"><em>${r}</em>${Array.from({length:10},(_,i)=>seatBtn(r+'-'+(i+1),i+1)).join('')}</div>`).join('');
