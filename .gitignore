@@ -1,0 +1,7 @@
+admin/config.php
+admin/_private/*
+!admin/_private/.htaccess
+data/zalohy/*
+!data/zalohy/.htaccess
+uploads/*
+!uploads/.htaccess

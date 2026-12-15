@@ -1,0 +1,880 @@
+{
+ "banners": [
+  {
+   "id": "b1",
+   "title": "Piráti a Lumie",
+   "subtitle": "Ostrov splněných přání",
+   "tag1": "ne 6. 12. v 17:00",
+   "tag2": "Mikulášské představení",
+   "text": "Vydejte se s odvážnou Morwen a piráty na dobrodružnou plavbu k magickému ostrovu Lumie, kde se prý sny stávají skutečností.",
+   "facts": [
+    {
+     "label": "Kdy",
+     "value": "ne 6. 12. 2026",
+     "note": "17:00"
+    },
+    {
+     "label": "Délka",
+     "value": "cca 60 min",
+     "note": ""
+    },
+    {
+     "label": "Pro koho",
+     "value": "Pro děti",
+     "note": "od 3 let"
+    },
+    {
+     "label": "Vstupné",
+     "value": "150 Kč",
+     "note": "děti 100 Kč"
+    }
+   ],
+   "btnLabel": "Rezervovat místa",
+   "btnLink": "#pirati",
+   "img": "assets/pirati-3588.webp",
+   "pos": "78% 30%",
+   "mpos": "68%",
+   "until": "2026-12-06",
+   "hidden": false
+  },
+  {
+   "id": "b2",
+   "title": "Adventní okénko",
+   "subtitle": "",
+   "tag1": "Advent",
+   "tag2": "ne 13. 12.",
+   "text": "Každou adventní neděli se zastavte u divadla. Svařák, punč, perníčky a vánoční atmosféra se sousedy a přáteli.",
+   "facts": [
+    {
+     "label": "Kdy",
+     "value": "každou adventní neděli",
+     "note": "14–18 h"
+    },
+    {
+     "label": "Vstup",
+     "value": "volný",
+     "note": ""
+    }
+   ],
+   "btnLabel": "Celý program",
+   "btnLink": "#program",
+   "img": "assets/advent.webp",
+   "pos": "center 35%",
+   "mpos": "50%",
+   "until": "2026-12-20",
+   "hidden": false
+  },
+  {
+   "id": "b3",
+   "title": "Vánoce v divadle",
+   "subtitle": "O Šípkové Růžence",
+   "tag1": "Pro děti",
+   "tag2": "ne 20. 12.",
+   "text": "Poslední adventní neděli zveme na Vánoce v divadle. Pohádka O Šípkové Růžence se hraje každou celou hodinu, u kašny čeká svařák, medovina a stanoviště pro děti.",
+   "facts": [
+    {
+     "label": "Kdy",
+     "value": "ne 20. 12.",
+     "note": "14–18 h"
+    },
+    {
+     "label": "Pohádka",
+     "value": "15, 16 a 17 h",
+     "note": "cca 30 min"
+    }
+   ],
+   "btnLabel": "Více informací",
+   "btnLink": "#vanoce",
+   "img": "assets/vanoce.webp",
+   "pos": "30% center",
+   "mpos": "35%",
+   "until": "2026-12-20",
+   "hidden": false
+  },
+  {
+   "id": "b4",
+   "title": "Šťovík, pečené brambory",
+   "subtitle": "",
+   "tag1": "Hrajeme naposledy",
+   "tag2": "ne 27. 12. 2026 · 19:00",
+   "text": "3 rozhodčí, 2 poločasy, 1 píšťalka. Hořká komedie maďarského autora Zoltána Egréssyho naposledy na jevišti ve Hvozdné.",
+   "facts": [
+    {
+     "label": "Kdy",
+     "value": "ne 27. 12. 2026",
+     "note": "19:00"
+    },
+    {
+     "label": "Žánr",
+     "value": "Hořká komedie",
+     "note": ""
+    },
+    {
+     "label": "Pro koho",
+     "value": "Pro dospělé",
+     "note": ""
+    },
+    {
+     "label": "Vstupné",
+     "value": "200 Kč",
+     "note": ""
+    }
+   ],
+   "btnLabel": "Rezervovat místa",
+   "btnLink": "#h-stovik-pecene-brambory",
+   "img": "assets/h/stovik-pecene-brambory/stovik-019.webp",
+   "pos": "80% 12%",
+   "mpos": "85%",
+   "until": "2026-12-27",
+   "hidden": false
+  },
+  {
+   "id": "b5",
+   "title": "Je třeba zabít Sekala",
+   "subtitle": "",
+   "tag1": "Repríza v lednu",
+   "tag2": "pá 8. 1. 2027 · 19:00",
+   "text": "Syrové drama z hanácké dědiny z doby německé okupace. Moravský western o nesnášenlivosti, vině a touze po pomstě, jdoucí za jistých okolností na ostří nože.",
+   "facts": [
+    {
+     "label": "Kdy",
+     "value": "pá 8. 1. 2027",
+     "note": "19:00"
+    },
+    {
+     "label": "Délka",
+     "value": "120 min",
+     "note": "s přestávkou"
+    },
+    {
+     "label": "Pro koho",
+     "value": "Od 15 let",
+     "note": ""
+    },
+    {
+     "label": "Vstupné",
+     "value": "200 Kč",
+     "note": ""
+    }
+   ],
+   "btnLabel": "Rezervovat místa",
+   "btnLink": "#sekal",
+   "img": "assets/sk-001.webp",
+   "pos": "62% 35%",
+   "mpos": "58%",
+   "until": "2027-01-08",
+   "hidden": false
+  },
+  {
+   "id": "b6",
+   "title": "Osm žen",
+   "subtitle": "",
+   "tag1": "Repríza v lednu",
+   "tag2": "pá 15. 1. 2027 · 19:00",
+   "text": "„Byl jeden hodný muž a kolem toho muže bylo osm žen… Bojoval jak nejlíp uměl, ale ty ženy byly silnější než on.“ Detektivní komedie plná tajemství, kde je podezřelá každá z nich.",
+   "facts": [
+    {
+     "label": "Kdy",
+     "value": "pá 15. 1. 2027",
+     "note": "19:00"
+    },
+    {
+     "label": "Žánr",
+     "value": "Detektivní komedie",
+     "note": ""
+    },
+    {
+     "label": "Pro koho",
+     "value": "Pro dospělé",
+     "note": ""
+    },
+    {
+     "label": "Vstupné",
+     "value": "200 Kč",
+     "note": ""
+    }
+   ],
+   "btnLabel": "Rezervovat místa",
+   "btnLink": "#h-osm-zen",
+   "img": "assets/osm-1.webp",
+   "pos": "75% 20%",
+   "mpos": "70%",
+   "until": "2027-01-15",
+   "hidden": false
+  }
+ ],
+ "news": [
+  {
+   "id": "n1",
+   "date": "2026-12-03",
+   "title": "Vánoce v divadle",
+   "img": "assets/novinky/n00.webp",
+   "html": "<p>Poslední advetní neděli 20. prosince vás zveme na <strong>Vánoce v divadle</strong>! Přijďte si užít příjemnou vánoční atmosféru do Hvozdné.<br> Těšit se můžete na pohádku <strong>O Šípkové Růžence</strong>, která se odehraje v 15.00, 16.00 a 17.00 hodin. Každé představení potrvá přibližně 30 minut. U kašny bude připraveno občerstvení v podobě teplé medoviny, svařáku a dobrot z grilu. Pro děti budou nachystána kreativní a hravá stanoviště. </p>",
+   "hidden": false
+  },
+  {
+   "id": "n2",
+   "date": "2026-11-28",
+   "title": "Advent ve Hvozdné",
+   "img": "assets/novinky/n01.webp",
+   "html": "<p>Každý rok se během adventního období spojí většina hvozdenských spolků, aby dětem zpříjemnila čekání na Ježíška a rodiče naladila na pravou vánoční atmosféru. Vůně svařáku, punče, medoviny, perníčků, zpěv koled, přátelé, sousedé, smích nadšených dětí a milá atmosféra to je přesně to, co dělá toto období tak kouzelným. <br>Naše divadlo se tento rok zapojí následujícím programem:<br> <strong>Adventní okénko</strong> – každou neděli mezi 14–18 hod.<br> <strong>Piráti a Lumie</strong> – Mikulášské představení 6. 12. 2026 od 17. hod.<br> <strong>Vánoce v divadle</strong> – 20. 12. 2026 14–18 hod.</p>",
+   "hidden": false
+  },
+  {
+   "id": "n3",
+   "date": "2026-11-09",
+   "title": "Zveme vás na premiéru",
+   "img": "assets/novinky/n02.webp",
+   "html": "<p>Zveme vás na premiéru syrového dramatu <a href=\"#rezervace-sekal\"><strong>Je třeba zabít Sekala</strong></a>, odehrávajícího se v hanácké dědině za německé okupace během druhé světové války. Dědinu neokupují pouze Němci, ale také zlo vycházející z nesmazatelné viny obyčejných lidí. Moravský western v režii Jana Holcmana o nesnášenlivosti, vině a touze po pomstě, která za jistých okolností vede až na ostří nože.</p> <p><strong>Premiéra:</strong> 21. listopadu 2026 v 19:00. Rezervace <a href=\"#rezervace-sekal\">zde.</a><br> <strong>1. repríza:</strong> 27. listopadu 2026 v 19:00. Rezervace <a href=\"#rezervace-sekal\">zde.</a></p>",
+   "hidden": false
+  },
+  {
+   "id": "n4",
+   "date": "2026-11-08",
+   "title": "Kocour v botách naposledy!",
+   "img": "assets/novinky/n03.webp",
+   "html": "<p>Po šesti letech se naše pohádka <strong>Kocour v botách</strong> loučí s diváky. Pokud jste ji ještě neviděli, nebo si chcete pohádkové dobrodružství slavného španělského Dona Kocoura připomenout, máte poslední příležitost.</p> <p><strong>Derniéra se uskuteční v sobotu 14. listopadu 2026 od 15:00 hodin.<br> </strong>Rezervujte si svá místa včas <a href=\"#h-kocour-v-botach\">zde</a>. </p> <p>Těšíme se na vás při posledním dobrodružství!</p>",
+   "hidden": false
+  },
+  {
+   "id": "n5",
+   "date": "2026-10-20",
+   "title": "Hvozdenské hody 2026",
+   "img": "assets/novinky/n04.webp",
+   "html": "<p>V sobotu <strong>7. listopadu 2026</strong> vás zveme na <b>Hvozdenské hody</b>. Od rána bude chasa vodit berana obcí a odpoledne od 15.00–20.00 hod si můžete udělat procházku po Hvozdné a zastavit se do divadla. Bude na vás čekat ochutnávka mladých vín od <a href=\"https://www.vinotekaupesatu.cz/\" target=\"_blank\" rel=\"noopener\">Vinotéka U Pešatů</a> s možností zakoupení, degustace čajů a káv <a href=\"https://oxalis.cz/cs/\" target=\"_blank\" rel=\"noopener\">OXALIS</a>, sladký bar a další dobroty ke kávě od našich cukrářek a pekařek. K poslechu (i tanci) vám bude hrát <a href=\"https://cmocun.webnode.cz/\" target=\"_blank\" rel=\"noopener\">CM Ocún</a>. </p>",
+   "hidden": false
+  },
+  {
+   "id": "n6",
+   "date": "2026-09-23",
+   "title": "Otevíráme nový divadelní kroužek!",
+   "img": "assets/novinky/n05.webp",
+   "html": "<p>Od října se můžete těšit na nový divadelní kroužek pro děti od 2. do 9. třídy a vítáni jsou i středoškoláci. A protože divadlo není jen o herectví, vyzkoušíme si všechno, co k němu patří – improvizaci, zpěv a pohyb, vyrobu kostýmů, rekvizit i divadelní líčení, techniku a práci v zákulisí.<br>Během roku nás čekají společná zkoušení, první vystoupení a nakonec i vlastní pohádka a premiéra před diváky. <br><strong>Začínáme 8. 10. 2026</strong><br> Divadlo Hvozdná<br> <strong>2.–5. třída | čtvrtek 16:00–17:00</strong><br> <strong>6.–9. třída + SŠ | čtvrtek 17:00–18:30</strong><br> Středoškoláci jsou vítáni také, protože naše divadlo rádo spojuje generace!<br> Max 15 dětí v každé skupině<br>Cena 1.500 Kč za pololetí.<br> Přihlášky <a href=\"https://forms.gle/od5soq6QSWXtpSqQ7\" target=\"_blank\" rel=\"noopener\">zde</a>.<br> Přihlášky uzavíráme 1.10.2026.",
+   "hidden": false
+  },
+  {
+   "id": "n7",
+   "date": "2026-08-11",
+   "title": "Hvozdenský pohádkový les",
+   "img": "assets/novinky/n06.webp",
+   "html": "<p>Obec Hvozdná, Divadlo Hvozdná a další hvozdenské spolky vás srdečně zvou na Hvozdenský pohádkový les, letos s podtitulem Cesta kolem světa! <br> Datum: <strong>Sobota 29. srpna 2026</strong> <br> Čas: <strong>od 14:00 hodin</strong> <br> Místo startu: <strong>Chata Lovka u rybníka</strong><br> Přijďte si s námi užít pohádkové odpoledne plné zábavy a dobrodružství!</p>",
+   "hidden": false
+  },
+  {
+   "id": "n8",
+   "date": "2026-07-21",
+   "title": "Zveme vás na víkend plný kultury pod širým nebem!",
+   "img": "assets/novinky/n07.webp",
+   "html": "<p>První srpnový víkend se potkáme v areálu <strong>Lovka ve Hvozdné</strong>, kde jsme pro vás připravili hned dvě akce.</p> <p><strong>V pátek 31. července od 19.00 hodin</strong> vás zveme na velký letní koncert kapely <strong>Záhumení Street Band</strong>. Těšit se můžete na nové písně, skvělé hosty a pohodovou letní atmosféru (v případě nepříznivého počasí se akce koná v divadle).</p> <p><strong>V neděli 2. srpna od 17.00 hodin</strong> uvedeme naši pohádku <strong>Sedmimílové boty aneb Hledá se ženich, značka: čert</strong> – veselý příběh plný humoru a kouzel pro malé i velké diváky. </p> <p>Těšíme se na vás!</p>",
+   "hidden": false
+  },
+  {
+   "id": "n9",
+   "date": "2026-06-24",
+   "title": "Kocour v botách míří do Luhačovic",
+   "img": "assets/novinky/n08.webp",
+   "html": "<p>V rámci akce <strong>Luhačovické pouťování</strong> se představíme s naší pohádkou Kocour v botách <strong>v neděli 12. července 2026 od 15.00 hod.</strong> v Luhačovicích před radnicí. </p>",
+   "hidden": false
+  },
+  {
+   "id": "n10",
+   "date": "2026-05-26",
+   "title": "Představení Osm žen získalo v Kroměříži dvě ocenění",
+   "img": "assets/novinky/n09.webp",
+   "html": "<p>Jak pro nás dopadl letošní 19. Divadelní festival Ludmily Cápkové v Kroměříži?<br> <strong>Cenu za nejlepší ženský herecký výkon</strong> získala <strong>Eva Gaždová</strong> za roli Augusty v inscenaci Osm žen<br> <strong>Cenu DS Kroměříž</strong> získal Kroužek divadelních ochotníků Hvozdná za <strong>Kolektivní souhru</strong> v inscenaci Osm žen</p>",
+   "hidden": false
+  },
+  {
+   "id": "n11",
+   "date": "2026-05-18",
+   "title": "Osm žen se představí na festivalu v Kroměříži",
+   "img": "assets/novinky/n10.webp",
+   "html": "<p>V pátek 22. května 2026 se představíme s naším komediálním detektivním thrillerem na Festivalu Ludmily Cápkové v Kroměříži. Hrajeme od 19.00 v Klubu Starý pivovat. </p>",
+   "hidden": false
+  },
+  {
+   "id": "n12",
+   "date": "2026-03-24",
+   "title": "Úspěch Osmi žen na festivalu Divadelní Kojetín 2026",
+   "img": "assets/novinky/n11.webp",
+   "html": "<p>S radostí sdílíme výsledky letošního ročníku festivalu <strong>Divadelní Kojetín 2026.<br> </strong>Porota nám udělila tato <strong>čestná uznání</strong>:</p> <ul> <li><strong>Markéta Holcmanová</strong> – za režii</li> <li><strong>soubor</strong> – za jednotu hereckého stylu</li> <li><strong>za výpravu inscenace</strong></li> </ul> <p>Největším oceněním je pro nás však <strong>Cena diváka.</strong></p> <p>Kompletní výsledky letošního ročníku najdete <a href=\"https://mekskojetin.cz/32-rocnik-rok-2026\" target=\"_blank\" rel=\"noopener\">zde</a>.</p>",
+   "hidden": false
+  },
+  {
+   "id": "n13",
+   "date": "2026-02-02",
+   "title": "Osm žen se představí ve Hvozdné",
+   "img": "assets/novinky/n12.webp",
+   "html": "<p>Pro velký zájem přidáváme další reprízu našeho nového detektivního thrilleru <strong>Osm žen</strong>. Hrajeme <strong>v sobotu 14. března 2026 od 19:00 hod.</strong> ve stolovém uspořádání sálu. Chyťte si svá místa včas. Rezervace <a href=\"#h-osm-zen\">zde</a>. </p>",
+   "hidden": false
+  },
+  {
+   "id": "n14",
+   "date": "2025-12-17",
+   "title": "Vánoce v divadle",
+   "img": "assets/novinky/n13.webp",
+   "html": "<p>V neděli 21. prosince 2026 vás zveme na akci Vánoce v divadle! Přijďte si užít kouzelnou vánoční atmosféru do Hvozdné.</p> <p><strong>Co vás čeká?</strong></p> <ul> <li><strong>Pohádka „Princové jsou na draka“</strong><br> Představení se bude hrát každou celou hodinu (15.00, 16.00, 17.00, délka představení cca 30 minut).</p> </li> <li><strong>Občerstvení u kašny a vánoční okénko</strong><br> Zahřejte se teplou medovinou, svařákem a dobrotami z našeho grilu.</p> </li> <li><strong>Stanoviště pro děti</strong><br> Kreativní a hravé aktivity pro vaše nejmenší. Vyhodnocení adventních stanovišť.</p> </li> </ul>",
+   "hidden": false
+  },
+  {
+   "id": "n15",
+   "date": "2025-11-23",
+   "title": "Advent ve Hvozdné",
+   "img": "assets/novinky/n14.webp",
+   "html": "<p>Každý rok se během adventního období spojí většina hvozdenských spolků, aby dětem zpříjemnila čekání na Ježíška a rodiče naladila na pravou vánoční atmosféru. Vůně svařáku, punče, medoviny, perníčků, zpěv koled, přátelé, sousedé, smích nadšených dětí a milá atmosféra to je přesně to, co dělá toto období tak kouzelným. <br>Naše divadlo se tento rok zapojí následujícím programem:<br> <strong>Adventního okénko</strong> – každou neděli mezi 14.–18. hod.<br> <strong>Sedmimílové boty</strong> – Mikulášské představení 7. 12. 2025 od 17. hod.<br> <strong>Vánoce v divadle</strong> – 21. 12. 2025 14.–18. hod.</p>",
+   "hidden": false
+  },
+  {
+   "id": "n16",
+   "date": "2025-11-11",
+   "title": "Úspěch Pirátů v Českém Krumlově",
+   "img": "assets/novinky/n15.webp",
+   "html": "<p>Plavba Pirátů do Českého Krumlova byla úspěšná! Z celostátní přehlídky Divadelní Fimfárum 2025 si Piráti &amp; Lumie vezou:<br> Bronzovou sošku Fimfára za 3. místo.<br> Cenu pro Vendulu Kořínkovou za scénář.<br> Čestné uznání pro Kateřinu Novotnou za kostýmy.<br> Čestné uznání pro Aničku Krajčovou za herecký výkon v roli Morwen.<br>Děkujeme za podporu a zveme Vás na naše představení Pirátů 23.11. 2025 v 15:00 v našem divadle! Rezervace <a href=\"#pirati\">zde</a>.</p>",
+   "hidden": false
+  },
+  {
+   "id": "n17",
+   "date": "2025-10-16",
+   "title": "Hvozdenské hody 2025",
+   "img": "assets/novinky/n16.webp",
+   "html": "<p>V sobotu <strong>8. listopadu 2025</strong> vás zveme na <b>Hvozdenské hody</b>. Od rána bude chasa vodit berana obcí za doprovodu <a href=\"https://trnkovjanka.webnode.cz/\" target=\"_blank\" rel=\"noopener\">DH Trnkovjanka</a> a odpoledne od 15.00–20.00 hod si můžete udělat procházku po Hvozdné a zastavit se do divadla. Bude na vás čekat ochutnávka mladých vín od <a href=\"https://www.vinotekaupesatu.cz/\" target=\"_blank\" rel=\"noopener\">Vinotéka U Pešatů</a> s možností zakoupení, degustace čajů a káv <a href=\"https://oxalis.cz/cs/\" target=\"_blank\" rel=\"noopener\">OXALIS</a>, sladký bar a další dobroty ke kávě od našich cukrářek a pekařek. K poslechu (i tanci) vám bude hrát <a href=\"https://cmocun.webnode.cz/\" target=\"_blank\" rel=\"noopener\">CM Ocún</a>. &#x1f3bb; Těšit se můžete také na venkovní občerstvení u kašny, ve kterém si budete moci zakoupit grilované klobásky a teplou medovinu. </p>",
+   "hidden": false
+  },
+  {
+   "id": "n18",
+   "date": "2025-08-14",
+   "title": "Cesta hvozdenským pohádkovým lesem",
+   "img": "assets/novinky/n17.webp",
+   "html": "<p>Start letošního ročníku bude v sobotu 30. srpna 2025 od 14:00 hod. v areálu u myslivecké chaty Lovka. Čeká na Vás kouzelná pohádková trasa lesem a zábava pro děti i dospělé. Občerstvení zajištěno! Těšíme se na vás.</p>",
+   "hidden": false
+  },
+  {
+   "id": "n19",
+   "date": "2025-07-29",
+   "title": "Záhumení Street Band na Lovce",
+   "img": "assets/novinky/n18.webp",
+   "html": "<p>Přijďte si užít doposud největší koncert domácí kapely Záhumení Street Band, ve které hrají i členové našeho divadla. Čeká vás večer plný tradičního jazzu, premiéra nových skladeb, speciální hosté a slavnostní křest alba. Buďte u toho!<br> <strong>Pátek 1. srpna 2025 od 19.00.</strong></p>",
+   "hidden": false
+  },
+  {
+   "id": "n20",
+   "date": "2025-05-09",
+   "title": "Zveme vás na první letošní premiéru",
+   "img": "assets/novinky/n19.webp",
+   "html": "<p>V sobotu 24. května 2025 poprvé odehrajeme brilantně napsaný komediální detektivní thriller z pera Roberta Thomase <a href=\"#h-osm-zen\">Osm žen</a>.</p> <p>Jde již o druhý titul, který u nás režíruje Markéta Holcmanová, členka Městského divadla ve Zlíně. V programu jsou již také dva termíny repríz. Odkaz na rezervaci míst na jednotlivá představení zde: <br> <a href=\"#h-osm-zen\">https://bit.ly/osm-zen-premiera</a> <br> <a href=\"#h-osm-zen\">https://bit.ly/osm-zen-prvni-repriza</a> <br> <a href=\"#h-osm-zen\">https://bit.ly/osm-zen-druha-repriza</a></p>",
+   "hidden": false
+  }
+ ],
+ "program": [
+  {
+   "id": "p1",
+   "date": "2026-12-13",
+   "time": "14–18 h",
+   "title": "Adventní okénko",
+   "meta": "Svařák, punč a vánoční atmosféra u našeho divadla",
+   "poster": "Adventní okénko",
+   "img": "assets/advent.webp",
+   "imgPos": "center 35%",
+   "kids": true,
+   "link": "",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "p2",
+   "date": "2026-12-20",
+   "time": "15, 16, 17 h",
+   "title": "Vánoce v divadle: O Šípkové Růžence",
+   "meta": "Pohádka cca 30 min · občerstvení a stanoviště pro děti od 14 h",
+   "poster": "Vánoce v divadle",
+   "img": "assets/vanoce.webp",
+   "imgPos": "30% center",
+   "kids": true,
+   "link": "#vanoce",
+   "cta": "Více",
+   "ctaLink": "#vanoce",
+   "hidden": false
+  },
+  {
+   "id": "p3",
+   "date": "2026-12-27",
+   "time": "19:00",
+   "title": "Šťovík, pečené brambory",
+   "meta": "Hořká komedie · hrajeme naposledy · 200 Kč",
+   "poster": "Šťovík, pečené brambory",
+   "img": "assets/h/stovik-pecene-brambory/stovik-019.webp",
+   "imgPos": "65% center",
+   "kids": false,
+   "link": "#h-stovik-pecene-brambory",
+   "cta": "Rezervovat",
+   "ctaLink": "#rezervace-stovik",
+   "hidden": false
+  },
+  {
+   "id": "p4",
+   "date": "2027-01-08",
+   "time": "19:00",
+   "title": "Je třeba zabít Sekala",
+   "meta": "Drama · 120 min · od 15 let · 200 Kč",
+   "poster": "Je třeba zabít Sekala",
+   "img": "assets/sekal-4.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#sekal",
+   "cta": "Rezervovat",
+   "ctaLink": "#sekal",
+   "hidden": false
+  },
+  {
+   "id": "p5",
+   "date": "2027-01-15",
+   "time": "19:00",
+   "title": "Osm žen",
+   "meta": "Detektivní komedie · 200 Kč",
+   "poster": "Osm žen",
+   "img": "assets/osm-1.webp",
+   "imgPos": "70% center",
+   "kids": false,
+   "link": "#h-osm-zen",
+   "cta": "Rezervovat",
+   "ctaLink": "#rezervace-osm",
+   "hidden": false
+  },
+  {
+   "id": "x1",
+   "date": "2026-12-06",
+   "time": "",
+   "title": "Piráti a Lumie: Ostrov splněných přání",
+   "meta": "Mikulášské představení. Vstupné 150,-/100,-",
+   "poster": "",
+   "img": "assets/pirati-3588.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#pirati",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x2",
+   "date": "2026-11-27",
+   "time": "",
+   "title": "Je třeba zabít Sekala",
+   "meta": "1. Repríza. Vstupné 180,-",
+   "poster": "",
+   "img": "assets/sk-001.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#sekal",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x3",
+   "date": "2026-11-21",
+   "time": "",
+   "title": "Je třeba zabít Sekala",
+   "meta": "Premiéra. Vstupné 200,-",
+   "poster": "",
+   "img": "assets/sk-001.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#sekal",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x4",
+   "date": "2026-11-20",
+   "time": "",
+   "title": "Osm žen",
+   "meta": "Zájezd KD Vésky",
+   "poster": "",
+   "img": "assets/h/osm-zen/osm-zen-0001.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-osm-zen",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x5",
+   "date": "2026-11-14",
+   "time": "",
+   "title": "Osm žen",
+   "meta": "Zájezd Nový Hrozenkov",
+   "poster": "",
+   "img": "assets/h/osm-zen/osm-zen-0001.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-osm-zen",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x6",
+   "date": "2026-11-14",
+   "time": "",
+   "title": "Kocour v botách",
+   "meta": "Derniéra. Vstupné 150,-/100,-",
+   "poster": "",
+   "img": "assets/h/kocour-v-botach/k20-scaled.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-kocour-v-botach",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x7",
+   "date": "2026-11-07",
+   "time": "",
+   "title": "Hvozdenské hody",
+   "meta": "Odpolední hodování v divadle.",
+   "poster": "",
+   "img": "",
+   "imgPos": "center",
+   "kids": false,
+   "link": "",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x8",
+   "date": "2026-10-31",
+   "time": "",
+   "title": "Divadlo DNO z Vizovic – Vyšetřování ztráty třídní knihy",
+   "meta": "Vstupné 180,-",
+   "poster": "",
+   "img": "",
+   "imgPos": "center",
+   "kids": false,
+   "link": "",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x9",
+   "date": "2026-10-18",
+   "time": "",
+   "title": "Piráti a Lumie: Ostrov splněných přání",
+   "meta": "Festival Popelka Rakovník 2026",
+   "poster": "",
+   "img": "assets/pirati-3588.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#pirati",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x10",
+   "date": "2026-10-16",
+   "time": "",
+   "title": "Šťovík, pečené brambory",
+   "meta": "Soukromá akce",
+   "poster": "",
+   "img": "assets/h/stovik-pecene-brambory/stovik-019.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-stovik-pecene-brambory",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x11",
+   "date": "2026-10-12",
+   "time": "",
+   "title": "Šťovík, pečené brambory",
+   "meta": "Soukromá akce",
+   "poster": "",
+   "img": "assets/h/stovik-pecene-brambory/stovik-019.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-stovik-pecene-brambory",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x12",
+   "date": "2026-09-19",
+   "time": "",
+   "title": "Osm žen",
+   "meta": "Vstupné 180,-",
+   "poster": "",
+   "img": "assets/h/osm-zen/osm-zen-0001.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-osm-zen",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x13",
+   "date": "2026-08-29",
+   "time": "",
+   "title": "Pohádkový les: Cesta kolem světa",
+   "meta": "Start: Areál Lovka Hvozdná",
+   "poster": "",
+   "img": "",
+   "imgPos": "center",
+   "kids": false,
+   "link": "",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x14",
+   "date": "2026-08-28",
+   "time": "",
+   "title": "Letní kino – záznam představení Starci na chmelu",
+   "meta": "Areál Lovka Hvozdná. Vstup zdarma.",
+   "poster": "",
+   "img": "assets/h/starci-na-chmelu/divadlo-017.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-starci-na-chmelu",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x15",
+   "date": "2026-08-02",
+   "time": "",
+   "title": "Sedmimílové boty, aneb hledá se ženich",
+   "meta": "Areál Lovka Hvozdná.",
+   "poster": "",
+   "img": "assets/h/sedmimilove-boty-aneb-hleda-se-zenich/hvozdna-sedmimilove-boty-2022-10-16-1.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-sedmimilove-boty-aneb-hleda-se-zenich",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x16",
+   "date": "2026-07-31",
+   "time": "",
+   "title": "Záhumení Street Band – koncert na Lovce",
+   "meta": "Areál Lovka Hvozdná",
+   "poster": "",
+   "img": "",
+   "imgPos": "center",
+   "kids": false,
+   "link": "",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x17",
+   "date": "2026-07-12",
+   "time": "",
+   "title": "Kocour v botách",
+   "meta": "Luhačovické pouťování – Před radnicí",
+   "poster": "",
+   "img": "assets/h/kocour-v-botach/k20-scaled.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-kocour-v-botach",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x18",
+   "date": "2026-05-31",
+   "time": "",
+   "title": "Piráti a Lumie: Ostrov splněných přání",
+   "meta": "Zájezd Sokolovna Slušovice",
+   "poster": "",
+   "img": "assets/pirati-3588.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#pirati",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x19",
+   "date": "2026-05-22",
+   "time": "",
+   "title": "Osm žen",
+   "meta": "Přehlídka, Klub Starý pivovar Kroměříž",
+   "poster": "",
+   "img": "assets/h/osm-zen/osm-zen-0001.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-osm-zen",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x20",
+   "date": "2026-05-17",
+   "time": "",
+   "title": "Piráti a Lumie: Ostrov splněných přání",
+   "meta": "Vstupné 150,-/100,-",
+   "poster": "",
+   "img": "assets/pirati-3588.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#pirati",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x21",
+   "date": "2026-05-13",
+   "time": "",
+   "title": "Osm žen",
+   "meta": "",
+   "poster": "",
+   "img": "assets/h/osm-zen/osm-zen-0001.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-osm-zen",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x22",
+   "date": "2026-04-11",
+   "time": "",
+   "title": "Pavol Seriš – Takt",
+   "meta": "",
+   "poster": "",
+   "img": "",
+   "imgPos": "center",
+   "kids": false,
+   "link": "",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x23",
+   "date": "2026-03-21",
+   "time": "",
+   "title": "Osm žen",
+   "meta": "",
+   "poster": "",
+   "img": "assets/h/osm-zen/osm-zen-0001.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-osm-zen",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x24",
+   "date": "2026-03-14",
+   "time": "",
+   "title": "Osm žen",
+   "meta": "",
+   "poster": "",
+   "img": "assets/h/osm-zen/osm-zen-0001.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-osm-zen",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x25",
+   "date": "2026-02-13",
+   "time": "",
+   "title": "Šťovík, pečené brambory",
+   "meta": "",
+   "poster": "",
+   "img": "assets/h/stovik-pecene-brambory/stovik-019.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-stovik-pecene-brambory",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x26",
+   "date": "2025-12-27",
+   "time": "",
+   "title": "Osm žen",
+   "meta": "",
+   "poster": "",
+   "img": "assets/h/osm-zen/osm-zen-0001.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-osm-zen",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x27",
+   "date": "2025-12-21",
+   "time": "",
+   "title": "Vánoce v divadle",
+   "meta": "",
+   "poster": "",
+   "img": "assets/vanoce.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#vanoce",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x28",
+   "date": "2025-12-11",
+   "time": "",
+   "title": "Šťovík, pečené brambory",
+   "meta": "",
+   "poster": "",
+   "img": "assets/h/stovik-pecene-brambory/stovik-019.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-stovik-pecene-brambory",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  },
+  {
+   "id": "x29",
+   "date": "2025-12-07",
+   "time": "",
+   "title": "Sedmimílové boty, aneb hledá se ženich",
+   "meta": "",
+   "poster": "",
+   "img": "assets/h/sedmimilove-boty-aneb-hleda-se-zenich/hvozdna-sedmimilove-boty-2022-10-16-1.webp",
+   "imgPos": "center",
+   "kids": false,
+   "link": "#h-sedmimilove-boty-aneb-hleda-se-zenich",
+   "cta": "",
+   "ctaLink": "",
+   "hidden": false
+  }
+ ]
+}

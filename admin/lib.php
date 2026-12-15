@@ -1,0 +1,186 @@
+<?php
+// Divadlo Hvozdná – administrace obsahu: společné funkce
+declare(strict_types=1);
+
+const ROOT = __DIR__ . '/..';
+const PRIV = __DIR__ . '/_private';
+const CONTENT = ROOT . '/data/content.json';
+const BACKUPS = ROOT . '/data/zalohy';
+const UPLOADS = ROOT . '/uploads';
+const MAX_UPLOAD = 8 * 1024 * 1024;
+const KEEP_BACKUPS = 60;
+
+$https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+session_name('dhadmin');
+session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'httponly' => true, 'samesite' => 'Strict', 'secure' => $https]);
+session_start();
+header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: same-origin');
+
+function cfg(): array {
+    static $c = null;
+    if ($c === null) {
+        $f = __DIR__ . '/config.php';
+        if (!is_file($f)) {
+            // první spuštění: vygeneruje se tajný instalační klíč (najdete ho v tomto souboru přes FTP)
+            $key = substr(strtr(base64_encode(random_bytes(18)), '+/', 'kx'), 0, 20);
+            file_put_contents($f, "<?php\n// Instalační klíč pro první nastavení administrace.\n// Po vytvoření prvního účtu už se nepoužívá.\nreturn ['setup_key' => '" . $key . "'];\n", LOCK_EX);
+        }
+        $c = require $f;
+    }
+    return $c;
+}
+function read_json(string $f, $def) {
+    if (!is_file($f)) return $def;
+    $d = json_decode((string)file_get_contents($f), true);
+    return $d === null ? $def : $d;
+}
+function write_json(string $f, $data): void {
+    $dir = dirname($f);
+    if (!is_dir($dir)) mkdir($dir, 0755, true);
+    $tmp = $f . '.tmp' . bin2hex(random_bytes(4));
+    $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if ($json === false || file_put_contents($tmp, $json, LOCK_EX) === false) throw new RuntimeException('Zápis se nezdařil: ' . basename($f));
+    rename($tmp, $f);
+}
+function users(): array { return read_json(PRIV . '/users.json', []); }
+function save_users(array $u): void { write_json(PRIV . '/users.json', $u); }
+function me(): ?string {
+    $u = $_SESSION['user'] ?? null;
+    return ($u && isset(users()[$u])) ? $u : null;
+}
+function csrf(): string {
+    if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(24));
+    return $_SESSION['csrf'];
+}
+function out($data, int $code = 200): void {
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+function fail(string $msg, int $code = 400): void { out(['error' => $msg], $code); }
+
+// --- přihlášení: omezení pokusů
+function ip(): string { return $_SERVER['REMOTE_ADDR'] ?? '?'; }
+function throttle_check(): void {
+    $t = read_json(PRIV . '/throttle.json', []);
+    $now = time();
+    $t = array_filter($t, fn($v) => $v['until'] > $now || $v['first'] > $now - 900);
+    $k = hash('sha256', ip());
+    if (($t[$k]['until'] ?? 0) > $now) fail('Příliš mnoho pokusů. Zkuste to znovu za několik minut.', 429);
+}
+function throttle_hit(bool $ok): void {
+    $t = read_json(PRIV . '/throttle.json', []);
+    $k = hash('sha256', ip());
+    $now = time();
+    if ($ok) { unset($t[$k]); }
+    else {
+        $e = $t[$k] ?? ['n' => 0, 'first' => $now, 'until' => 0];
+        if ($e['first'] < $now - 900) $e = ['n' => 0, 'first' => $now, 'until' => 0];
+        $e['n']++;
+        if ($e['n'] >= 6) $e['until'] = $now + 900;
+        $t[$k] = $e;
+    }
+    write_json(PRIV . '/throttle.json', $t);
+}
+
+// --- čištění obsahu
+function s($v, int $max = 500): string {
+    $v = is_scalar($v) ? (string)$v : '';
+    $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/u', '', $v) ?? '';
+    return mb_substr(trim($v), 0, $max);
+}
+function url_ok($v): string {
+    $v = s($v, 600);
+    if ($v === '') return '';
+    return preg_match('~^(#[\w\-]*|https?://[^\s"<>]+|(assets|uploads|data)/[\w\-./]+|mailto:[^\s"<>]+|tel:[\d+ ]+)$~iu', $v) ? $v : '';
+}
+function date_ok($v): string { $v = s($v, 10); return preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) ? $v : ''; }
+function pos_ok($v): string { $v = s($v, 40); return preg_match('/^[\w%. \-]{1,40}$/u', $v) ? $v : 'center'; }
+function id_ok($v): string { $v = s($v, 40); return preg_match('/^[\w\-]{1,40}$/', $v) ? $v : 'i' . bin2hex(random_bytes(5)); }
+
+function clean_html(string $html): string {
+    $html = mb_substr($html, 0, 20000);
+    $allowed = ['p', 'br', 'strong', 'b', 'em', 'i', 'u', 'ul', 'ol', 'li', 'a'];
+    if (!class_exists('DOMDocument')) {
+        $html = strip_tags($html, '<' . implode('><', $allowed) . '>');
+        $html = preg_replace('/\s(on\w+|style|class|id)\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $html) ?? '';
+        return preg_replace('/href\s*=\s*["\']?\s*javascript:[^"\'>]*["\']?/i', 'href="#"', $html) ?? '';
+    }
+    $doc = new DOMDocument();
+    libxml_use_internal_errors(true);
+    $doc->loadHTML('<?xml encoding="utf-8"?><div id="r">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NONET);
+    libxml_clear_errors();
+    $root = $doc->getElementById('r');
+    if (!$root) return '';
+    $walk = function (DOMNode $n) use (&$walk, $allowed, $doc) {
+        foreach (iterator_to_array($n->childNodes) as $c) {
+            if ($c instanceof DOMElement) {
+                $tag = strtolower($c->tagName);
+                if (in_array($tag, ['script', 'style', 'iframe', 'object', 'embed', 'form'], true)) { $n->removeChild($c); continue; }
+                $walk($c);
+                if (!in_array($tag, $allowed, true)) {
+                    while ($c->firstChild) $n->insertBefore($c->firstChild, $c);
+                    if (in_array($tag, ['div', 'h1', 'h2', 'h3', 'h4'], true)) $n->insertBefore($doc->createElement('br'), $c);
+                    $n->removeChild($c);
+                    continue;
+                }
+                $href = $tag === 'a' ? url_ok($c->getAttribute('href')) : '';
+                foreach (iterator_to_array($c->attributes) as $a) $c->removeAttribute($a->name);
+                if ($tag === 'a') {
+                    $c->setAttribute('href', $href ?: '#');
+                    if (preg_match('~^https?://~i', $href)) { $c->setAttribute('target', '_blank'); $c->setAttribute('rel', 'noopener'); }
+                }
+            } elseif (!($c instanceof DOMText)) {
+                $n->removeChild($c);
+            }
+        }
+    };
+    $walk($root);
+    $res = '';
+    foreach ($root->childNodes as $c) $res .= $doc->saveHTML($c);
+    return trim($res);
+}
+
+function clean_content($c): array {
+    if (!is_array($c)) fail('Neplatná data.');
+    $out = ['banners' => [], 'news' => [], 'program' => []];
+    foreach (array_slice((array)($c['banners'] ?? []), 0, 30) as $b) {
+        if (!is_array($b)) continue;
+        $facts = [];
+        foreach (array_slice((array)($b['facts'] ?? []), 0, 6) as $f) {
+            if (!is_array($f)) continue;
+            $f = ['label' => s($f['label'] ?? '', 40), 'value' => s($f['value'] ?? '', 80), 'note' => s($f['note'] ?? '', 80)];
+            if ($f['label'] !== '' || $f['value'] !== '') $facts[] = $f;
+        }
+        $out['banners'][] = [
+            'id' => id_ok($b['id'] ?? ''), 'title' => s($b['title'] ?? '', 120), 'subtitle' => s($b['subtitle'] ?? '', 120),
+            'tag1' => s($b['tag1'] ?? '', 60), 'tag2' => s($b['tag2'] ?? '', 60), 'text' => s($b['text'] ?? '', 600),
+            'facts' => $facts, 'btnLabel' => s($b['btnLabel'] ?? '', 40), 'btnLink' => url_ok($b['btnLink'] ?? ''),
+            'img' => url_ok($b['img'] ?? ''), 'pos' => pos_ok($b['pos'] ?? ''), 'mpos' => pos_ok($b['mpos'] ?? '50%'),
+            'until' => date_ok($b['until'] ?? ''), 'hidden' => !empty($b['hidden']),
+        ];
+    }
+    foreach (array_slice((array)($c['news'] ?? []), 0, 500) as $n) {
+        if (!is_array($n)) continue;
+        $out['news'][] = [
+            'id' => id_ok($n['id'] ?? ''), 'date' => date_ok($n['date'] ?? '') ?: date('Y-m-d'), 'title' => s($n['title'] ?? '', 160),
+            'img' => url_ok($n['img'] ?? ''), 'html' => clean_html((string)($n['html'] ?? '')), 'hidden' => !empty($n['hidden']),
+        ];
+    }
+    foreach (array_slice((array)($c['program'] ?? []), 0, 2000) as $p) {
+        if (!is_array($p)) continue;
+        $out['program'][] = [
+            'id' => id_ok($p['id'] ?? ''), 'date' => date_ok($p['date'] ?? '') ?: date('Y-m-d'), 'time' => s($p['time'] ?? '', 40),
+            'title' => s($p['title'] ?? '', 160), 'meta' => s($p['meta'] ?? '', 240), 'poster' => s($p['poster'] ?? '', 60),
+            'img' => url_ok($p['img'] ?? ''), 'imgPos' => pos_ok($p['imgPos'] ?? ''), 'kids' => !empty($p['kids']),
+            'link' => url_ok($p['link'] ?? ''), 'cta' => s($p['cta'] ?? '', 30), 'ctaLink' => url_ok($p['ctaLink'] ?? ''),
+            'hidden' => !empty($p['hidden']),
+        ];
+    }
+    return $out;
+}
+function content_version(): string { return is_file(CONTENT) ? md5_file(CONTENT) : ''; }
