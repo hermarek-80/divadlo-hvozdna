@@ -218,6 +218,10 @@ function clean_content($c): array {
             'rep' => ($rep === null || $rep === '') ? null : max(0, min(9999, (int)$rep)), 'last' => s($h['last'] ?? '', 40), 'video' => $vid,
         ];
     }
+    $st = is_array($c['settings'] ?? null) ? $c['settings'] : [];
+    $ga = strtoupper(s($st['ga4'] ?? '', 20));
+    $px = s($st['metaPixel'] ?? '', 20);
+    $out['settings'] = ['ga4' => preg_match('/^G-[A-Z0-9]{4,15}$/', $ga) ? $ga : '', 'metaPixel' => preg_match('/^\d{8,20}$/', $px) ? $px : ''];
     return $out;
 }
 function content_version(): string { return is_file(CONTENT) ? md5_file(CONTENT) : ''; }

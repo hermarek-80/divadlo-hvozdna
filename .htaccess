@@ -1,0 +1,73 @@
+# Divadlo Hvozdná – nastavení serveru (Apache)
+
+ErrorDocument 404 /index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Vždy https a s www
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://www.divadlohvozdna.cz%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^divadlohvozdna\.cz$ [NC]
+RewriteRule ^ https://www.divadlohvozdna.cz%{REQUEST_URI} [R=301,L]
+
+# Starý WordPress: složka se zálohou není veřejná
+RewriteRule ^stary-web(/|$) - [F,L]
+
+# Přesměrování adres ze starého webu
+RewriteRule ^historie/?$ /#historie [R=301,NE,L]
+RewriteRule ^program/?$ /#program [R=301,NE,L]
+RewriteRule ^(archiv|hrali-jsme)/?$ /#archiv [R=301,NE,L]
+RewriteRule ^galerie/?$ /#repertoar [R=301,NE,L]
+RewriteRule ^pronajem-budovy/?$ /#pronajem [R=301,NE,L]
+RewriteRule ^kontakty/?$ /#kontakt [R=301,NE,L]
+RewriteRule ^vanoce-v-divadle/?$ /#vanoce [R=301,NE,L]
+RewriteRule ^je-treba-zabit-sekala/?$ /#h-sekal [R=301,NE,L]
+RewriteRule ^pirati-a-lumie-ostrov-splnenych-prani/?$ /#h-pirati [R=301,NE,L]
+RewriteRule ^facebook/?$ https://www.facebook.com/divadlohvozdna/ [R=301,L]
+RewriteRule ^(sponzori|dekujeme-za-podporu|ical|feed|author|archiv/nezarazene)(/.*)?$ / [R=301,L]
+RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php)(/.*)?$ / [R=301,L]
+# články /2024/05/nazev/ -> úvod s novinkami
+RewriteRule ^\d{4}/\d{2}(/.*)?$ / [R=301,L]
+# stránky představení /nazev-hry/ -> /#h-nazev-hry (neznámé hry skončí na úvodu)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9][a-z0-9\-]+)/?$ /#h-$1 [R=301,NE,L]
+</IfModule>
+
+# Zabezpečení
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+<FilesMatch "^(README\.md|\.gitignore)$">
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+Order allow,deny
+Deny from all
+</IfModule>
+</FilesMatch>
+
+# Komprese
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/plain
+</IfModule>
+
+# Ukládání do mezipaměti prohlížeče
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType font/woff "access plus 1 year"
+ExpiresByType application/font-woff "access plus 1 year"
+ExpiresByType application/pdf "access plus 1 month"
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType application/json "access plus 0 seconds"
+</IfModule>

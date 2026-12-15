@@ -3,7 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Divadlo Hvozdná – náhled</title>
+<title>Divadlo Hvozdná – ochotnické divadlo u Zlína</title>
+<meta name="description" content="Ochotnické divadlo ve Hvozdné u Zlína. Program představení, rezervace vstupenek, repertoár, historie spolku od roku 1909 a pronájem sálu.">
+<link rel="canonical" href="https://www.divadlohvozdna.cz/">
+<meta name="theme-color" content="#0E0D0C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Divadlo Hvozdná">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Divadlo Hvozdná – ochotnické divadlo u Zlína">
+<meta property="og:description" content="Ochotnické divadlo ve Hvozdné u Zlína. Program představení, rezervace vstupenek, repertoár, historie spolku od roku 1909 a pronájem sálu.">
+<meta property="og:url" content="https://www.divadlohvozdna.cz/">
+<meta property="og:image" content="https://www.divadlohvozdna.cz/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Divadlo Hvozdná – diváci v sále divadla">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"PerformingGroup","@id":"https://www.divadlohvozdna.cz/#spolek","name":"Divadlo Hvozdná","legalName":"Kroužek divadelních ochotníků ve Hvozdné z.s.","alternateName":"KDO Hvozdná","url":"https://www.divadlohvozdna.cz/","logo":"https://www.divadlohvozdna.cz/assets/icon-512.png","image":"https://www.divadlohvozdna.cz/assets/og.jpg","foundingDate":"1909","taxID":"66597714","email":"info@divadlohvozdna.cz","address":{"@type":"PostalAddress","streetAddress":"Hlavní 148","postalCode":"763 10","addressLocality":"Hvozdná","addressCountry":"CZ"},"sameAs":["https://www.facebook.com/divadlohvozdna/","https://www.instagram.com/divadlo_hvozdna/","https://vimeo.com/divadlohvozdna"]}</script>
 <link rel="preload" href="assets/fish-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
@@ -273,7 +292,7 @@ textarea{height:110px;padding:12px}
 <div class="field"><label for="ln">Příjmení</label><input id="ln" type="text" required autocomplete="family-name"></div></div>
 <div class="field"><label for="em">E-mail <span class="note">pošleme potvrzení</span></label><input id="em" type="email" required autocomplete="email"></div>
 <div class="field"><label for="tel">Telefon</label><input id="tel" type="tel" required autocomplete="tel"></div>
-<label style="display:flex;gap:10px;font-size:14px;color:var(--ink2)"><input type="checkbox" id="gd" style="width:22px;height:22px;margin:0;accent-color:var(--gold);flex:none">Údaje použijeme jen k vyřízení rezervace. <a href="#kontakt">Zásady ochrany osobních údajů</a></label>
+<label style="display:flex;gap:10px;font-size:14px;color:var(--ink2)"><input type="checkbox" id="gd" style="width:22px;height:22px;margin:0;accent-color:var(--gold);flex:none">Údaje použijeme jen k vyřízení rezervace. <a href="#gdpr">Zásady ochrany osobních údajů</a></label>
 <p id="err" style="margin:0;color:#F0A08C;font-size:15px" hidden></p>
 <button class="btn" type="submit" id="go">Rezervovat</button>
 <p class="note" style="margin:0">Platí se na místě. Dostavte se nejpozději 30 minut před začátkem.</p>
@@ -572,6 +591,27 @@ textarea{height:110px;padding:12px}
 </section>
 
 <!-- JEDNODUCHÉ STRÁNKY -->
+<section class="view" id="v-gdpr"><div class="wrap gdpr" style="padding-block:clamp(28px,4vw,56px);max-width:860px">
+<h1 style="font-size:clamp(40px,5vw,60px);margin-bottom:12px">Ochrana osobních údajů</h1>
+<p class="note">Platné od 1. 1. 2027</p>
+<h2>Kdo údaje zpracovává</h2>
+<p>Správcem osobních údajů je <b>Kroužek divadelních ochotníků ve Hvozdné z.s.</b>, Hlavní 148, 763 10 Hvozdná, IČO 66597714 (dále „spolek“). Kontakt ve věcech osobních údajů: <a href="mailto:info@divadlohvozdna.cz">info@divadlohvozdna.cz</a>.</p>
+<h2>Jaké údaje, proč a jak dlouho</h2>
+<ul>
+<li><b>Rezervace vstupenek</b>: jméno, příjmení, e-mail a telefon. Potřebujeme je k vyřízení rezervace a ke kontaktu v případě změny nebo zrušení představení (plnění smlouvy). Mažeme je nejpozději 3 měsíce po představení.</li>
+<li><b>Poptávka pronájmu sálu</b>: kontakt a údaje o akci. Slouží k vyřízení poptávky a případně k uzavření smlouvy. Bez uzavření smlouvy je mažeme do 6 měsíců, jinak je uchováváme po dobu vyžadovanou zákonem.</li>
+<li><b>Novinky e-mailem</b>: e-mailová adresa, na základě vašeho souhlasu. Odhlásit se můžete kdykoli odkazem v každém e-mailu nebo napsáním na náš e-mail; adresu pak smažeme.</li>
+<li><b>Prodej vstupenek přes externí služby</b> (např. ProLístky): údaje zpracovává provozovatel dané služby podle svých podmínek.</li>
+</ul>
+<h2>Cookies a měření návštěvnosti</h2>
+<p>Web používá jen nezbytné technické ukládání (např. zapamatování světlého či tmavého vzhledu). Měřicí nástroje (Google Analytics, Meta Pixel) se spustí jen tehdy, když s tím souhlasíte v liště o cookies. Souhlas můžete kdykoli změnit odkazem <button type="button" class="lnk" data-ck>Nastavení cookies</button> v patičce webu.</p>
+<p>Videa ze záznamů se přehrávají ze služby Vimeo v režimu bez sledování. Písmo webu se načítá ze služby Google Fonts.</p>
+<h2>Komu údaje předáváme</h2>
+<p>Údaje nikomu neprodáváme. Zpracovávají je jen pověření členové spolku a poskytovatel webhostingu. Při měření návštěvnosti (jen se souhlasem) také Google a Meta.</p>
+<h2>Vaše práva</h2>
+<p>Máte právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost a vznést námitku; souhlas můžete kdykoli odvolat. Pokud se domníváte, že s údaji nakládáme v rozporu s předpisy, můžete se obrátit na <a href="https://uoou.gov.cz" target="_blank" rel="noopener">Úřad pro ochranu osobních údajů</a>.</p>
+</div></section>
+
 <section class="view" id="v-kontakt"><div class="wrap" style="padding-block:clamp(28px,4vw,56px)">
 <h1 style="font-size:clamp(40px,5vw,60px);margin-bottom:24px">Kontakt</h1>
 <div class="box" style="margin-bottom:32px"><h2 style="font-size:clamp(24px,2.6vw,30px);margin:0 0 14px">Fakturační údaje</h2>
@@ -603,13 +643,18 @@ footer{background:#080707;border-top:1px solid var(--line)}
 .ft4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;padding-block:44px;font-size:15px;color:var(--ink2)}
 .ft4 div{display:flex;flex-direction:column;gap:4px}.ft4 b{color:var(--ink)}
 </style>
+<div class="ck" id="ck" hidden role="dialog" aria-label="Souhlas s cookies"><div class="wrap ckin"><div><b>Cookies a měření návštěvnosti</b><p>Rádi bychom měřili návštěvnost webu, abychom věděli, co vás zajímá. Měřicí nástroje spustíme jen s vaším souhlasem. <a href="#gdpr">Více informací</a></p>
+<div id="ckMore" hidden class="ckmore"><label class="chk2"><input type="checkbox" checked disabled> Nezbytné (vždy zapnuto)</label><label class="chk2"><input type="checkbox" id="ckStat"> Statistiky návštěvnosti (Google Analytics)</label><label class="chk2"><input type="checkbox" id="ckMkt"> Marketing (Meta Pixel)</label><button type="button" class="btn ghost" id="ckSave">Uložit volbu</button></div></div>
+<div class="ckb"><button type="button" class="btn" id="ckAll">Přijmout vše</button><button type="button" class="btn ghost" id="ckNec">Jen nezbytné</button><button type="button" class="lnk" id="ckSet">Nastavit</button></div></div></div>
+<style>.ck{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg2,#161412);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.35)}.ckin{display:flex;gap:16px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:18px}.ckin p{margin:4px 0 0;color:var(--ink2);font-size:15px;max-width:56em}.ckb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ckmore{display:flex;flex-direction:column;gap:8px;margin-top:12px;align-items:flex-start}.chk2{display:flex;gap:10px;align-items:center;font-size:15px}.chk2 input{width:18px;height:18px;accent-color:var(--ink)}
+.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}.gdpr h2{font-size:clamp(24px,2.6vw,30px);margin:32px 0 10px}.gdpr p,.gdpr li{color:var(--ink2)}.gdpr ul{padding-left:20px}.gdpr li{margin-bottom:8px}.gdpr a,.gdpr .lnk{color:var(--ink)}</style>
 <footer><div class="wrap ft4">
 <div><b class="os" style="font-size:20px;font-weight:500">Divadlo Hvozdná</b><span>Kroužek divadelních ochotníků ve Hvozdné z.s.</span><span>IČO 66597714</span></div>
 <div><b>Kde nás najdete</b><span>Hlavní 148, 763 10 Hvozdná</span><a href="https://mapy.cz/zakladni?q=Hlavn%C3%AD%20148%20Hvozdn%C3%A1" target="_blank" rel="noopener">Mapa a parkování</a></div>
 <div><b>Rezervace vstupenek</b><span>Jana Polášková</span><span>+420 723 230 621</span></div>
 <div><b>Sledujte nás</b><a href="https://www.facebook.com/divadlohvozdna/?locale=cs_CZ" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/divadlo_hvozdna/" target="_blank" rel="noopener">Instagram</a><a href="https://vimeo.com/divadlohvozdna" target="_blank" rel="noopener">Vimeo</a></div>
 </div>
-<p class="wrap note" style="padding-bottom:24px;margin:0">Náhled redesignu. Fotky ze zkoušek a představení, u akcí bez fotek zatím barevné plochy.</p>
+<p class="wrap note" style="padding-bottom:24px;margin:0;display:flex;gap:8px 20px;flex-wrap:wrap"><span>© <span id="yr">2026</span> Kroužek divadelních ochotníků ve Hvozdné z.s.</span><a href="#gdpr">Ochrana osobních údajů</a><button type="button" class="lnk" id="ckOpen" hidden>Nastavení cookies</button></p>
 </footer>
 
 <script>
@@ -645,7 +690,14 @@ function renderNews(){const ns=C.news.filter(n=>!n.hidden).sort((a,b)=>b.date.lo
  const art=n=>`<article class="nw">${n.img?`<button type="button" class="ph nwp" data-full="${safeUrl(n.img)}" aria-label="Zvětšit plakát: ${esc(n.title)}"><img src="${safeUrl(n.img)}" alt="" loading="lazy"></button>`:'<span></span>'}<div class="nwb"><time class="note">${fmtD(n.date,true).replace(/^\S+ /,'')}</time><h3>${esc(n.title)}</h3><div class="nwt">${n.html||''}</div></div></article>`;
  $('#nwTop').innerHTML=ns.slice(0,3).map(art).join('');$('#nwRest').innerHTML=ns.slice(3).map(art).join('');
  const b=$('#nwBtn');b.hidden=ns.length<=3;b.dataset.n=ns.length-3;b.textContent=`Zobrazit další novinky (${ns.length-3})`}
-function applyContent(c){C=c;const sh=(c.shows||[]).filter(x=>!x.hidden);REP=sh.filter(x=>x.cur);HR=sh.filter(x=>!x.cur);RLIST=REP.map(r=>({s:'h-'+r.s,t:r.t,au:r.au,img:r.hero||r.ph[0]||'',kids:r.kids}));renderBanners();renderNews();renderProgram();route()}
+const TT={uvod:'',program:'Program',repertoar:'Repertoár',archiv:'Archiv inscenací',historie:'Historie',pronajem:'Pronájem sálu',krouzek:'Dětský kroužek',kontakt:'Kontakt',vanoce:'Vánoce v divadle',gdpr:'Ochrana osobních údajů',rezervace:'Rezervace',galerie:'Galerie'};const DEF_T=document.title,DEF_D=document.querySelector('meta[name=description]').content;
+function setMeta(v,h){let ti='',de='';if(v==='hd'){const s=[...REP,...HR].find(x=>'h-'+x.s===h);if(s){ti=s.t;de=(s.lead&&s.lead[0]||'').slice(0,155)}}else if(v==='repertoar')ti=h==='archiv'?TT.archiv:TT.repertoar;else ti=TT[v]||'';
+ document.title=ti?ti+' – Divadlo Hvozdná':DEF_T;document.querySelector('meta[name=description]').content=de||DEF_D;
+ const c=document.querySelector('link[rel=canonical]');if(c)c.href='https://www.divadlohvozdna.cz/'+(h&&v!=='uvod'?'#'+h:'');trackPage()}
+function eventsLd(){const up=upcoming().slice(0,20);let el=document.getElementById('evLd');if(!el){el=document.createElement('script');el.type='application/ld+json';el.id='evLd';document.head.append(el)}
+ const abs=u=>/^https?:/.test(u)?u:'https://www.divadlohvozdna.cz/'+u;
+ el.textContent=JSON.stringify(up.map(s=>{const tm=(s.time||'').match(/^(\d{1,2})[:.](\d{2})/);const price=((s.meta||'').match(/(\d+)\s*Kč/)||[])[1];return {'@context':'https://schema.org','@type':'TheaterEvent',name:s.title,startDate:tm?(()=>{const hh=tm[1].padStart(2,'0'),o=-new Date(`${s.date}T${hh}:${tm[2]}:00`).getTimezoneOffset();return `${s.date}T${hh}:${tm[2]}:00${o<0?'-':'+'}${String(Math.floor(Math.abs(o)/60)).padStart(2,'0')}:${String(Math.abs(o)%60).padStart(2,'0')}`})():s.date,eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',location:{'@type':'PerformingArtsTheater',name:'Divadlo Hvozdná',address:{'@type':'PostalAddress',streetAddress:'Hlavní 148',postalCode:'763 10',addressLocality:'Hvozdná',addressCountry:'CZ'}},organizer:{'@id':'https://www.divadlohvozdna.cz/#spolek'},image:s.img?[abs(s.img)]:undefined,description:s.meta||undefined,url:'https://www.divadlohvozdna.cz/'+(s.link||'#program'),offers:price?{'@type':'Offer',price,priceCurrency:'CZK',availability:'https://schema.org/InStock',url:/^https?:/.test(s.ctaLink||'')?s.ctaLink:'https://www.divadlohvozdna.cz/'+(s.ctaLink||'#program')}:undefined}}))}
+function applyContent(c){C=c;const sh=(c.shows||[]).filter(x=>!x.hidden);REP=sh.filter(x=>x.cur);HR=sh.filter(x=>!x.cur);RLIST=REP.map(r=>({s:'h-'+r.s,t:r.t,au:r.au,img:r.hero||r.ph[0]||'',kids:r.kids}));renderBanners();renderNews();renderProgram();eventsLd();initTracking(c.settings||{});route()}
 
 let lbList=[],lbI=0;const lbShow=()=>{$('#lbi').src=lbList[lbI].dataset.full;$('#lbi').alt=lbList[lbI].querySelector('img').alt};
 document.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;lbList=[...(b.closest('.hz-art')||b.parentElement).querySelectorAll('.ph')];lbI=lbList.indexOf(b);lbShow();$('#lb').classList.add('on');$('#lbx').focus()});
@@ -712,15 +764,29 @@ function freeSetRemove(){sel.forEach(id=>freeSet.delete(id))}
 $('#nl').onsubmit=e=>{e.preventDefault();$('#nlok').hidden=false};
 $('#pf').onsubmit=e=>{e.preventDefault();$('#pok').hidden=false};
 /* router */
-const views=['historie','vanoce','uvod','program','repertoar','archiv','rezervace','pronajem','kontakt','krouzek','galerie'];
-function route(){let h=location.hash.slice(1);if(h==='hrali')h='archiv';if(h==='sekal'||h==='pirati'){location.replace('#h-'+h);return}let v=views.includes(h)?h:'uvod';if(h==='archiv'||h==='repertoar'){v='repertoar';const ar=h==='archiv';$('#rArch').hidden=!ar;$('#rNow').hidden=ar;$('#tabArch').classList.toggle('cur',ar);$('#tabNow').classList.toggle('cur',!ar)}if(h.startsWith('rezervace')){v='rezervace';rzSet(RZ[h.slice(10)]?h.slice(10):'pirati')}if(h.startsWith('h-')&&renderHD(h.slice(2)))v='hd';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav.main a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(['hd','repertoar'].includes(v)?'repertoar':v==='vanoce'?'program':v)));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');window.scrollTo(0,0)}
+const views=['historie','vanoce','uvod','program','repertoar','archiv','gdpr','rezervace','pronajem','kontakt','krouzek','galerie'];
+function route(){let h=location.hash.slice(1);if(h==='hrali')h='archiv';if(h==='sekal'||h==='pirati'){location.replace('#h-'+h);return}let v=views.includes(h)?h:'uvod';if(h==='archiv'||h==='repertoar'){v='repertoar';const ar=h==='archiv';$('#rArch').hidden=!ar;$('#rNow').hidden=ar;$('#tabArch').classList.toggle('cur',ar);$('#tabNow').classList.toggle('cur',!ar)}if(h.startsWith('rezervace')){v='rezervace';rzSet(RZ[h.slice(10)]?h.slice(10):'pirati')}if(h.startsWith('h-')&&renderHD(h.slice(2)))v='hd';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav.main a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(['hd','repertoar'].includes(v)?'repertoar':v==='vanoce'?'program':v)));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');window.scrollTo(0,0);setMeta(v,h)}
 $('#nwBtn').onclick=e=>{const r=$('#nwRest'),o=r.hidden;r.hidden=!o;e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Skrýt starší novinky':`Zobrazit další novinky (${e.currentTarget.dataset.n})`};
 
 const NBRE=/(^|[\s („"'–—\/])([kKsSvVzZoOuUaAiI])[ \t\n\r]+(?=\S)/g;
 const nbFix=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode&&n.parentNode.nodeName;return /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE)$/.test(p)?2:1}});let n;while(n=w.nextNode()){const v=n.nodeValue;if(v.length<2)continue;const t=v.replace(NBRE,'$1$2 ').replace(NBRE,'$1$2 ');if(t!==v)n.nodeValue=t}};
 nbFix(document.body);let nbT;new MutationObserver(()=>{clearTimeout(nbT);nbT=setTimeout(()=>nbFix(document.body),30)}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hz]');if(!b)return;document.getElementById(b.dataset.hz)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
-addEventListener('hashchange',route);route();draw();
+addEventListener('hashchange',route);let TRK={ga:'',px:''},ckState=null,trkOn=false;
+try{ckState=JSON.parse(localStorage.getItem('ck')||'null')}catch(e){}
+function initTracking(s){TRK={ga:/^G-[A-Z0-9]{4,15}$/.test(s.ga4||'')?s.ga4:'',px:/^\d{8,20}$/.test(s.metaPixel||'')?s.metaPixel:''};
+ $('#ckOpen').hidden=!(TRK.ga||TRK.px);if(!TRK.ga&&!TRK.px)return;if(ckState)applyConsent();else $('#ck').hidden=false}
+function applyConsent(){if(!ckState||!ckState.stat||trkOn)return;trkOn=true;
+ if(TRK.ga){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+TRK.ga;document.head.append(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',TRK.ga,{anonymize_ip:true,send_page_view:false})}
+ if(TRK.px&&ckState.mkt){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',TRK.px)}
+ trackPage()}
+function trackPage(){if(!trkOn)return;if(window.gtag&&TRK.ga)gtag('event','page_view',{page_title:document.title,page_location:location.href});if(window.fbq&&ckState&&ckState.mkt)fbq('track','PageView')}
+function saveCk(stat,mkt){const had=trkOn;ckState={stat,mkt,t:Date.now()};try{localStorage.setItem('ck',JSON.stringify(ckState))}catch(e){}$('#ck').hidden=true;if(had&&!stat){location.reload();return}applyConsent()}
+$('#ckAll').onclick=()=>saveCk(true,true);$('#ckNec').onclick=()=>saveCk(false,false);
+$('#ckSet').onclick=()=>{$('#ckMore').hidden=!$('#ckMore').hidden};$('#ckSave').onclick=()=>saveCk($('#ckStat').checked,$('#ckMkt').checked);
+document.addEventListener('click',e=>{if(e.target.closest('#ckOpen,[data-ck]')){$('#ckStat').checked=!!(ckState&&ckState.stat);$('#ckMkt').checked=!!(ckState&&ckState.mkt);$('#ckMore').hidden=false;$('#ck').hidden=false}});
+$('#yr').textContent=new Date().getFullYear();
+route();draw();
 fetch('data/content.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(applyContent).catch(e=>console.error('Obsah se nenačetl',e));
 $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
 }

@@ -64,7 +64,7 @@ function setupView() {
 }
 
 /* ---------- hlavní rozvržení ---------- */
-const TABS = [['program', 'Program'], ['shows', 'Inscenace'], ['banners', 'Bannery'], ['news', 'Novinky'], ['backups', 'Zálohy'], ['account', 'Účet']];
+const TABS = [['program', 'Program'], ['shows', 'Inscenace'], ['banners', 'Bannery'], ['news', 'Novinky'], ['settings', 'Nastavení'], ['backups', 'Zálohy'], ['account', 'Účet']];
 function shell() {
   app.innerHTML = `<header class="top"><div class="in"><div class="brand"><img src="../assets/logo-lockup.png" alt="Divadlo Hvozdná"><span>administrace</span></div>
 <nav class="tabs" role="tablist">${TABS.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}">${l}</button>`).join('')}</nav>
@@ -85,7 +85,7 @@ function fillLinks() {
   const sh = C.shows.map(x => ['#h-' + x.s, x.t + (x.cur ? ' (repertoár)' : ' (archiv)')]);
   dl.innerHTML = [...sh, ...LINKS_STATIC].map(([v, l]) => `<option value="${h(v)}">${h(l)}</option>`).join('');
 }
-function go(t) { tab = t; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); fillLinks(); ({ banners: vBanners, program: vProgram, shows: vShows, news: vNews, backups: vBackups, account: vAccount })[t](); }
+function go(t) { tab = t; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); fillLinks(); ({ banners: vBanners, program: vProgram, shows: vShows, news: vNews, settings: vSettings, backups: vBackups, account: vAccount })[t](); }
 
 async function save() {
   const b = $('#saveBtn'); b.disabled = true; b.textContent = 'Ukládám…';
@@ -427,6 +427,24 @@ ${imgField('Plakát / obrázek', n, 'img', null, { poster: true, hint: 'zobrazí
 ${chk('Skrýt na webu', 'hidden', n.hidden)}
 </div>
 <div class="edfoot"><span></span><button class="btn danger" type="button" id="del">Smazat novinku</button></div>`;
+}
+
+/* ---------- NASTAVENÍ ---------- */
+function vSettings() {
+  C.settings = C.settings || { ga4: '', metaPixel: '' };
+  const s = C.settings;
+  $('#main').innerHTML = `<section class="panel" style="max-width:760px" id="ed"><h2 style="margin-top:0">Měření návštěvnosti</h2>
+<p class="note" style="margin-top:0">Když vyplníte některý kód, zobrazí se návštěvníkům lišta se souhlasem s cookies a měření se spustí jen po jejich souhlasu. Prázdné pole = měření vypnuté.</p>
+<div class="fg">${fld('Google Analytics 4 – ID měření', 'ga4', s.ga4, { hint: 'najdete v Google Analytics → Správce → Datové proudy', ph: 'G-XXXXXXXXXX' })}
+${fld('Meta (Facebook) Pixel – ID', 'metaPixel', s.metaPixel, { hint: 'jen pokud budete inzerovat na Facebooku/Instagramu', ph: '123456789012345' })}
+<p class="err" id="sErr" hidden></p></div></section>`;
+  bindEditor(s, () => {
+    const bad = [];
+    if (s.ga4 && !/^G-[A-Z0-9]{4,15}$/i.test(s.ga4.trim())) bad.push('ID Google Analytics má tvar G-XXXXXXXXXX');
+    if (s.metaPixel && !/^\d{8,20}$/.test(s.metaPixel.trim())) bad.push('ID Meta Pixelu obsahuje jen číslice');
+    s.ga4 = s.ga4.trim(); s.metaPixel = s.metaPixel.trim();
+    $('#sErr').textContent = bad.join('. '); $('#sErr').hidden = !bad.length;
+  });
 }
 
 /* ---------- ZÁLOHY ---------- */

@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /data/zalohy/
+
+Sitemap: https://www.divadlohvozdna.cz/sitemap.xml
