@@ -178,9 +178,18 @@ function vProgram() {
     bindImg(cur, 'img', 'imgPos', { max: 1600 }, vProgram);
     $('#dup').onclick = () => { const n = clone(cur); n.id = uid('p'); n.date = ''; C.program.push(n); sel.program = n.id; setDirty(); vProgram(); $('#ed input[data-k=date]')?.focus(); };
     $('#del').onclick = () => { if (!confirm(`Smazat termín „${cur.title || 'bez názvu'}“?`)) return; C.program = C.program.filter(p => p !== cur); sel.program = null; setDirty(); vProgram(); };
-    $('#ctaPreset').onchange = e => { const v = e.target.value; if (!v) return; $('#ed [data-k=cta]').value = v; cur.cta = v; setDirty(); e.target.value = ''; };
+    $$('#ed input[name=ctaType]').forEach(r => r.onchange = () => {
+      const v = r.value;
+      if (v === 'none') { cur.cta = ''; cur.ctaLink = ''; }
+      if (v === 'ext') { if (!['Rezervovat', 'Koupit vstupenky', 'Vstupenky'].includes(cur.cta)) cur.cta = 'Rezervovat'; if (!/^https?:\/\//.test(cur.ctaLink)) cur.ctaLink = ''; }
+      if (v === 'int') { if (!cur.cta) cur.cta = 'Více'; if (/^https?:\/\//.test(cur.ctaLink)) cur.ctaLink = ''; }
+      setDirty(); vProgram(); $(`#ed input[name=ctaType][value=${v}]`)?.focus();
+    });
+    const cl = $('#ed input[type=url][data-k=ctaLink]');
+    if (cl) cl.addEventListener('input', () => { const ok = /^https?:\/\/\S+\.\S+/.test(cl.value); $('#extNote').innerHTML = ok ? 'Tlačítko se otevře v novém okně. <a href="' + h(cl.value) + '" target="_blank" rel="noopener">Vyzkoušet odkaz ↗</a>' : 'Vložte celou adresu začínající https://'; });
   }
 }
+const ctaType = p => !p.cta && !p.ctaLink ? 'none' : /^https?:\/\//.test(p.ctaLink || '') || (!p.ctaLink && ['Rezervovat', 'Koupit vstupenky', 'Vstupenky'].includes(p.cta)) ? 'ext' : 'int';
 function refreshItem(x, kind, title, sub) {
   const el = $(`#list .it[data-id="${CSS.escape(x.id)}"]`); if (!el) return;
   $('b', el).innerHTML = h(title || '(bez názvu)') + (x.hidden ? '<span class="badge">skryto</span>' : '');
@@ -194,10 +203,18 @@ ${fld('Název představení', 'title', p.title)}
 ${fld('Popisek pod názvem', 'meta', p.meta, { hint: 'žánr · délka · vstupné', ph: 'Komedie · 200 Kč' })}
 ${imgField('Fotka', p, 'img', 'imgPos', { max: 1600 })}
 ${fld('Text na fotce', 'poster', p.poster, { hint: 'velký nápis přes fotku, nepovinné' })}
-<fieldset><legend>Odkazy</legend>
-${fld('Kam vede název a fotka', 'link', p.link, { list: 'links', hint: 'detail představení; vyberte ze seznamu nebo vložte adresu', ph: '#h-osm-zen' })}
-<div class="g2"><label class="f"><span>Text tlačítka <small>prázdné = bez tlačítka</small></span><span style="display:flex;gap:8px"><input type="text" data-k="cta" value="${h(p.cta)}"><select id="ctaPreset" aria-label="Vybrat text" style="width:auto"><option value="">…</option><option>Rezervovat</option><option>Koupit vstupenky</option><option>Více</option></select></span></label>
-${fld('Kam vede tlačítko', 'ctaLink', p.ctaLink, { list: 'links', hint: 'rezervace nebo odkaz na ProLístky', ph: 'https://prolistky.cz/akce/…' })}</div>
+<fieldset><legend>Odkaz na detail</legend>
+${fld('Kam vede název a fotka', 'link', p.link, { list: 'links', hint: 'detail představení; vyberte ze seznamu', ph: '#h-osm-zen' })}
+</fieldset>
+<fieldset><legend>Rezervace a vstupenky</legend>
+<div style="display:flex;gap:18px;flex-wrap:wrap" role="radiogroup" aria-label="Typ tlačítka">
+<label class="chk"><input type="radio" name="ctaType" value="none"${ctaType(p) === 'none' ? ' checked' : ''}> Bez tlačítka</label>
+<label class="chk"><input type="radio" name="ctaType" value="ext"${ctaType(p) === 'ext' ? ' checked' : ''}> Rezervace na externím webu</label>
+<label class="chk"><input type="radio" name="ctaType" value="int"${ctaType(p) === 'int' ? ' checked' : ''}> Odkaz na stránku tohoto webu</label></div>
+${ctaType(p) === 'ext' ? `<div class="g2"><label class="f"><span>Text tlačítka</span><select data-k="cta">${['Rezervovat', 'Koupit vstupenky', 'Vstupenky'].map(o => `<option${p.cta === o ? ' selected' : ''}>${o}</option>`).join('')}${['Rezervovat', 'Koupit vstupenky', 'Vstupenky'].includes(p.cta) ? '' : `<option selected>${h(p.cta)}</option>`}</select></label>
+${fld('Adresa rezervace', 'ctaLink', p.ctaLink, { type: 'url', hint: 'např. ProLístky, GoOut, Google formulář', ph: 'https://prolistky.cz/akce/…' })}</div>
+<p class="note" style="margin:0" id="extNote">${/^https?:\/\//.test(p.ctaLink) ? 'Tlačítko se otevře v novém okně. <a href="' + h(p.ctaLink) + '" target="_blank" rel="noopener">Vyzkoušet odkaz ↗</a>' : 'Vložte celou adresu začínající https://'}</p>` : ''}
+${ctaType(p) === 'int' ? `<div class="g2">${fld('Text tlačítka', 'cta', p.cta, { ph: 'Více' })}${fld('Kam vede tlačítko', 'ctaLink', p.ctaLink, { list: 'links', ph: '#rezervace-osm' })}</div>` : ''}
 </fieldset>
 ${chk('Skrýt na webu', 'hidden', p.hidden)}
 </div>
@@ -234,7 +251,7 @@ ${area('Text', 'text', b.text)}
 ${b.facts.map((f, i) => `<div class="row"><input type="text" data-k="facts.${i}.label" value="${h(f.label)}" placeholder="Kdy" aria-label="Popis"><input type="text" data-k="facts.${i}.value" value="${h(f.value)}" placeholder="pá 15. 1. 2027" aria-label="Hodnota"><input type="text" data-k="facts.${i}.note" value="${h(f.note)}" placeholder="19:00 (menší řádek)" aria-label="Doplněk"><button class="ic" type="button" data-rmf="${i}" aria-label="Odebrat řádek">×</button></div>`).join('')}
 ${b.facts.length < 4 ? '<div><button class="btn ghost sm" type="button" id="addFact">+ Přidat údaj</button></div>' : ''}
 </fieldset>
-<div class="g2">${fld('Text tlačítka', 'btnLabel', b.btnLabel, { hint: 'prázdné = bez tlačítka' })}${fld('Kam vede tlačítko', 'btnLink', b.btnLink, { list: 'links', ph: '#h-osm-zen' })}</div>
+<div class="g2">${fld('Text tlačítka', 'btnLabel', b.btnLabel, { hint: 'prázdné = bez tlačítka' })}${fld('Kam vede tlačítko', 'btnLink', b.btnLink, { list: 'links', hint: 'stránka webu nebo adresa externí rezervace', ph: 'https://prolistky.cz/akce/…' })}</div>
 <div class="g2">${fld('Zobrazovat do', 'until', b.until, { type: 'date', hint: 'den konání; prázdné = stále' })}<div style="display:flex;align-items:flex-end;padding-bottom:10px">${chk('Skrýt na webu', 'hidden', b.hidden)}</div></div>
 </div>
 <div class="edfoot"><span></span><button class="btn danger" type="button" id="del">Smazat banner</button></div>`;
