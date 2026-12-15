@@ -10,7 +10,7 @@ RewriteBase /
 # Vždy https a s www
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-RewriteRule ^ https://www.divadlohvozdna.cz%{REQUEST_URI} [R=301,L]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTP_HOST} ^divadlohvozdna\.cz$ [NC]
 RewriteRule ^ https://www.divadlohvozdna.cz%{REQUEST_URI} [R=301,L]
 
