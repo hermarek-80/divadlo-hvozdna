@@ -440,7 +440,7 @@ function vSettings() {
 <div class="fg">${fld('Google Analytics 4 – ID měření', 'ga4', s.ga4, { hint: 'najdete v Google Analytics → Správce → Datové proudy', ph: 'G-XXXXXXXXXX' })}
 ${fld('Meta (Facebook) Pixel – ID', 'metaPixel', s.metaPixel, { hint: 'jen pokud budete inzerovat na Facebooku/Instagramu', ph: '123456789012345' })}
 <p class="err" id="sErr" hidden></p></div>
-<h2 style="margin:32px 0 6px">Formuláře</h2><div class="fg">${fld('E-mail pro poptávky pronájmu', 'rentalEmail', s.rentalEmail || '', { type: 'text', hint: 'prázdné = vjonasek@seznam.cz', ph: 'vjonasek@seznam.cz' })}</div></section>`;
+<h2 style="margin:32px 0 6px">Formuláře</h2><div class="fg">${fld('E-mail pro poptávky pronájmu', 'rentalEmail', s.rentalEmail || '', { type: 'text', hint: 'prázdné = vjonasek@seznam.cz', ph: 'vjonasek@seznam.cz' })}${fld('E-mail pro objednávky představení (zájezdy)', 'tourEmail', s.tourEmail || '', { type: 'text', hint: 'prázdné = info@divadlohvozdna.cz', ph: 'info@divadlohvozdna.cz' })}</div></section>`;
   bindEditor(s, () => {
     const bad = [];
     if (s.ga4 && !/^G-[A-Z0-9]{4,15}$/i.test(s.ga4.trim())) bad.push('ID Google Analytics má tvar G-XXXXXXXXXX');

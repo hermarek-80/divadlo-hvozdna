@@ -6,6 +6,7 @@ header('Cache-Control: no-store');
 
 const FROM = 'info@divadlohvozdna.cz';           // odesílatel musí být z domény webu (WEDOS)
 const DEFAULT_TO = 'vjonasek@seznam.cz';
+const DEFAULT_TOUR = 'info@divadlohvozdna.cz';
 const LIMIT_FILE = __DIR__ . '/admin/_private/poptavky-limit.json';
 
 function done(bool $ok, string $msg, int $code = 200): void {
@@ -28,6 +29,10 @@ if (!is_array($in)) done(false, 'Neplatná data.', 400);
 if (!empty($in['web'])) done(true, 'Děkujeme, poptávku jsme přijali.');
 if ((int)($in['t'] ?? 0) < 3000) done(false, 'Formulář byl odeslán příliš rychle, zkuste to prosím znovu.', 400);
 
+$kind = ($in['kind'] ?? '') === 'zajezd' ? 'zajezd' : 'pronajem';
+$show = clean($in['show'] ?? '', 120);
+$place = clean($in['place'] ?? '', 120);
+$when = clean($in['when'] ?? '', 80);
 $date = clean($in['date'] ?? '', 10);
 $type = clean($in['type'] ?? '', 40);
 $guests = clean($in['guests'] ?? '', 20);
@@ -35,7 +40,8 @@ $name = clean($in['name'] ?? '', 80);
 $contact = clean($in['contact'] ?? '', 120);
 $note = clean($in['note'] ?? '', 2000);
 
-if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) done(false, 'Vyplňte prosím datum akce.', 400);
+if ($kind === 'pronajem' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) done(false, 'Vyplňte prosím datum akce.', 400);
+if ($kind === 'zajezd' && ($show === '' || $place === '')) done(false, 'Vyplňte prosím místo představení.', 400);
 if ($contact === '') done(false, 'Vyplňte prosím e-mail nebo telefon.', 400);
 $isMail = (bool)filter_var($contact, FILTER_VALIDATE_EMAIL);
 if (!$isMail && !preg_match('/^[+\d][\d\s\/-]{7,}$/', $contact)) done(false, 'Zadejte prosím platný e-mail nebo telefon.', 400);
@@ -50,26 +56,41 @@ $lim[$ip][] = $now;
 @file_put_contents(LIMIT_FILE, json_encode($lim), LOCK_EX);
 
 // příjemce lze změnit v administraci (Nastavení)
-$to = DEFAULT_TO;
 $c = json_decode((string)@file_get_contents(__DIR__ . '/data/content.json'), true);
-if (!empty($c['settings']['rentalEmail']) && filter_var($c['settings']['rentalEmail'], FILTER_VALIDATE_EMAIL)) $to = $c['settings']['rentalEmail'];
-
-[$y, $m, $d] = explode('-', $date);
-$dateCz = (int)$d . '. ' . (int)$m . '. ' . $y;
-$body = "Nová poptávka pronájmu z webu divadlohvozdna.cz\n\n"
-    . "Datum akce:   $dateCz\n"
-    . "Typ akce:     $type\n"
-    . "Počet hostů:  " . ($guests !== '' ? $guests : '–') . "\n"
-    . "Jméno:        " . ($name !== '' ? $name : '–') . "\n"
-    . "Kontakt:      $contact\n"
-    . ($note !== '' ? "\nPoznámka:\n$note\n" : '')
-    . "\n—\nOdesláno " . date('j. n. Y H:i') . ($isMail ? "\nNa tento e-mail můžete rovnou odpovědět." : '') . "\n";
-
-$subject = '=?UTF-8?B?' . base64_encode("Poptávka pronájmu: $type, $dateCz") . '?=';
+$st = $c['settings'] ?? [];
+if ($kind === 'zajezd') {
+    $to = (!empty($st['tourEmail']) && filter_var($st['tourEmail'], FILTER_VALIDATE_EMAIL)) ? $st['tourEmail'] : DEFAULT_TOUR;
+    $body = "Nová objednávka představení z webu divadlohvozdna.cz\n\n"
+        . "Představení:  $show\n"
+        . "Kdy:          " . ($when !== '' ? $when : '–') . "\n"
+        . "Kde:          $place\n"
+        . "Jméno:        " . ($name !== '' ? $name : '–') . "\n"
+        . "Kontakt:      $contact\n"
+        . ($note !== '' ? "\nPoznámka:\n$note\n" : '');
+    $subj = "Objednávka představení: $show";
+    $fail = 'Objednávku se nepodařilo odeslat. Zavolejte nám prosím na +420 777 225 672.';
+    $okMsg = 'Děkujeme, objednávku jsme odeslali. Ozveme se vám co nejdříve.';
+} else {
+    $to = (!empty($st['rentalEmail']) && filter_var($st['rentalEmail'], FILTER_VALIDATE_EMAIL)) ? $st['rentalEmail'] : DEFAULT_TO;
+    [$y, $m, $d] = explode('-', $date);
+    $dateCz = (int)$d . '. ' . (int)$m . '. ' . $y;
+    $body = "Nová poptávka pronájmu z webu divadlohvozdna.cz\n\n"
+        . "Datum akce:   $dateCz\n"
+        . "Typ akce:     $type\n"
+        . "Počet hostů:  " . ($guests !== '' ? $guests : '–') . "\n"
+        . "Jméno:        " . ($name !== '' ? $name : '–') . "\n"
+        . "Kontakt:      $contact\n"
+        . ($note !== '' ? "\nPoznámka:\n$note\n" : '');
+    $subj = "Poptávka pronájmu: $type, $dateCz";
+    $fail = 'Poptávku se nepodařilo odeslat. Zavolejte nám prosím na +420 604 296 127.';
+    $okMsg = 'Děkujeme, poptávku jsme odeslali. Ozveme se vám co nejdříve.';
+}
+$body .= "\n—\nOdesláno " . date('j. n. Y H:i') . ($isMail ? "\nNa tento e-mail můžete rovnou odpovědět." : '') . "\n";
+$subject = '=?UTF-8?B?' . base64_encode($subj) . '?=';
 $headers = "From: =?UTF-8?B?" . base64_encode('Web Divadla Hvozdná') . "?= <" . FROM . ">\r\n"
     . ($isMail ? "Reply-To: $contact\r\n" : '')
     . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n";
 
 $ok = @mail($to, $subject, $body, $headers, '-f' . FROM);
-if (!$ok) done(false, 'Poptávku se nepodařilo odeslat. Zavolejte nám prosím na +420 604 296 127.', 500);
-done(true, 'Děkujeme, poptávku jsme odeslali. Ozveme se vám co nejdříve.');
+if (!$ok) done(false, $fail, 500);
+done(true, $okMsg);

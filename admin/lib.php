@@ -232,6 +232,8 @@ function clean_content($c): array {
     $out['settings'] = ['ga4' => preg_match('/^G-[A-Z0-9]{4,15}$/', $ga) ? $ga : '', 'metaPixel' => preg_match('/^\d{8,20}$/', $px) ? $px : ''];
     $re = s($st['rentalEmail'] ?? '', 120);
     $out['settings']['rentalEmail'] = filter_var($re, FILTER_VALIDATE_EMAIL) ? $re : '';
+    $te = s($st['tourEmail'] ?? '', 120);
+    $out['settings']['tourEmail'] = filter_var($te, FILTER_VALIDATE_EMAIL) ? $te : '';
     return $out;
 }
 function content_version(): string { return is_file(CONTENT) ? md5_file(CONTENT) : ''; }
