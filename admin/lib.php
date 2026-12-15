@@ -106,6 +106,7 @@ function url_ok($v): string {
     return preg_match('~^(#[\w\-]*|https?://[^\s"<>]+|(assets|uploads|data)/[\w\-./]+|mailto:[^\s"<>]+|tel:[\d+ ]+)$~iu', $v) ? $v : '';
 }
 function date_ok($v): string { $v = s($v, 10); return preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) ? $v : ''; }
+function perf_ok($v): string { $v = s($v, 180); $d = date_ok(substr($v, 0, 10)); if (!$d) return ''; $n = trim(str_replace('|', '/', (string)substr($v, 11))); return $n === '' ? $d : $d . '|' . $n; }
 function pos_ok($v): string { $v = s($v, 40); return preg_match('/^[\w%. \-]{1,40}$/u', $v) ? $v : 'center'; }
 function id_ok($v): string { $v = s($v, 40); return preg_match('/^[\w\-]{1,40}$/', $v) ? $v : 'i' . bin2hex(random_bytes(5)); }
 
@@ -223,7 +224,7 @@ function clean_content($c): array {
             'aw' => $aw, 'ph' => array_values(array_filter(array_map('url_ok', array_slice((array)($h['ph'] ?? []), 0, 300)))),
             'hero' => url_ok($h['hero'] ?? ''), 'pos' => pos_ok($h['pos'] ?? ''), 'prem' => s($h['prem'] ?? '', 40),
             'rep' => ($rep === null || $rep === '') ? null : max(0, min(9999, (int)$rep)), 'last' => s($h['last'] ?? '', 40), 'video' => $vid,
-            'perf' => array_values(array_filter(array_map('date_ok', array_slice((array)($h['perf'] ?? []), 0, 2000)))),
+            'perf' => array_values(array_filter(array_map('perf_ok', array_slice((array)($h['perf'] ?? []), 0, 2000)))),
         ];
     }
     $st = is_array($c['settings'] ?? null) ? $c['settings'] : [];

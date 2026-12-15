@@ -332,7 +332,7 @@ function vShows() {
     if (f === 'cast' || f === 'crew' || f === 'meta') cur[f] = linesToPairs(v);
     if (f === 'aw') cur.aw = v.split('\n').map(l => l.split('|').map(x => x.trim())).filter(a => a[0]).map(a => [a[0], a[1] || '', a[2] || '']);
     if (f === 'video') cur.video = v.split('\n').map(l => l.split('|').map(x => x.trim())).map(a => [vimeoId(a[0]), a[1] || '']).filter(a => a[0]);
-    if (f === 'perf') cur.perf = v.split('\n').map(l => { const m = l.trim().match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : ''; }).filter(Boolean).sort();
+    if (f === 'perf') cur.perf = v.split('\n').map(l => { const m = l.trim().match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})(?:\s*[–\-:|]\s*(.*))?$/); if (!m) return ''; const n = (m[4] || '').replace(/\|/g, '/').trim().slice(0, 160); return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` + (n ? '|' + n : ''); }).filter(Boolean).reverse().sort((a, b) => a.slice(0, 10).localeCompare(b.slice(0, 10)));
     if (f === 'total') cur.rep = v === '' ? null : Math.max(0, (+v || 1) - 1);
     if (f === 'slug') { const s = slugify(v); if (s && !C.shows.some(x => x !== cur && x.s === s)) { relink(cur.s, s); cur.s = s; sel.shows = s; } }
     setDirty();
@@ -376,7 +376,7 @@ ${imgField('Úvodní fotka', x, 'hero', 'pos', { max: 2400, hint: 'když chybí,
 <div class="g3"><label class="f"><span>Premiéra</span><input type="text" data-k="prem" value="${h(x.prem)}" placeholder="21. 11. 2026"></label>
 <label class="f"><span>Počet uvedení <small>vč. premiéry; s historií se počítá sám</small></span><input type="number" min="1" data-f="total" value="${x.rep == null ? '' : x.rep + 1}"></label>
 <label class="f"><span>Derniéra <small>u archivu</small></span><input type="text" data-k="last" value="${h(x.last)}" placeholder="16. 10. 2026"></label></div>
-<label class="f"><span>Historie uvedení <small>jedno datum na řádek (např. 18. 11. 2023); odehrané termíny z programu se doplní samy</small></span><textarea data-f="perf" style="min-height:90px">${h((x.perf || []).slice().reverse().map(d => { const [y, m, dd] = d.split('-'); return `${+dd}. ${+m}. ${y}`; }).join('\n'))}</textarea></label>
+<label class="f"><span>Historie uvedení <small>jedno uvedení na řádek, nejnovější nahoře, poznámka za pomlčkou (např. 18. 11. 2023 – Zájezd Kroměříž); odehrané termíny z programu se doplní samy</small></span><textarea data-f="perf" style="min-height:160px">${h((x.perf || []).slice().reverse().map(e => { const [d, n] = [e.slice(0, 10), e.slice(11)]; const [y, m, dd] = d.split('-'); return `${+dd}. ${+m}. ${y}` + (n ? ' – ' + n : ''); }).join('\n'))}</textarea></label>
 <label class="f"><span>${x.cur ? 'Hrají' : 'Hráli'} <small>každý na nový řádek ve tvaru Role: Jméno</small></span><textarea data-f="cast" style="min-height:160px">${h(pairsToLines(x.cast))}</textarea></label>
 <label class="f"><span>Tvůrci <small>Funkce: Jméno, např. Režie: Jan Holcman</small></span><textarea data-f="crew" style="min-height:140px">${h(pairsToLines(x.crew))}</textarea></label>
 <label class="f"><span>Další údaje v boxu <small>např. Délka: 120 min, Vstupné: 200 Kč</small></span><textarea data-f="meta" style="min-height:70px">${h(pairsToLines(x.meta))}</textarea></label>
