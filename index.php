@@ -27,7 +27,7 @@ $pages = [
     'rezervace' => ['Rezervace', ''],
 ];
 
-$title = ''; $desc = ''; $img = ''; $found = true;
+$title = ''; $desc = ''; $img = ''; $found = true; $noindex = ($path === 'rezervace');
 if (isset($pages[$path])) {
     [$title, $desc] = $pages[$path];
 } elseif (preg_match('~^inscenace/([a-z0-9\-]+)$~', $path, $m)) {
@@ -42,6 +42,7 @@ if (isset($pages[$path])) {
     }
 } elseif (preg_match('~^rezervace/[\w\-]+$~', $path)) {
     $title = 'Rezervace';
+    $noindex = true;
 } else {
     $found = false;
 }
@@ -70,6 +71,7 @@ $html = preg_replace('~(<meta property="og:url" content=")[^"]*~', '${1}' . $e($
 // adresa webu (funguje i ve složce, např. při zkoušce v /novy-web/)
 $html = preg_replace('~<script id="baseJs">.*?</script>~s', '<base href="' . $e($base) . '">', $html, 1);
 
+if ($noindex || !$found) $html = preg_replace('~<meta charset="utf-8">~', '<meta charset="utf-8">' . "\n" . '<meta name="robots" content="noindex">', $html, 1);
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
 echo $html;
