@@ -223,6 +223,7 @@ function clean_content($c): array {
             'aw' => $aw, 'ph' => array_values(array_filter(array_map('url_ok', array_slice((array)($h['ph'] ?? []), 0, 300)))),
             'hero' => url_ok($h['hero'] ?? ''), 'pos' => pos_ok($h['pos'] ?? ''), 'prem' => s($h['prem'] ?? '', 40),
             'rep' => ($rep === null || $rep === '') ? null : max(0, min(9999, (int)$rep)), 'last' => s($h['last'] ?? '', 40), 'video' => $vid,
+            'perf' => array_values(array_filter(array_map('date_ok', array_slice((array)($h['perf'] ?? []), 0, 2000)))),
         ];
     }
     $st = is_array($c['settings'] ?? null) ? $c['settings'] : [];
