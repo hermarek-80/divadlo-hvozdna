@@ -5275,51 +5275,6 @@
    "hidden": false
   },
   {
-   "id": "x330",
-   "date": "2020-03-11",
-   "time": "19:00",
-   "title": "Strýček Harry",
-   "meta": "Vstupné 120/60 Kč",
-   "poster": "Strýček Harry",
-   "img": "assets/h/strycek-harry/strycek-harry-2017-10-01-146.webp",
-   "imgPos": "center",
-   "kids": false,
-   "link": "#h-strycek-harry",
-   "cta": "",
-   "ctaLink": "",
-   "hidden": false
-  },
-  {
-   "id": "x331",
-   "date": "2020-03-14",
-   "time": "18:00",
-   "title": "MAOK 2020 „BRÁNA DO JARA“",
-   "meta": "Soukromá akce. Vstupenky na tel: 608 842 413",
-   "poster": "MAOK 2020 „BRÁNA DO JARA“",
-   "img": "",
-   "imgPos": "center",
-   "kids": false,
-   "link": "",
-   "cta": "",
-   "ctaLink": "",
-   "hidden": false
-  },
-  {
-   "id": "x332",
-   "date": "2020-03-15",
-   "time": "17:00",
-   "title": "Kupéčko",
-   "meta": "Vstupné 150 Kč Balkon 100 Kč",
-   "poster": "Kupéčko",
-   "img": "assets/h/kupecko/divadlo-kupecko-hvozdna-2020-02-16-prurez-78.webp",
-   "imgPos": "center",
-   "kids": false,
-   "link": "#h-kupecko",
-   "cta": "",
-   "ctaLink": "",
-   "hidden": false
-  },
-  {
    "id": "x333",
    "date": "2020-06-21",
    "time": "20:00",
@@ -11898,12 +11853,11 @@
    "hero": "",
    "pos": "72% 32%",
    "prem": "16. 2. 2020",
-   "rep": 1,
-   "last": "15. 3. 2020",
+   "rep": 0,
+   "last": "16. 2. 2020",
    "video": [],
    "perf": [
-    "2020-02-16|Vyprodáno",
-    "2020-03-15"
+    "2020-02-16|Vyprodáno"
    ]
   },
   {
@@ -12099,7 +12053,7 @@
    "hero": "",
    "pos": "50% 50%",
    "prem": "6. 10. 2017",
-   "rep": 12,
+   "rep": 11,
    "last": "15. 9. 2022",
    "video": [
     [
@@ -12118,7 +12072,6 @@
     "2018-09-14|Soukromá akce",
     "2019-02-03",
     "2019-11-23",
-    "2020-03-11",
     "2022-05-21",
     "2022-09-15|Zájezd Klub Starý pivovar Kroměříž"
    ]
