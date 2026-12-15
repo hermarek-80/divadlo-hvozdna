@@ -111,6 +111,11 @@ nav.main a{text-decoration:none;padding:8px 0}nav.main a.cur{color:var(--gold)}
 a.tl{color:inherit;text-decoration:none}a.tl:hover{color:var(--gold)}a.tl:hover h3,h3 a.tl:hover{text-decoration:underline;text-underline-offset:4px}a.tl.blk{display:block}
 .card .bd{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card .dt{font:400 24px Fish,'Avenir Next Condensed','Arial Narrow','Roboto Condensed',sans-serif-condensed,Arial,sans-serif;color:var(--gold)}.card h3{font:500 19px/1.3 Inter,sans-serif;text-transform:none}
+.card.ev .evimg{position:relative;overflow:hidden;transition:transform .5s ease}.card.ev:hover .evimg{transform:scale(1.03)}
+.cal{position:absolute;left:16px;top:16px;display:flex;flex-direction:column;align-items:center;min-width:60px;padding:8px 10px 7px;border-radius:10px;background:rgba(14,13,12,.82);backdrop-filter:blur(6px);color:#F2EDE4;line-height:1;font-family:Inter,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.cal small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75}.cal b{font-size:28px;font-weight:700;margin:4px 0 3px;letter-spacing:-.02em}
+.card.ev .bd{padding:22px 22px 20px;gap:8px}.card.ev .when{font:600 14px/1.3 Inter,sans-serif;color:var(--ink2);letter-spacing:.01em}
+.card.ev h3{font:600 21px/1.25 Inter,sans-serif;letter-spacing:-.01em}.card.ev .meta{font-size:15px;color:var(--mute)}
 .card .ft{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .news{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,4vw,56px)}
 .news a.it{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
@@ -666,7 +671,7 @@ footer{background:#080707;border-top:1px solid var(--line)}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let C={banners:[],news:[],program:[]},NEXT={};
 const TODAY=(()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})();
-const DNs=['ne','po','út','st','čt','pá','so'];
+const DNs=['ne','po','út','st','čt','pá','so'];const DNL=['Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'];const MG=['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'];const MSh=['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
 const fmtD=(iso,full)=>{if(!iso)return '';const x=new Date(iso+'T12:00');const y=x.getFullYear();return `${DNs[x.getDay()]} ${x.getDate()}. ${x.getMonth()+1}.${full||y!==new Date().getFullYear()?' '+y:''}`};
 const safeUrl=u=>/^(#|https?:\/\/|assets\/|uploads\/|data\/|mailto:|tel:)/i.test(u||'')?u:'';
 const ext=u=>/^https?:\/\//i.test(u)&&!/^https?:\/\/(www\.)?divadlohvozdna\.cz/i.test(u)?' target="_blank" rel="noopener"':'';
@@ -684,7 +689,7 @@ ${b.btnLabel&&b.btnLink?`<div style="display:flex;gap:16px;align-items:center;fl
 </div></div></div>`).join(''));
  $('.sctl').hidden=bs.length<2;initSlides()}
 function renderProgram(){const up=upcoming();
- $('#homeCards').innerHTML=up.slice(0,3).map(s=>`<article class="card">${lk(s,`<div class="poster" style="background:${pbg(s)}"><b style="font-size:28px">${esc(s.poster||'')}</b></div>`,"blk")}<div class="bd"><span class="dt">${fmtD(s.date)}${s.time?' · '+esc(s.time):''}</span><h3>${lk(s,esc(s.title))}</h3><span style="font-size:15px;color:var(--ink2)">${esc(s.meta||'')}</span><div class="ft"><span></span>${s.cta&&s.ctaLink?`<a class="btn ghost" style="min-height:44px;padding:0 18px" href="${safeUrl(s.ctaLink)}"${ext(s.ctaLink)}>${esc(s.cta)}</a>`:''}</div></div></article>`).join('');
+ $('#homeCards').innerHTML=up.slice(0,3).map(s=>{const x=new Date(s.date+'T12:00');const yr=x.getFullYear()!==new Date().getFullYear()?' '+x.getFullYear():'';return `<article class="card ev">${lk(s,`<div class="poster evimg" style="background:url('${safeUrl(s.img)}') ${s.imgPos||'center'}/cover"><span class="cal" aria-hidden="true"><small>${DNs[x.getDay()]}</small><b>${x.getDate()}</b><small>${MSh[x.getMonth()]}</small></span></div>`,"blk")}<div class="bd"><span class="when">${DNL[x.getDay()]} ${x.getDate()}. ${MG[x.getMonth()]}${yr}${s.time?' · '+esc(s.time):''}</span><h3>${lk(s,esc(s.title))}</h3>${s.meta?`<span class="meta">${esc(s.meta)}</span>`:''}<div class="ft"><span></span>${s.cta&&s.ctaLink?`<a class="btn ghost" style="min-height:44px;padding:0 18px" href="${safeUrl(s.ctaLink)}"${ext(s.ctaLink)}>${esc(s.cta)}</a>`:''}</div></div></article>`}).join('');
  $('#prog').innerHTML=up.slice().reverse().map(s=>`<div class="row"><span class="d">${fmtD(s.date)}<small>${esc(s.time||'')}</small></span>${lk(s,`<span class="p" style="background:${pbg(s)}">${esc(s.poster||'')}</span>`,"blk")}<span><h3>${lk(s,esc(s.title))}</h3><span class="m">${esc(s.meta||'')}</span></span>${s.cta&&s.ctaLink?`<a class="btn${s.cta==='Více'?' ghost':''} act" style="min-height:44px;padding:0 18px" href="${safeUrl(s.ctaLink)}"${ext(s.ctaLink)}>${esc(s.cta)}</a>`:'<span></span>'}</div>`).join('')||'<p class="note" style="padding:20px 0">Další představení připravujeme.</p>';
  const past=C.program.filter(s=>!s.hidden&&s.date<TODAY).sort((a,b)=>b.date.localeCompare(a.date));
  $('#pastList').innerHTML=past.map(s=>{const h=safeUrl(s.link);const th=s.img?`<span class="pth" style="background-image:url('${safeUrl(s.img)}')"></span>`:'<span class="pth"></span>';const ti=h?`<a href="${h}">${esc(s.title)}</a>`:esc(s.title);return `<li>${h?`<a class="blk" href="${h}" tabindex="-1" aria-hidden="true">${th}</a>`:th}<span class="pd">${fmtD(s.date,true)}</span><span class="pt2"><b>${ti}</b>${s.meta?`<small>${esc(s.meta)}</small>`:''}</span></li>`}).join('');
