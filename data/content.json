@@ -408,7 +408,7 @@
    "kids": false,
    "link": "#h-stovik-pecene-brambory",
    "cta": "Rezervovat",
-   "ctaLink": "#rezervace-stovik",
+   "ctaLink": "#h-stovik-pecene-brambory",
    "hidden": false
   },
   {
@@ -438,7 +438,7 @@
    "kids": false,
    "link": "#h-osm-zen",
    "cta": "Rezervovat",
-   "ctaLink": "#rezervace-osm",
+   "ctaLink": "#h-osm-zen",
    "hidden": false
   },
   {
