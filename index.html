@@ -55,6 +55,10 @@ h1,h2,h3,.os{font-family:Fish,'Avenir Next Condensed','Arial Narrow','Roboto Con
 [hidden]{display:none!important}.vid{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--bg);max-width:1100px;isolation:isolate;transform:translateZ(0)}.vid iframe{position:absolute;top:-2px;left:-2px;width:calc(100% + 4px);height:calc(100% + 4px);border:0;display:block}
 .hgrid .vb{font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px;background:var(--ink);color:var(--bg);margin-left:8px;vertical-align:2px}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;text-align:left;line-height:46px}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.8}.field,form .box,.box{min-width:0}html,body{overflow-x:clip}
+
+.plcard{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--card);border-radius:10px;padding:20px 22px}.plcard>div{display:flex;flex-direction:column;gap:4px}.plcard b{font-weight:600}
+.histbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;border-bottom:1px dashed var(--line2)}.histbtn:hover{border-bottom-color:var(--ink)}.histbtn span{font-size:.7em;color:var(--mute)}
+.hist2{list-style:none;margin:-4px 0 6px;padding:0;max-height:340px;overflow:auto;border-top:1px solid var(--line)}.hist2 li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.hist2 em{font-style:normal;color:var(--mute);font-size:14px;text-align:right}.hist2 li:last-child em{color:var(--ink);font-weight:600}.hist2 small{grid-column:1/-1;color:var(--mute);font-size:13px}
 </style>
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
@@ -264,61 +268,7 @@ textarea{height:110px;padding:12px}
 </section>
 
 <!-- REZERVACE -->
-<section class="view" id="v-rezervace">
-<style>
-.rz{display:grid;grid-template-columns:7fr 5fr;gap:clamp(20px,3vw,44px);align-items:start}
-.plcard{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--card);border-radius:10px;padding:20px 22px}.plcard>div{display:flex;flex-direction:column;gap:4px}.plcard b{font-weight:600}
-.histbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;border-bottom:1px dashed var(--line2)}.histbtn:hover{border-bottom-color:var(--ink)}.histbtn span{font-size:.7em;color:var(--mute)}
-.hist2{list-style:none;margin:-4px 0 6px;padding:0;max-height:340px;overflow:auto;border-top:1px solid var(--line)}.hist2 li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.hist2 em{font-style:normal;color:var(--mute);font-size:14px;text-align:right}.hist2 li:last-child em{color:var(--ink);font-weight:600}.hist2 small{grid-column:1/-1;color:var(--mute);font-size:13px}
-.rzback{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;font-size:15px;font-weight:500;color:var(--ink2);text-decoration:none}.rzback:hover{color:var(--ink);text-decoration:underline}
-.hall{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px 10px;overflow-x:auto}
-.stage{margin:0 auto 16px;width:70%;text-align:center;font-size:13px;color:var(--mute);border-bottom:3px solid var(--line2);padding-bottom:6px}
-.seats{display:flex;flex-direction:column;gap:4px;align-items:center;width:max-content;margin:0 auto}
-.sr{display:flex;align-items:center;gap:4px}.sr em{width:26px;font-size:12px;color:var(--mute);text-align:right;font-style:normal;padding-right:4px}
-.st{width:30px;height:30px;padding:0;border-radius:5px;border:1.5px solid #8C857B;background:none;cursor:pointer;color:var(--on);font:600 11px Inter}
-.st.x{background:var(--line);border-color:var(--line);cursor:default}.st.on{background:var(--gold);border-color:var(--gold)}
-.st.gap{margin-left:16px}
-.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin:10px 0 14px}.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
-.sum{position:sticky;top:96px}
-.sum .line{display:flex;justify-content:space-between;gap:12px}
-.step{display:flex;align-items:center;gap:10px}.step button{width:44px;height:44px;border-radius:7px;border:1px solid var(--line2);background:none;color:var(--ink);font-size:20px;cursor:pointer}
-@media(max-width:860px){.rz{grid-template-columns:1fr}.sum{position:static}}
-@media(max-width:480px){.st{width:22px;height:22px;font-size:0}.sr{gap:2px}.st.gap{margin-left:10px}}
-</style>
-<div class="wrap" style="padding-block:clamp(24px,4vw,48px)">
-<a id="rzBack" class="rzback" href="#h-pirati">← Detail představení</a>
-<p class="note" style="margin:0 0 6px" id="rzWhen">Rezervace · ne 6. 12. 2026 · 17:00</p>
-<h1 style="font-size:clamp(34px,4.5vw,54px);margin-bottom:22px" id="rzTitle">Piráti a Lumie</h1>
-<div class="rz">
-<div>
-<h2 style="font-size:24px">1. Vyberte místa</h2>
-<div class="leg"><span><i style="border:1.5px solid #8C857B"></i>Volné</span><span><i style="background:var(--line)"></i>Obsazené</span><span><i style="background:var(--gold)"></i>Vaše</span></div>
-<div class="hall"><div class="stage">Jeviště</div><div class="seats" id="seats"></div><div class="stage" style="margin:18px auto 10px;border:0;padding:0">Balkón</div><div class="seats" id="balc"></div></div>
-<button class="btn ghost" id="auto" style="margin-top:12px;width:100%">Vybrat 2 nejlepší volná místa vedle sebe</button>
-</div>
-<form class="sum box" id="rf" novalidate>
-<h2 style="font-size:24px">2. Shrnutí a údaje</h2>
-<div class="line"><span style="color:var(--mute)">Místa</span><b id="sl" style="text-align:right">zatím žádná</b></div>
-<div class="line" id="rzKids" style="align-items:center"><span>Z toho děti<br><span class="note">100 Kč místo 150 Kč</span></span><div class="step"><button type="button" id="km" aria-label="Méně dětí">−</button><b id="kn">0</b><button type="button" id="kp" aria-label="Více dětí">+</button></div></div>
-<div class="line" style="border-top:1px solid var(--line);padding-top:12px"><b>Celkem</b><span class="os" style="font-size:26px;color:var(--gold)" id="tot">0 Kč</span></div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-<div class="field"><label for="fn">Jméno</label><input id="fn" type="text" required autocomplete="given-name"></div>
-<div class="field"><label for="ln">Příjmení</label><input id="ln" type="text" required autocomplete="family-name"></div></div>
-<div class="field"><label for="em">E-mail <span class="note">pošleme potvrzení</span></label><input id="em" type="email" required autocomplete="email"></div>
-<div class="field"><label for="tel">Telefon</label><input id="tel" type="tel" required autocomplete="tel"></div>
-<label style="display:flex;gap:10px;font-size:14px;color:var(--ink2)"><input type="checkbox" id="gd" style="width:22px;height:22px;margin:0;accent-color:var(--gold);flex:none">Údaje použijeme jen k vyřízení rezervace. <a href="#gdpr">Zásady ochrany osobních údajů</a></label>
-<p id="err" style="margin:0;color:#F0A08C;font-size:15px" hidden></p>
-<button class="btn" type="submit" id="go">Rezervovat</button>
-<p class="note" style="margin:0">Platí se na místě. Dostavte se nejpozději 30 minut před začátkem.</p>
-</form>
-<div class="sum box" id="ok" hidden>
-<h2 style="font-size:28px;color:var(--gold)">Hotovo, máte rezervováno</h2>
-<p style="margin:0" id="okt"></p>
-<p class="note" style="margin:0">Toto je náhled, žádná rezervace se neodeslala.</p>
-<button class="btn ghost" id="again">Nová rezervace</button>
-</div>
-</div></div>
-</section>
+
 
 <!-- PRONÁJEM -->
 <section class="view" id="v-vanoce">
@@ -617,7 +567,7 @@ textarea{height:110px;padding:12px}
 <p>Správcem osobních údajů je <b>Kroužek divadelních ochotníků ve Hvozdné z.s.</b>, Hlavní 148, 763 10 Hvozdná, IČO 66597714 (dále „spolek“). Kontakt ve věcech osobních údajů: <a href="mailto:info@divadlohvozdna.cz">info@divadlohvozdna.cz</a>.</p>
 <h2>Jaké údaje, proč a jak dlouho</h2>
 <ul>
-<li><b>Rezervace vstupenek</b>: jméno, příjmení, e-mail a telefon. Potřebujeme je k vyřízení rezervace a ke kontaktu v případě změny nebo zrušení představení (plnění smlouvy). Mažeme je nejpozději 3 měsíce po představení.</li>
+<li><b>Nákup vstupenek</b> probíhá v systému ProLístky (prolistky.cz). Údaje, které při nákupu vyplníte, zpracovává provozovatel ProLístků podle svých zásad ochrany osobních údajů. Při telefonické rezervaci si zapíšeme jméno a telefon jen k vyřízení rezervace a smažeme je nejpozději 3 měsíce po představení.</li>
 <li><b>Poptávka pronájmu sálu</b>: kontakt a údaje o akci. Slouží k vyřízení poptávky a případně k uzavření smlouvy. Bez uzavření smlouvy je mažeme do 6 měsíců, jinak je uchováváme po dobu vyžadovanou zákonem.</li>
 <li><b>Novinky e-mailem</b>: e-mailová adresa, na základě vašeho souhlasu. Odhlásit se můžete kdykoli odkazem v každém e-mailu nebo napsáním na náš e-mail; adresu pak smažeme.</li>
 <li><b>Prodej vstupenek přes externí služby</b> (např. ProLístky): údaje zpracovává provozovatel dané služby podle svých podmínek.</li>
@@ -720,7 +670,7 @@ function renderProgram(){const up=upcoming();
  $('#prog').innerHTML=up.slice().reverse().map(s=>`<div class="row"><span class="d">${fmtD(s.date)}<small>${esc(s.time||'')}</small></span>${lk(s,`<span class="p" style="background:${s.img?`url('${safeUrl(s.img)}') ${s.imgPos||'center'}/cover`:'var(--card)'}"></span>`,"blk")}<span><h3>${lk(s,esc(s.title))}</h3><span class="m">${esc(s.meta||'')}</span></span>${s.cta&&s.ctaLink?`<a class="btn${s.cta==='Více'?' ghost':''} act" style="min-height:44px;padding:0 18px" href="${safeUrl(s.ctaLink)}"${ext(s.ctaLink)}>${esc(s.cta)}</a>`:'<span></span>'}</div>`).join('')||'<p class="note" style="padding:20px 0">Další představení připravujeme.</p>';
  const past=C.program.filter(s=>!s.hidden&&s.date<TODAY).sort((a,b)=>b.date.localeCompare(a.date));
  $('#pastList').innerHTML=past.map(s=>{const h=safeUrl(s.link);const th=s.img?`<span class="pth" style="background-image:url('${safeUrl(s.img)}')"></span>`:'<span class="pth"></span>';const ti=h?`<a href="${h}">${esc(s.title)}</a>`:esc(s.title);return `<li>${h?`<a class="blk" href="${h}" tabindex="-1" aria-hidden="true">${th}</a>`:th}<span class="pd">${fmtD(s.date,true)}</span><span class="pt2"><b>${ti}</b>${s.meta?`<small>${esc(s.meta)}</small>`:''}</span></li>`}).join('');
- const RZS={sekal:'sekal',pirati:'pirati','stovik-pecene-brambory':'stovik','osm-zen':'osm'};NEXT={};up.forEach(s=>{const m=(s.link||'').match(/^#h-(.+)$/);if(m&&!NEXT[m[1]]){const self=!s.ctaLink||s.ctaLink===s.link;const last=/naposled|derni/i.test(s.meta+' '+(s.poster||''));NEXT[m[1]]=[`${fmtD(s.date,true)}${s.time?' · '+s.time:''}${last?' · naposledy':''}`,self?(RZS[m[1]]?'#rezervace-'+RZS[m[1]]:''):s.ctaLink,`${fmtD(s.date,true)}${last?' – naposledy':''}`,((s.meta||'').split('·').map(x=>x.trim()).find(x=>/Kč/.test(x))||''),s.cta||'']}});
+ NEXT={};up.forEach(s=>{const m=(s.link||'').match(/^#h-(.+)$/);if(m&&!NEXT[m[1]]){const self=!s.ctaLink||s.ctaLink===s.link;const last=/naposled|derni/i.test(s.meta+' '+(s.poster||''));NEXT[m[1]]=[`${fmtD(s.date,true)}${s.time?' · '+s.time:''}${last?' · naposledy':''}`,self?'':s.ctaLink,`${fmtD(s.date,true)}${last?' – naposledy':''}`,((s.meta||'').split('·').map(x=>x.trim()).find(x=>/Kč/.test(x))||''),s.cta||'']}});
  RLIST.forEach(r=>{const s=up.find(x=>x.link==='#'+r.s);r.next=s?fmtD(s.date,true):undefined});rDraw('all');drawArch()}
 function renderNews(){const ns=C.news.filter(n=>!n.hidden).sort((a,b)=>b.date.localeCompare(a.date));
  const art=n=>`<article class="nw">${n.img?`<button type="button" class="ph nwp" data-full="${safeUrl(n.img)}" aria-label="Zvětšit plakát: ${esc(n.title)}"><img src="${safeUrl(n.img)}" alt="" loading="lazy"></button>`:'<span></span>'}<div class="nwb"><time class="note">${fmtD(n.date,true).replace(/^\S+ /,'')}</time><h3>${esc(n.title)}</h3><div class="nwt">${n.html||''}</div></div></article>`;
@@ -759,7 +709,7 @@ function renderHD(slug){const inRep=REP.find(x=>x.s===slug);const h=inRep||HR.fi
  const row=([a,c])=>`<div>${a?`<span>${esc(a)}</span>`:''}<b${a?'':' style="text-align:left"'}>${esc(c)}</b></div>`;
  $('#hdMain').innerHTML=(more.length?`<div><h2>O představení</h2>${more.map(p=>`<p style="margin:0 0 12px;color:var(--ink2)">${esc(p)}</p>`).join('')}</div>`:'')+(h.cast.length?`<div><h2>${inRep?'Hrají':'Hráli'}</h2><div class="crew">${h.cast.map(row).join('')}</div></div>`:'')+(h.crew.length?`<div><h2>Tvůrci</h2><div class="crew">${h.crew.map(row).join('')}</div></div>`:'')+(h.aw&&h.aw.length?`<div><h2>Přehlídky a ocenění</h2><div class="awards">${h.aw.map(([t,d,u])=>`<div><b>${esc(t)}</b>${d?`<span>${esc(d)}</span>`:''}${u?`<span><a href="${safeUrl(u)}" target="_blank" rel="noopener">Recenze z přehlídky</a></span>`:''}</div>`).join('')}</div></div>`:'');
  const hist=(()=>{const L=(h.perf||[]).filter(d=>d<TODAY).map(d=>({d,n:''}));C.program.filter(s=>!s.hidden&&s.date<TODAY&&s.link==='#h-'+h.s).forEach(s=>{const e=L.find(x=>x.d===s.date&&!x.n);if(e)e.n=s.meta||'';else L.push({d:s.date,n:s.meta||''})});return L.sort((a,b)=>b.d.localeCompare(a.d))})();
- $('#hdBox').innerHTML=`<dl>${h.prem?`<div><dt>Premiéra</dt><dd>${h.prem}</dd></div>`:(h.y?`<div><dt>Rok</dt><dd>${h.y}</dd></div>`:'')}${hist.length||h.rep!=null?`<div><dt>Počet repríz</dt><dd>${hist.length?`<button type="button" class="histbtn" aria-expanded="false" aria-controls="hdHist">${Math.max(hist.length,(h.rep??-1)+1)} <span aria-hidden="true">▾</span></button>`:h.rep+1}</dd></div>`:''}${h.last&&!inRep?`<div><dt>Derniéra</dt><dd>${h.last}</dd></div>`:''}</dl>${hist.length?`<ol class="hist2" id="hdHist" hidden>${hist.map((x,i)=>`<li><span>${fmtD(x.d,true)}</span><em>${i===hist.length-1?'Premiéra':(hist.length-1-i)+'. repríza'}</em>${x.n?`<small>${esc(x.n)}</small>`:''}</li>`).join('')}</ol>`:''}<dl style="margin:0">${(h.meta||[]).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${inRep&&NEXT[h.s]?`<div class="note" style="margin-top:4px">Další termín</div><div class="term" style="border-top:0;padding-top:4px"><span class="os" style="color:var(--gold)">${NEXT[h.s][0]}</span>${NEXT[h.s][3]?`<span>${esc(NEXT[h.s][3])}</span>`:''}${NEXT[h.s][1]?`<a class="btn" href="${safeUrl(NEXT[h.s][1])}"${ext(NEXT[h.s][1])} style="width:100%">${esc(NEXT[h.s][4]||'Rezervovat místa')}</a>`:''}</div>`:''}${inRep?(NEXT[h.s]?'<a class="btn ghost" href="#program" style="width:100%">Termíny v programu</a><button type="button" class="lnk" data-order style="font-size:15px;align-self:flex-start">Objednat představení k vám</button>':'<div class="note" style="margin-top:4px">Další termín</div><p style="margin:4px 0 0;font-weight:600">Aktuálně nemáme vypsaný termín.</p><p style="margin:0;color:var(--ink2);font-size:15px">Sledujte program, nebo si představení objednejte k vám.</p><button type="button" class="btn ghost" data-order style="width:100%">Objednat představení</button><p class="note" style="margin:0;font-size:13px">Zájezdy: Veronika Henzelý, <a href="tel:+420777225672">777 225 672</a></p>'):'<a class="btn ghost" href="#archiv" style="width:100%">Archiv inscenací</a>'}`;
+ $('#hdBox').innerHTML=`<dl>${h.prem?`<div><dt>Premiéra</dt><dd>${h.prem}</dd></div>`:(h.y?`<div><dt>Rok</dt><dd>${h.y}</dd></div>`:'')}${hist.length||h.rep!=null?`<div><dt>Počet repríz</dt><dd>${hist.length?`<button type="button" class="histbtn" aria-expanded="false" aria-controls="hdHist">${Math.max(hist.length,(h.rep??-1)+1)} <span aria-hidden="true">▾</span></button>`:h.rep+1}</dd></div>`:''}${h.last&&!inRep?`<div><dt>Derniéra</dt><dd>${h.last}</dd></div>`:''}</dl>${hist.length?`<ol class="hist2" id="hdHist" hidden>${hist.map((x,i)=>`<li><span>${fmtD(x.d,true)}</span><em>${i===hist.length-1?'Premiéra':(hist.length-1-i)+'. repríza'}</em>${x.n?`<small>${esc(x.n)}</small>`:''}</li>`).join('')}</ol>`:''}<dl style="margin:0">${(h.meta||[]).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${inRep&&NEXT[h.s]?`<div class="note" style="margin-top:4px">Další termín</div><div class="term" style="border-top:0;padding-top:4px"><span class="os" style="color:var(--gold)">${NEXT[h.s][0]}</span>${NEXT[h.s][3]?`<span>${esc(NEXT[h.s][3])}</span>`:''}${NEXT[h.s][1]?`<a class="btn" href="${safeUrl(NEXT[h.s][1])}"${ext(NEXT[h.s][1])} style="width:100%">${esc(NEXT[h.s][4]||'Rezervovat místa')}</a>${/prolistky\.cz/i.test(NEXT[h.s][1])?'<span class="note" style="font-size:13px">Vstupenky přes ProLístky, otevře se nové okno</span>':''}`:'<p style="margin:0;font-size:15px">Rezervace: Jana Polášková, <a href="tel:+420723230621">723 230 621</a></p>'}</div>`:''}${inRep?(NEXT[h.s]?'<a class="btn ghost" href="#program" style="width:100%">Termíny v programu</a><button type="button" class="lnk" data-order style="font-size:15px;align-self:flex-start">Objednat představení k vám</button>':'<div class="note" style="margin-top:4px">Další termín</div><p style="margin:4px 0 0;font-weight:600">Aktuálně nemáme vypsaný termín.</p><p style="margin:0;color:var(--ink2);font-size:15px">Sledujte program, nebo si představení objednejte k vám.</p><button type="button" class="btn ghost" data-order style="width:100%">Objednat představení</button><p class="note" style="margin:0;font-size:13px">Zájezdy: Veronika Henzelý, <a href="tel:+420777225672">777 225 672</a></p>'):'<a class="btn ghost" href="#archiv" style="width:100%">Archiv inscenací</a>'}`;
  $('#hdPhWrap').hidden=!h.ph.length;
  {const vv=h.video||[];$('#hdVid').hidden=!vv.length;$('#hdVid').innerHTML=vv.length?`<h2 style="font-size:clamp(30px,3.2vw,40px);margin-bottom:6px">Záznam představení</h2><p class="note" style="margin:0 0 16px">Celé představení ze záznamu. Video se přehrává z Vimea.</p>${vv.map(([id,lab])=>`${lab?`<h3 style="font:600 18px Inter,sans-serif;text-transform:none;margin:20px 0 10px">${esc(lab)}</h3>`:''}<div class="vid"><iframe src="https://player.vimeo.com/video/${id}?dnt=1&title=0&byline=0&portrait=0&color=F2EDE4" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen title="${esc(lab||h.t)} – záznam představení"></iframe></div>`).join('')}`:''}
 $('#hdPhotos').innerHTML=h.ph.map((f,i)=>`<button class="ph" type="button" data-full="${hImg(h,f)}" aria-label="Zvětšit fotku ${i+1} z ${h.ph.length}"><img src="${hImg(h,f)}" alt="${esc(h.t)}, fotka ${i+1}" loading="lazy"></button>`).join('');
@@ -775,29 +725,7 @@ $('#spons').innerHTML=partners.map(([n,f,u,c])=>`<a href="${u||'#uvod'}" title="
 $('#people').innerHTML=[['Rezervace vstupenek','Jana Polášková','+420 723 230 621',''],['Pronájem prostor','Ing. Vladimír Jonášek','+420 604 296 127','vjonasek@seznam.cz'],['Předseda','Jakub Henzelý','+420 776 721 361','jakub.henzely@divadlohvozdna.cz'],['Místopředseda, propagace a web','Marek Herman','+420 777 574 679','marek.herman@divadlohvozdna.cz'],['Zájezdy, kostýmy a rekvizity','Veronika Henzelý','+420 777 225 672','info@divadlohvozdna.cz'],['Dětský kroužek','Anna Zelíková','+420 737 776 401','detsky.krouzek@divadlohvozdna.cz']].map(([r,n,t,e])=>`<div class="card"><div class="bd"><span class="note">${r}</span><h3>${n}</h3><a href="tel:${t.replace(/ /g,'')}">${t}</a>${e?`<a href="mailto:${e}" style="color:var(--ink2);font-size:15px;overflow-wrap:anywhere">${e}</a>`:''}</div></div>`).join('');
 $('#albums').innerHTML=[['Je třeba zabít Sekala','2026','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-1.webp) center/cover'],['Piráti a Lumie','2026','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/pirati-3424.webp) center/cover'],['Osm žen','2025','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/osm-5.webp) center/cover'],['Vyšetřování ztráty třídní knihy','2026','#2B3A2A'],['Je naprosto nezbytné','2025','#2D2A44'],['Gin Game','2023','#3A2E24'],['Kocour v botách','2020','#43361A'],['Kupéčko','2020','#24363F']].map(([t,m,c])=>`<a class="card" href="#galerie" style="text-decoration:none"><div class="poster" style="aspect-ratio:3/2;border-radius:0;background:${c}"><small></small><b style="font-size:24px">${t}</b></div><div class="bd"><span class="note">${m}</span></div></a>`).join('');
 /* sál */
-const R=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-const freeSet=new Set(['III-10','IV-4','V-11','V-12','V-13','VII-10','VIII-4','VIII-13','IX-10','IX-11','XI-1','XI-2','XI-11','XI-12','XII-12','XII-13']);
-let sel=[],kids=0;
-const seatBtn=(id,n)=>{const free=freeSet.has(id),on=sel.includes(id);return `<button type="button" class="st${free?'':' x'}${on?' on':''}${n===8?' gap':''}" data-id="${id}" ${free?'':'disabled'} aria-label="Řada ${id.split('-')[0]}, místo ${n}${free?(on?', vybráno':', volné'):', obsazeno'}" aria-pressed="${on}">${free?n:''}</button>`};
-const RZ={pirati:{t:'Piráti a Lumie',w:'ne 6. 12. 2026 · 17:00',na:'Piráty a Lumii v neděli 6. 12. v 17:00',p:150,k:100},sekal:{t:'Je třeba zabít Sekala',w:'pá 8. 1. 2027 · 19:00',na:'Je třeba zabít Sekala v pátek 8. 1. v 19:00',p:200,k:0},stovik:{t:'Šťovík, pečené brambory',w:'ne 27. 12. 2026 · 19:00 · derniéra',na:'Šťovík, pečené brambory v neděli 27. 12. v 19:00',p:200,k:0},osm:{t:'Osm žen',w:'pá 15. 1. 2027 · 19:00',na:'Osm žen v pátek 15. 1. v 19:00',p:200,k:0}};let rzK='pirati';
-const rzSet=k=>{if(k!==rzK){rzK=k;sel=[];kids=0}const c=RZ[k];$('#rzTitle').textContent=c.t;$('#rzBack').href=({pirati:'#h-pirati',sekal:'#h-sekal',stovik:'#h-stovik-pecene-brambory',osm:'#h-osm-zen'})[k]||'#program';$('#rzWhen').textContent='Rezervace · '+c.w;$('#rzKids').hidden=!c.k;$('#rf').hidden=false;$('#ok').hidden=true;draw()};
-function draw(){
- $('#seats').innerHTML=R.map(r=>`<div class="sr"><em>${r}</em>${Array.from({length:13},(_,i)=>seatBtn(r+'-'+(i+1),i+1)).join('')}</div>`).join('');
- $('#balc').innerHTML=['XIII','XIV'].map(r=>`<div class="sr"><em>${r}</em>${Array.from({length:10},(_,i)=>seatBtn(r+'-'+(i+1),i+1)).join('')}</div>`).join('');
- kids=Math.min(kids,sel.length);
- $('#sl').textContent=sel.length?sel.map(x=>{const[a,b]=x.split('-');return 'řada '+a+', '+b}).join(' · '):'zatím žádná';
- $('#kn').textContent=kids;const t=(sel.length-kids)*RZ[rzK].p+kids*(RZ[rzK].k||0);$('#tot').textContent=t.toLocaleString('cs-CZ')+' Kč';
- const left=freeSet.size-sel.length;$$('.freeTxt').forEach(e=>e.textContent='Zbývá '+left+' volných míst');
- $('#go').textContent=sel.length?`Rezervovat ${sel.length} ${sel.length===1?'místo':sel.length<5?'místa':'míst'} · ${t.toLocaleString('cs-CZ')} Kč`:'Rezervovat';
-}
-document.addEventListener('click',e=>{const b=e.target.closest('.st');if(!b||b.disabled)return;const id=b.dataset.id;sel=sel.includes(id)?sel.filter(x=>x!==id):[...sel,id];draw();$(`[data-id="${id}"]`)?.focus()});
-$('#auto').onclick=()=>{sel=['V-12','V-13'];draw()};
-$('#km').onclick=()=>{kids=Math.max(0,kids-1);draw()};$('#kp').onclick=()=>{kids=Math.min(sel.length,kids+1);draw()};
-$('#rf').onsubmit=e=>{e.preventDefault();const f=e.target,miss=[];if(!sel.length)miss.push('vyberte aspoň jedno místo');['fn','ln','em','tel'].forEach(i=>{if(!$('#'+i).checkValidity())miss.push($(`label[for=${i}]`).firstChild.textContent.trim().toLowerCase())});if(!$('#gd').checked)miss.push('souhlas se zpracováním údajů');
- const er=$('#err');if(miss.length){er.hidden=false;er.textContent='Doplňte prosím: '+miss.join(', ')+'.';return}er.hidden=true;
- $('#okt').textContent=`Místa ${$('#sl').textContent} na ${RZ[rzK].na}. Celkem ${$('#tot').textContent}, platí se na místě. Potvrzení jsme poslali na ${$('#em').value}.`;f.hidden=true;$('#ok').hidden=false};
-$('#again').onclick=()=>{freeSetRemove();sel=[];$('#rf').reset();$('#rf').hidden=false;$('#ok').hidden=true;draw()};
-function freeSetRemove(){sel.forEach(id=>freeSet.delete(id))}
+
 $('#nl').onsubmit=e=>{e.preventDefault();$('#nlok').hidden=false};
 let ordT0=0,ordShow='';
 document.addEventListener('click',e=>{if(!e.target.closest('[data-order]'))return;ordShow=($('#hdTitle')?.innerText||'').replace(/\s+/g,' ').trim();$('#odT').textContent=ordShow;$('#ook').hidden=true;ordT0=Date.now();$('#odlg').showModal();setTimeout(()=>$('#ow').focus(),50)});
@@ -811,7 +739,7 @@ const pfT0=Date.now();$('#pf').onsubmit=async e=>{e.preventDefault();const o=$('
  catch(x){o.textContent='Poptávku se nepodařilo odeslat. Zavolejte nám prosím na +420 604 296 127.';o.style.color='#e07a6a';o.hidden=false}
  b.disabled=false;b.textContent='Odeslat poptávku'};
 /* router */
-const views=['historie','vanoce','uvod','program','repertoar','archiv','gdpr','rezervace','pronajem','kontakt','krouzek','galerie'];
+const views=['historie','vanoce','uvod','program','repertoar','archiv','gdpr','pronajem','kontakt','krouzek','galerie'];
 const BASE=(document.querySelector('base')||{}).getAttribute?.('href')||'/';
 const PAGES={program:'program',repertoar:'repertoar',archiv:'archiv',historie:'historie',pronajem:'pronajem',kontakt:'kontakt',krouzek:'krouzek',vanoce:'vanoce',galerie:'galerie',gdpr:'ochrana-osobnich-udaju'};
 const keyToPath=k=>{if(!k||k==='uvod')return '';if(k.startsWith('h-'))return 'inscenace/'+k.slice(2);if(k.startsWith('rezervace-'))return 'rezervace/'+k.slice(10);if(k==='rezervace')return 'rezervace';if(k==='sekal'||k==='pirati')return 'inscenace/'+k;if(k==='hrali')return 'archiv';return PAGES[k]||null};
@@ -826,7 +754,7 @@ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey
  e.preventDefault();if(k===curKey()&&!location.hash){window.scrollTo(0,0);return}go(k)});
 addEventListener('popstate',route);
 document.addEventListener('click',e=>{const b=e.target.closest('.histbtn');if(!b)return;const l=document.getElementById('hdHist');l.hidden=!l.hidden;b.setAttribute('aria-expanded',!l.hidden);b.querySelector('span').textContent=l.hidden?'▾':'▴'});
-function route(){const lh=location.hash.slice(1);if(lh&&isRouteKey(lh)){go(lh,true);return}let h=curKey();if(h==='hrali'){go('archiv',true);return}if(h==='sekal'||h==='pirati'){go('h-'+h,true);return}let v=views.includes(h)?h:'uvod';if(h==='archiv'||h==='repertoar'){v='repertoar';const ar=h==='archiv';$('#rArch').hidden=!ar;$('#rNow').hidden=ar;$('#tabArch').classList.toggle('cur',ar);$('#tabNow').classList.toggle('cur',!ar)}if(h.startsWith('rezervace')){v='rezervace';rzSet(RZ[h.slice(10)]?h.slice(10):'pirati')}if(h.startsWith('h-')&&renderHD(h.slice(2)))v='hd';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav.main a').forEach(a=>a.classList.toggle('cur',(a.dataset.r||a.getAttribute('href').slice(1))===(['hd','repertoar'].includes(v)?'repertoar':v==='vanoce'?'program':v)));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');window.scrollTo(0,0);setMeta(v,h)}
+function route(){const lh=location.hash.slice(1);if(lh&&isRouteKey(lh)){go(lh,true);return}let h=curKey();if(h==='hrali'){go('archiv',true);return}if(h==='sekal'||h==='pirati'){go('h-'+h,true);return}let v=views.includes(h)?h:'uvod';if(h==='archiv'||h==='repertoar'){v='repertoar';const ar=h==='archiv';$('#rArch').hidden=!ar;$('#rNow').hidden=ar;$('#tabArch').classList.toggle('cur',ar);$('#tabNow').classList.toggle('cur',!ar)}if(h.startsWith('rezervace')){go(({sekal:'h-sekal',pirati:'h-pirati',stovik:'h-stovik-pecene-brambory',osm:'h-osm-zen'})[h.slice(10)]||'program',true);return}if(h.startsWith('h-')&&renderHD(h.slice(2)))v='hd';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('nav.main a').forEach(a=>a.classList.toggle('cur',(a.dataset.r||a.getAttribute('href').slice(1))===(['hd','repertoar'].includes(v)?'repertoar':v==='vanoce'?'program':v)));$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');window.scrollTo(0,0);setMeta(v,h)}
 $('#nwBtn').onclick=e=>{const r=$('#nwRest'),o=r.hidden;r.hidden=!o;e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Skrýt starší novinky':`Zobrazit další novinky (${e.currentTarget.dataset.n})`};
 
 const NBRE=/(^|[\s („"'–—\/])([kKsSvVzZoOuUaAiI])[ \t\n\r]+(?=\S)/g;
@@ -847,13 +775,12 @@ $('#ckAll').onclick=()=>saveCk(true,true);$('#ckNec').onclick=()=>saveCk(false,f
 $('#ckSet').onclick=()=>{$('#ckStat').checked=!!(ckState&&ckState.stat);$('#ckMkt').checked=!!(ckState&&ckState.mkt);$('#ckMore').hidden=!$('#ckMore').hidden};$('#ckSave').onclick=()=>saveCk($('#ckStat').checked,$('#ckMkt').checked);
 document.addEventListener('click',e=>{if(e.target.closest('#ckOpen,[data-ck]')){$('#ckStat').checked=!!(ckState&&ckState.stat);$('#ckMkt').checked=!!(ckState&&ckState.mkt);$('#ckMore').hidden=false;$('#ck').hidden=false}});
 $('#yr').textContent=new Date().getFullYear();
-route();draw();
+route();
 fetch('data/content.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(applyContent).catch(e=>console.error('Obsah se nenačetl',e));
 $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
 }
 </script>
 <script>document.getElementById("thm").onclick=()=>{const l=document.documentElement.dataset.theme!=="light";if(l)document.documentElement.dataset.theme="light";else delete document.documentElement.dataset.theme;try{localStorage.setItem("theme",l?"light":"dark")}catch(e){}};</script>
-<script>window.addEventListener("message",function(e){if(e.origin!=="https://prolistky.cz"||!e.data||typeof e.data!=="object"||e.data.type!=="prolistky:embed-height"||typeof e.data.height!=="number"||!Number.isFinite(e.data.height))return;document.querySelectorAll("iframe.plx").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(4000,Math.max(240,Math.ceil(e.data.height)))+"px"})});
-document.addEventListener("click",function(e){var b=e.target.closest("[data-goto]");if(!b)return;var el=document.getElementById(b.dataset.goto);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-goto]");if(!b)return;var el=document.getElementById(b.dataset.goto);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});</script>
 </body>
 </html>

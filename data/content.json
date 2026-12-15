@@ -198,7 +198,7 @@
    "date": "2026-11-09",
    "title": "Zveme vás na premiéru",
    "img": "assets/novinky/n02.webp",
-   "html": "<p>Zveme vás na premiéru syrového dramatu <a href=\"#rezervace-sekal\"><strong>Je třeba zabít Sekala</strong></a>, odehrávajícího se v hanácké dědině za německé okupace během druhé světové války. Dědinu neokupují pouze Němci, ale také zlo vycházející z nesmazatelné viny obyčejných lidí. Moravský western v režii Jana Holcmana o nesnášenlivosti, vině a touze po pomstě, která za jistých okolností vede až na ostří nože.</p> <p><strong>Premiéra:</strong> 21. listopadu 2026 v 19:00. Rezervace <a href=\"#rezervace-sekal\">zde.</a><br> <strong>1. repríza:</strong> 27. listopadu 2026 v 19:00. Rezervace <a href=\"#rezervace-sekal\">zde.</a></p>",
+   "html": "<p>Zveme vás na premiéru syrového dramatu <a href=\"#h-sekal\"><strong>Je třeba zabít Sekala</strong></a>, odehrávajícího se v hanácké dědině za německé okupace během druhé světové války. Dědinu neokupují pouze Němci, ale také zlo vycházející z nesmazatelné viny obyčejných lidí. Moravský western v režii Jana Holcmana o nesnášenlivosti, vině a touze po pomstě, která za jistých okolností vede až na ostří nože.</p> <p><strong>Premiéra:</strong> 21. listopadu 2026 v 19:00. Rezervace <a href=\"#h-sekal\">zde.</a><br> <strong>1. repríza:</strong> 27. listopadu 2026 v 19:00. Rezervace <a href=\"#h-sekal\">zde.</a></p>",
    "hidden": false
   },
   {
@@ -381,7 +381,7 @@
    "kids": false,
    "link": "#h-stovik-pecene-brambory",
    "cta": "Rezervovat",
-   "ctaLink": "#h-stovik-pecene-brambory",
+   "ctaLink": "https://prolistky.cz/vlozit/akce/stovik-pecene-brambory/koupit",
    "hidden": false
   },
   {
