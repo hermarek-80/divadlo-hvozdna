@@ -5,6 +5,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LINKS = [["#program","Program"],["#repertoar","Repertoár"],["#vanoce","Vánoce v divadle"],["#sekal","Je třeba zabít Sekala (detail)"],["#pirati","Piráti a Lumie (detail)"],["#rezervace-sekal","Rezervace – Sekal"],["#rezervace-pirati","Rezervace – Piráti"],["#rezervace-stovik","Rezervace – Šťovík"],["#rezervace-osm","Rezervace – Osm žen"],["#krouzek","Dětský kroužek"],["#pronajem","Pronájem sálu"],["#kontakt","Kontakt"],["#historie","Historie"],["#h-osm-zen","Osm žen (detail)"],["#h-sedmimilove-boty-aneb-hleda-se-zenich","Sedmimílové boty, aneb hledá se ženich … (detail)"],["#h-stovik-pecene-brambory","Šťovík, pečené brambory (detail)"],["#h-balada-pro-banditu","Balada pro banditu (archiv)"],["#h-cervena-karkulka","Červená Karkulka (archiv)"],["#h-divadlo-bude","Divadlo bude! (archiv)"],["#h-dum-u-dvou-vrazd","Dům u dvou vražd (archiv)"],["#h-ferda-mravenec","Ferda Mravenec (archiv)"],["#h-galashow","Galashow (archiv)"],["#h-gazdina-roba","Gazdina roba (archiv)"],["#h-jak-rozesmat-princeznu","Jak rozesmát princeznu (archiv)"],["#h-kdyz-se-zhasne","Když se zhasne (archiv)"],["#h-kod-nula","Kód nula (archiv)"],["#h-marysa","Maryša (archiv)"],["#h-milacku-uz-me-ne-ser-a-napis-komedii","Miláčku, už mě nes.r a napiš komedii! (archiv)"],["#h-misantrop","Misantrop (archiv)"],["#h-motyli","Motýli (archiv)"],["#h-mrazik","Mrazík (archiv)"],["#h-o-princi-jakubovi","O princi Jakubovi (archiv)"],["#h-o-spanile-barunce","O spanilé Barunce (archiv)"],["#h-palackeho-trida-c-27","Palackého třída č. 27 (archiv)"],["#h-poprask-na-lagune","Poprask na laguně (archiv)"],["#h-recital-ss","Recitál S+Š (archiv)"],["#h-rumcajs","Rumcajs (archiv)"],["#h-sedmimilove-boty","Sedmimílové boty (archiv)"],["#h-smouli-pohadka","Šmoulí pohádka (archiv)"],["#h-snehurka-a-sedm-trpasliku","Sněhurka a sedm trpaslíků (archiv)"],["#h-starci-na-chmelu","Starci na chmelu (archiv)"],["#h-tanecek-pres-dve-pekla","Taneček přes dvě pekla (archiv)"],["#h-the-best-of","The Best Of ... (archiv)"],["#h-v-hodine-rysa","V hodině rysa (archiv)"],["#h-vceli-medvidci","Včelí medvídci (archiv)"],["#h-vydrz-milacku","Vydrž, miláčku (archiv)"],["#h-kocour-v-botach","Kocour v botách (archiv)"],["#h-kupecko","Kupéčko (archiv)"],["#h-odpust-nataso","Odpusť, Natašo! (archiv)"],["#h-strycek-harry","Strýček Harry (archiv)"]];
+const LINKS_STATIC = LINKS.filter(([v]) => !v.startsWith('#h-') && v !== '#sekal' && v !== '#pirati');
 const DN = ['ne', 'po', 'út', 'st', 'čt', 'pá', 'so'];
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const fmtD = iso => { if (!iso) return 'bez data'; const x = new Date(iso + 'T12:00'); return `${DN[x.getDay()]} ${x.getDate()}. ${x.getMonth() + 1}. ${x.getFullYear()}`; };
@@ -13,8 +14,8 @@ const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(
 const clone = o => JSON.parse(JSON.stringify(o));
 
 let S = { csrf: '', user: null, name: '', admin: false };
-let C = null, VER = '', dirty = false, tab = 'program', showPast = false;
-const sel = { banners: null, program: null, news: null };
+let C = null, VER = '', dirty = false, tab = 'program', showPast = false, showArch = false;
+const sel = { banners: null, program: null, news: null, shows: null };
 const app = $('#app');
 
 async function api(a, { method = 'GET', body, form } = {}) {
@@ -41,7 +42,7 @@ async function boot() {
   if (S.setup) return setupView();
   if (!S.user) return loginView();
   const d = await api('load'); C = d.content; VER = d.version;
-  ['banners', 'news', 'program'].forEach(k => { C[k] = C[k] || []; });
+  ['banners', 'news', 'program', 'shows'].forEach(k => { C[k] = C[k] || []; });
   shell();
 }
 function authForm(title, intro, fields, btn, onsubmit) {
@@ -63,22 +64,28 @@ function setupView() {
 }
 
 /* ---------- hlavní rozvržení ---------- */
-const TABS = [['program', 'Program'], ['banners', 'Bannery'], ['news', 'Novinky'], ['backups', 'Zálohy'], ['account', 'Účet']];
+const TABS = [['program', 'Program'], ['shows', 'Inscenace'], ['banners', 'Bannery'], ['news', 'Novinky'], ['backups', 'Zálohy'], ['account', 'Účet']];
 function shell() {
   app.innerHTML = `<header class="top"><div class="in"><div class="brand"><img src="../assets/logo-lockup.png" alt="Divadlo Hvozdná"><span>administrace</span></div>
 <nav class="tabs" role="tablist">${TABS.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}">${l}</button>`).join('')}</nav>
 <div class="who"><span class="nm">${h(S.name || S.user)}</span><a class="btn ghost sm" href="../" target="_blank" rel="noopener">Zobrazit web ↗</a><button class="btn ghost sm" type="button" id="logout">Odhlásit</button></div></div></header>
 <main id="main"></main>
 <div class="save" id="saveBar"><div class="in"><span>Máte neuložené změny</span><button class="btn ghost" type="button" id="discard">Zahodit změny</button><button class="btn" type="button" id="saveBtn">Uložit a zveřejnit</button></div></div>
-<datalist id="links">${LINKS.map(([v, l]) => `<option value="${h(v)}">${h(l)}</option>`).join('')}</datalist>`;
+<datalist id="links"></datalist>`;
+  fillLinks();
   $$('.tabs button').forEach(b => b.onclick = () => go(b.dataset.tab));
   $('#logout').onclick = async () => { if (dirty && !confirm('Máte neuložené změny. Opravdu se odhlásit?')) return; await api('logout', { method: 'POST' }); setDirty(false); boot(); };
   $('#saveBtn').onclick = save;
-  $('#discard').onclick = async () => { if (!confirm('Zahodit všechny neuložené změny?')) return; const d = await api('load'); C = d.content; VER = d.version; setDirty(false); go(tab); };
+  $('#discard').onclick = async () => { if (!confirm('Zahodit všechny neuložené změny?')) return; const d = await api('load'); C = d.content; VER = d.version; ['banners', 'news', 'program', 'shows'].forEach(k => { C[k] = C[k] || []; }); setDirty(false); go(tab); };
   setDirty(dirty);
   go(tab);
 }
-function go(t) { tab = t; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); ({ banners: vBanners, program: vProgram, news: vNews, backups: vBackups, account: vAccount })[t](); }
+function fillLinks() {
+  const dl = $('#links'); if (!dl) return;
+  const sh = C.shows.map(x => ['#h-' + x.s, x.t + (x.cur ? ' (repertoár)' : ' (archiv)')]);
+  dl.innerHTML = [...sh, ...LINKS_STATIC].map(([v, l]) => `<option value="${h(v)}">${h(l)}</option>`).join('');
+}
+function go(t) { tab = t; $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); fillLinks(); ({ banners: vBanners, program: vProgram, shows: vShows, news: vNews, backups: vBackups, account: vAccount })[t](); }
 
 async function save() {
   const b = $('#saveBtn'); b.disabled = true; b.textContent = 'Ukládám…';
@@ -276,6 +283,111 @@ ${b.facts.length < 4 ? '<div><button class="btn ghost sm" type="button" id="addF
 <div class="g2">${fld('Zobrazovat do', 'until', b.until, { type: 'date', hint: 'den konání; prázdné = stále' })}<div style="display:flex;align-items:flex-end;padding-bottom:10px">${chk('Skrýt na webu', 'hidden', b.hidden)}</div></div>
 </div>
 <div class="edfoot"><span></span><button class="btn danger" type="button" id="del">Smazat banner</button></div>`;
+}
+
+
+/* ---------- INSCENACE ---------- */
+const slugify = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+const linesToPairs = v => v.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(.*?)\s*(?::|\s[–-]\s)\s*(.+)$/); return m ? [m[1].trim(), m[2].trim()] : ['', l]; });
+const pairsToLines = a => (a || []).map(([r, n]) => r ? `${r}: ${n}` : n).join('\n');
+const vimeoId = s => (String(s).match(/(?:vimeo\.com\/(?:video\/)?|^)(\d{5,12})/) || [])[1] || '';
+function vShows() {
+  const cur = C.shows.find(x => x.s === sel.shows) || null;
+  if (cur && !cur.hero && cur.ph[0]) cur.hero = cur.ph[0];
+  const rep = C.shows.filter(x => x.cur), arch = C.shows.filter(x => !x.cur).sort((a, b) => a.t.localeCompare(b.t, 'cs'));
+  const row = x => itemRow('shows', { ...x, id: x.s }, 0, x.t, [x.y, x.au].filter(Boolean).join(' · '), x.hero || x.ph[0],
+    x.cur ? `<button class="ic" type="button" data-mv="-1" data-s="${h(x.s)}" aria-label="Posunout výš">↑</button><button class="ic" type="button" data-mv="1" data-s="${h(x.s)}" aria-label="Posunout níž">↓</button>` : '');
+  split(`<div class="lh"><h2>Inscenace</h2><button class="btn sm" type="button" id="add">+ Přidat inscenaci</button></div>
+<div class="grp">Aktuální repertoár (${rep.length})</div>${rep.map(row).join('') || '<p class="note">Prázdné.</p>'}
+<div class="grp">Archiv (${arch.length}) <button type="button" id="tp">${showArch ? 'Skrýt' : 'Zobrazit'}</button></div>${showArch ? arch.map(row).join('') : ''}`,
+  cur ? edShow(cur) : `<p class="empty">Vyberte inscenaci vlevo, nebo přidejte novou.</p><div class="help"><b>Repertoár a archiv:</b> u každé inscenace je přepínač „V aktuálním repertoáru“. Vypnutím se inscenace přesune do archivu a z „Hrají“ se na webu stane „Hráli“. Další termín se na stránce inscenace zobrazí sám z programu, pokud termín odkazuje na tuto inscenaci.</div>`);
+  $('#add').onclick = () => {
+    let t = prompt('Název nové inscenace:'); if (!t) return; t = t.trim();
+    let s = slugify(t) || 'inscenace'; let k = 2; while (C.shows.some(x => x.s === s)) s = slugify(t) + '-' + k++;
+    const n = { s, t, sub: '', au: '', y: String(new Date().getFullYear()), kids: false, cur: true, hidden: false, lead: [], cast: [], crew: [], meta: [], aw: [], ph: [], hero: '', pos: '50% 30%', prem: '', rep: null, last: '', video: [], _new: true };
+    const i = C.shows.findIndex(x => !x.cur); C.shows.splice(i < 0 ? C.shows.length : i, 0, n);
+    sel.shows = s; setDirty(); vShows();
+  };
+  $('#tp').onclick = () => { showArch = !showArch; vShows(); };
+  $$('#list [data-mv]').forEach(b => b.onclick = () => {
+    const r = C.shows.filter(x => x.cur), i = r.findIndex(x => x.s === b.dataset.s), j = i + +b.dataset.mv; if (j < 0 || j >= r.length) return;
+    const a = C.shows.indexOf(r[i]), z = C.shows.indexOf(r[j]); [C.shows[a], C.shows[z]] = [C.shows[z], C.shows[a]]; setDirty(); vShows();
+  });
+  $$('#list .it').forEach(el => { const pick = e => { if (e.target.closest('.acts')) return; sel.shows = el.dataset.id; vShows(); }; el.onclick = pick; el.onkeydown = e => { if (e.key === 'Enter') pick(e); }; });
+  if (!cur) return;
+  const ed = $('#ed');
+  const sub = () => [cur.y, cur.au].filter(Boolean).join(' · ');
+  bindEditor(cur, k => {
+    if (k === 'cur') {
+      const up = C.program.filter(p => p.link === '#h-' + cur.s && p.date >= today());
+      if (!cur.cur && up.length && !confirm(`Inscenace má v programu ještě ${up.length === 1 ? 'termín ' + fmtD(up[0].date) : up.length + ' nadcházející termíny'}. Přesto přesunout do archivu?`)) cur.cur = true;
+      vShows(); return;
+    }
+    if (['t', 'y', 'au', 'hidden'].includes(k)) refreshItem({ ...cur, id: cur.s }, 'shows', cur.t, sub());
+  });
+  ed.addEventListener('input', e => {
+    const f = e.target.dataset.f; if (!f) return;
+    const v = e.target.value;
+    if (f === 'lead') cur.lead = v.split(/\n\s*\n/).map(x => x.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+    if (f === 'cast' || f === 'crew' || f === 'meta') cur[f] = linesToPairs(v);
+    if (f === 'aw') cur.aw = v.split('\n').map(l => l.split('|').map(x => x.trim())).filter(a => a[0]).map(a => [a[0], a[1] || '', a[2] || '']);
+    if (f === 'video') cur.video = v.split('\n').map(l => l.split('|').map(x => x.trim())).map(a => [vimeoId(a[0]), a[1] || '']).filter(a => a[0]);
+    if (f === 'total') cur.rep = v === '' ? null : Math.max(0, (+v || 1) - 1);
+    if (f === 'slug') { const s = slugify(v); if (s && !C.shows.some(x => x !== cur && x.s === s)) { relink(cur.s, s); cur.s = s; sel.shows = s; } }
+    setDirty();
+  });
+  bindImg(cur, 'hero', 'pos', { max: 2400 }, vShows);
+  // galerie
+  const g = $('#gal');
+  const addFiles = async files => {
+    const list = [...files].filter(f => /^image\//.test(f.type)); if (!list.length) return;
+    const st = $('#galSt');
+    for (let i = 0; i < list.length; i++) { st.textContent = `Nahrávám ${i + 1} z ${list.length}…`; try { cur.ph.push(await upload(list[i], 2000)); setDirty(); } catch (e) { toast(e.message, true); } }
+    vShows();
+  };
+  $('#galIn').onchange = e => addFiles(e.target.files);
+  g.ondragover = e => { e.preventDefault(); g.classList.add('drop'); }; g.ondragleave = () => g.classList.remove('drop');
+  g.ondrop = e => { e.preventDefault(); g.classList.remove('drop'); addFiles(e.dataTransfer.files); };
+  $$('#gal [data-gi]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.gi, a = b.dataset.ga;
+    if (a === 'l' && i > 0) [cur.ph[i - 1], cur.ph[i]] = [cur.ph[i], cur.ph[i - 1]];
+    if (a === 'r' && i < cur.ph.length - 1) [cur.ph[i + 1], cur.ph[i]] = [cur.ph[i], cur.ph[i + 1]];
+    if (a === 'x') cur.ph.splice(i, 1);
+    if (a === 'h') { cur.hero = cur.ph[i]; cur.pos = cur.pos || '50% 30%'; }
+    setDirty(); vShows();
+  });
+  $('#del').onclick = () => {
+    const used = C.program.filter(p => p.link === '#h-' + cur.s).length;
+    if (!confirm(`Smazat inscenaci „${cur.t}“?${used ? `\nOdkazuje na ni ${used} termínů v programu.` : ''}\nPro odehrané inscenace raději použijte přesun do archivu.`)) return;
+    C.shows = C.shows.filter(x => x !== cur); sel.shows = null; setDirty(); vShows();
+  };
+}
+function relink(a, b) { ['program', 'banners'].forEach(k => C[k].forEach(x => ['link', 'ctaLink', 'btnLink'].forEach(f => { if (x[f] === '#h-' + a) x[f] = '#h-' + b; }))); }
+function edShow(x) {
+  const next = C.program.filter(p => p.link === '#h-' + x.s && p.date >= today()).sort((a, b) => a.date.localeCompare(b.date))[0];
+  return `<h2>${h(x.t)}</h2><p class="note sub">${x.cur ? 'Aktuální repertoár' : 'Archiv'} · <a href="../#h-${h(x.s)}" target="_blank" rel="noopener">Zobrazit na webu ↗</a>${next ? ` · další termín ${fmtD(next.date)}` : x.cur ? ' · žádný nadcházející termín v programu' : ''}</p>
+<div class="fg">
+<label class="chk" style="font-weight:600"><input type="checkbox" data-k="cur"${x.cur ? ' checked' : ''}> V aktuálním repertoáru <span class="note" style="font-weight:400">(vypnutím se přesune do archivu)</span></label>
+<div class="g2">${fld('Název', 't', x.t)}${fld('Podtitul', 'sub', x.sub, { hint: 'nepovinné' })}</div>
+<div class="g3">${fld('Autor', 'au', x.au)}${fld('Rok', 'y', x.y)}<label class="f"><span>Pro koho</span><select data-k="kids"><option value="">Pro dospělé</option><option value="1"${x.kids ? ' selected' : ''}>Pro děti</option></select></label></div>
+${imgField('Úvodní fotka', x, 'hero', 'pos', { max: 2400, hint: 'když chybí, použije se první fotka z galerie' })}
+<label class="f"><span>Popis <small>odstavce oddělte prázdným řádkem; první odstavec je pod nadpisem</small></span><textarea data-f="lead" style="min-height:180px">${h((x.lead || []).join('\n\n'))}</textarea></label>
+<div class="g3"><label class="f"><span>Premiéra</span><input type="text" data-k="prem" value="${h(x.prem)}" placeholder="21. 11. 2026"></label>
+<label class="f"><span>Počet uvedení <small>vč. premiéry</small></span><input type="number" min="1" data-f="total" value="${x.rep == null ? '' : x.rep + 1}"></label>
+<label class="f"><span>${x.cur ? 'Naposledy' : 'Derniéra'}</span><input type="text" data-k="last" value="${h(x.last)}" placeholder="16. 10. 2026"></label></div>
+<label class="f"><span>${x.cur ? 'Hrají' : 'Hráli'} <small>každý na nový řádek ve tvaru Role: Jméno</small></span><textarea data-f="cast" style="min-height:160px">${h(pairsToLines(x.cast))}</textarea></label>
+<label class="f"><span>Tvůrci <small>Funkce: Jméno, např. Režie: Jan Holcman</small></span><textarea data-f="crew" style="min-height:140px">${h(pairsToLines(x.crew))}</textarea></label>
+<label class="f"><span>Další údaje v boxu <small>např. Délka: 120 min, Vstupné: 200 Kč</small></span><textarea data-f="meta" style="min-height:70px">${h(pairsToLines(x.meta))}</textarea></label>
+<label class="f"><span>Přehlídky a ocenění <small>řádek: Název | popis | odkaz na recenzi (nepovinně)</small></span><textarea data-f="aw" style="min-height:70px">${h((x.aw || []).map(a => a.filter((v, i) => i < 2 || v).join(' | ')).join('\n'))}</textarea></label>
+<label class="f"><span>Záznamy z Vimea <small>řádek: odkaz na video | popisek (nepovinně)</small></span><textarea data-f="video" style="min-height:60px" placeholder="https://vimeo.com/1254180662">${h((x.video || []).map(([id, l]) => `https://vimeo.com/${id}${l ? ' | ' + l : ''}`).join('\n'))}</textarea></label>
+<fieldset><legend>Fotogalerie (${x.ph.length})</legend>
+<div class="gal" id="gal">${x.ph.map((u, i) => `<div class="gi${u === (x.hero || x.ph[0]) ? ' hero' : ''}"><img src="${h(src(u))}" alt="" loading="lazy"><div class="ga"><button type="button" data-gi="${i}" data-ga="l" aria-label="Posunout dopředu">←</button><button type="button" data-gi="${i}" data-ga="r" aria-label="Posunout dozadu">→</button><button type="button" data-gi="${i}" data-ga="h" title="Použít jako úvodní fotku">★</button><button type="button" data-gi="${i}" data-ga="x" aria-label="Odebrat">×</button></div></div>`).join('')}</div>
+<div class="row" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="btn ghost sm" style="cursor:pointer">+ Přidat fotky<input type="file" id="galIn" accept="image/jpeg,image/png,image/webp" multiple hidden></label><span class="note" id="galSt">Můžete vybrat víc fotek najednou, nebo je sem přetáhnout. ★ = úvodní fotka.</span></div>
+</fieldset>
+<details><summary class="note" style="cursor:pointer">Pokročilé: adresa stránky</summary><div style="margin-top:12px">${`<label class="f"><span>Adresa <small>mění se i odkazy v programu a bannerech</small></span><input type="text" data-f="slug" value="${h(x.s)}"></label>`}</div></details>
+${chk('Skrýt na webu', 'hidden', x.hidden)}
+</div>
+<div class="edfoot"><span></span><button class="btn danger" type="button" id="del">Smazat inscenaci</button></div>`;
 }
 
 /* ---------- NOVINKY ---------- */

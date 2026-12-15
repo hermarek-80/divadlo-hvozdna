@@ -147,7 +147,7 @@ function clean_html(string $html): string {
 
 function clean_content($c): array {
     if (!is_array($c)) fail('Neplatná data.');
-    $out = ['banners' => [], 'news' => [], 'program' => []];
+    $out = ['banners' => [], 'news' => [], 'program' => [], 'shows' => []];
     foreach (array_slice((array)($c['banners'] ?? []), 0, 30) as $b) {
         if (!is_array($b)) continue;
         $facts = [];
@@ -179,6 +179,43 @@ function clean_content($c): array {
             'img' => url_ok($p['img'] ?? ''), 'imgPos' => pos_ok($p['imgPos'] ?? ''), 'kids' => !empty($p['kids']),
             'link' => url_ok($p['link'] ?? ''), 'cta' => s($p['cta'] ?? '', 30), 'ctaLink' => url_ok($p['ctaLink'] ?? ''),
             'hidden' => !empty($p['hidden']),
+        ];
+    }
+    $out['shows'] = [];
+    $seen = [];
+    $pairs = function ($v, int $n, int $len = 200): array {
+        $r = [];
+        foreach (array_slice((array)$v, 0, $n) as $x) {
+            if (!is_array($x)) continue;
+            $a = s($x[0] ?? '', $len); $b = s($x[1] ?? '', $len);
+            if ($a !== '' || $b !== '') $r[] = [$a, $b];
+        }
+        return $r;
+    };
+    foreach (array_slice((array)($c['shows'] ?? []), 0, 500) as $h) {
+        if (!is_array($h)) continue;
+        $slug = strtolower(s($h['s'] ?? '', 80));
+        if (!preg_match('/^[a-z0-9][a-z0-9\-]{0,79}$/', $slug) || isset($seen[$slug])) continue;
+        $seen[$slug] = true;
+        $aw = [];
+        foreach (array_slice((array)($h['aw'] ?? []), 0, 30) as $x) {
+            if (!is_array($x)) continue;
+            $x = [s($x[0] ?? '', 160), s($x[1] ?? '', 300), url_ok($x[2] ?? '')];
+            if ($x[0] !== '') $aw[] = $x;
+        }
+        $vid = [];
+        foreach (array_slice((array)($h['video'] ?? []), 0, 12) as $x) {
+            if (is_array($x) && preg_match('/^\d{5,12}$/', (string)($x[0] ?? ''))) $vid[] = [(string)$x[0], s($x[1] ?? '', 120)];
+        }
+        $rep = $h['rep'] ?? null;
+        $out['shows'][] = [
+            's' => $slug, 't' => s($h['t'] ?? '', 160), 'sub' => s($h['sub'] ?? '', 160), 'au' => s($h['au'] ?? '', 200),
+            'y' => s($h['y'] ?? '', 10), 'kids' => !empty($h['kids']), 'cur' => !empty($h['cur']), 'hidden' => !empty($h['hidden']),
+            'lead' => array_values(array_filter(array_map(fn($x) => s($x, 4000), array_slice((array)($h['lead'] ?? []), 0, 30)), 'strlen')),
+            'cast' => $pairs($h['cast'] ?? [], 120), 'crew' => $pairs($h['crew'] ?? [], 120), 'meta' => $pairs($h['meta'] ?? [], 12, 120),
+            'aw' => $aw, 'ph' => array_values(array_filter(array_map('url_ok', array_slice((array)($h['ph'] ?? []), 0, 300)))),
+            'hero' => url_ok($h['hero'] ?? ''), 'pos' => pos_ok($h['pos'] ?? ''), 'prem' => s($h['prem'] ?? '', 40),
+            'rep' => ($rep === null || $rep === '') ? null : max(0, min(9999, (int)$rep)), 'last' => s($h['last'] ?? '', 40), 'video' => $vid,
         ];
     }
     return $out;
