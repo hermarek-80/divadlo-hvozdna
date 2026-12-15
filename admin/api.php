@@ -93,7 +93,7 @@ switch ($act) {
     case 'backups':
         $list = glob(BACKUPS . '/content-*.json') ?: [];
         rsort($list);
-        out(['backups' => array_map(fn($f) => ['file' => basename($f), 'size' => filesize($f)], array_slice($list, 0, KEEP_BACKUPS))]);
+        out(['backups' => array_map(function ($f) { return ['file' => basename($f), 'size' => filesize($f)]; }, array_slice($list, 0, KEEP_BACKUPS))]);
 
     case 'backup':
         $file = basename((string)($_GET['f'] ?? ''));
@@ -130,7 +130,7 @@ switch ($act) {
             } else fail('Neznámá operace.');
             save_users($all);
         }
-        out(['users' => array_map(fn($k, $v) => ['user' => $k, 'name' => $v['name'], 'admin' => !empty($v['admin'])], array_keys($all), $all)]);
+        out(['users' => array_map(function ($k, $v) { return ['user' => $k, 'name' => $v['name'], 'admin' => !empty($v['admin'])]; }, array_keys($all), $all)]);
 
     default:
         fail('Neznámá akce.', 404);

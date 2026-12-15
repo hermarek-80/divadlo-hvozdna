@@ -37,7 +37,6 @@ RewriteRule ^([a-z0-9][a-z0-9\-]+)/$ /inscenace/$1 [R=301,L]
 
 # Nový web: mapa webu a všechny stránky obsluhuje index.php
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
-RewriteRule ^index\.html$ / [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [L]

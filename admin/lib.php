@@ -9,10 +9,17 @@ const BACKUPS = ROOT . '/data/zalohy';
 const UPLOADS = ROOT . '/uploads';
 const MAX_UPLOAD = 8 * 1024 * 1024;
 const KEEP_BACKUPS = 60;
+// kompatibilita se staršími verzemi PHP (7.1+) a hostingy bez rozšíření mbstring
+if (!function_exists('mb_substr')) {
+    function mb_substr($s, $a, $l = null) { preg_match_all('/./us', (string)$s, $m); return implode('', array_slice($m[0], $a, $l)); }
+    function mb_strlen($s) { return (int)preg_match_all('/./us', (string)$s); }
+    function mb_strtolower($s) { return strtolower((string)$s); }
+}
 
 $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 session_name('dhadmin');
-session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'httponly' => true, 'samesite' => 'Strict', 'secure' => $https]);
+if (PHP_VERSION_ID >= 70300) session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'httponly' => true, 'samesite' => 'Strict', 'secure' => $https]);
+else session_set_cookie_params(0, '/; samesite=Strict', '', $https, true);
 session_start();
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
@@ -68,7 +75,7 @@ function ip(): string { return $_SERVER['REMOTE_ADDR'] ?? '?'; }
 function throttle_check(): void {
     $t = read_json(PRIV . '/throttle.json', []);
     $now = time();
-    $t = array_filter($t, fn($v) => $v['until'] > $now || $v['first'] > $now - 900);
+    $t = array_filter($t, function ($v) use ($now) { return $v['until'] > $now || $v['first'] > $now - 900; });
     $k = hash('sha256', ip());
     if (($t[$k]['until'] ?? 0) > $now) fail('Příliš mnoho pokusů. Zkuste to znovu za několik minut.', 429);
 }
@@ -211,7 +218,7 @@ function clean_content($c): array {
         $out['shows'][] = [
             's' => $slug, 't' => s($h['t'] ?? '', 160), 'sub' => s($h['sub'] ?? '', 160), 'au' => s($h['au'] ?? '', 200),
             'y' => s($h['y'] ?? '', 10), 'kids' => !empty($h['kids']), 'cur' => !empty($h['cur']), 'hidden' => !empty($h['hidden']),
-            'lead' => array_values(array_filter(array_map(fn($x) => s($x, 4000), array_slice((array)($h['lead'] ?? []), 0, 30)), 'strlen')),
+            'lead' => array_values(array_filter(array_map(function ($x) { return s($x, 4000); }, array_slice((array)($h['lead'] ?? []), 0, 30)), 'strlen')),
             'cast' => $pairs($h['cast'] ?? [], 120), 'crew' => $pairs($h['crew'] ?? [], 120), 'meta' => $pairs($h['meta'] ?? [], 12, 120),
             'aw' => $aw, 'ph' => array_values(array_filter(array_map('url_ok', array_slice((array)($h['ph'] ?? []), 0, 300)))),
             'hero' => url_ok($h['hero'] ?? ''), 'pos' => pos_ok($h['pos'] ?? ''), 'prem' => s($h['prem'] ?? '', 40),

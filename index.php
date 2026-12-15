@@ -4,6 +4,12 @@
 declare(strict_types=1);
 
 const SITE = 'https://www.divadlohvozdna.cz/';
+// kompatibilita se staršími verzemi PHP (7.1+) a hostingy bez rozšíření mbstring
+if (!function_exists('mb_substr')) {
+    function mb_substr($s, $a, $l = null) { preg_match_all('/./us', (string)$s, $m); return implode('', array_slice($m[0], $a, $l)); }
+    function mb_strlen($s) { return (int)preg_match_all('/./us', (string)$s); }
+    function mb_strtolower($s) { return strtolower((string)$s); }
+}
 $html = (string)file_get_contents(__DIR__ . '/index.html');
 $c = json_decode((string)@file_get_contents(__DIR__ . '/data/content.json'), true) ?: [];
 
@@ -48,7 +54,7 @@ if (isset($pages[$path])) {
 }
 if (!$found) { http_response_code(404); $title = 'Stránka nenalezena'; }
 
-$e = fn(string $s) => htmlspecialchars($s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$e = function ($s) { return htmlspecialchars((string)$s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); };
 $desc = trim(preg_replace('/\s+/u', ' ', $desc));
 if (mb_strlen($desc) > 160) $desc = rtrim(mb_substr($desc, 0, 157)) . '…';
 $url = SITE . ($found ? $path : '');
