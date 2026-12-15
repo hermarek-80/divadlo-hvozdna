@@ -248,7 +248,7 @@ ${imgField('Fotka na pozadí', b, 'img', 'pos', { max: 2400, hint: 'na šířku,
 <div class="g2">${fld('Zvýrazněný štítek', 'tag1', b.tag1, { ph: 'Hrajeme naposledy' })}${fld('Druhý štítek', 'tag2', b.tag2, { ph: 'pá 15. 1. 2027 · 19:00' })}</div>
 ${area('Text', 'text', b.text)}
 <fieldset class="facts"><legend>Údaje pod textem</legend>
-${b.facts.map((f, i) => `<div class="row"><input type="text" data-k="facts.${i}.label" value="${h(f.label)}" placeholder="Kdy" aria-label="Popis"><input type="text" data-k="facts.${i}.value" value="${h(f.value)}" placeholder="pá 15. 1. 2027" aria-label="Hodnota"><input type="text" data-k="facts.${i}.note" value="${h(f.note)}" placeholder="19:00 (menší řádek)" aria-label="Doplněk"><button class="ic" type="button" data-rmf="${i}" aria-label="Odebrat řádek">×</button></div>`).join('')}
+${b.facts.map((f, i) => `<div class="row"><input type="text" data-k="facts.${i}.label" value="${h(f.label)}" placeholder="Kdy" aria-label="Popis"><input type="text" data-k="facts.${i}.value" value="${h(f.value)}" placeholder="pá 15. 1. 2027" aria-label="Hodnota"><input type="text" data-k="facts.${i}.note" value="${h(f.note)}" placeholder="doplněk, menší řádek" aria-label="Doplněk"><button class="ic" type="button" data-rmf="${i}" aria-label="Odebrat řádek">×</button></div>`).join('')}
 ${b.facts.length < 4 ? '<div><button class="btn ghost sm" type="button" id="addFact">+ Přidat údaj</button></div>' : ''}
 </fieldset>
 <div class="g2">${fld('Text tlačítka', 'btnLabel', b.btnLabel, { hint: 'prázdné = bez tlačítka' })}${fld('Kam vede tlačítko', 'btnLink', b.btnLink, { list: 'links', hint: 'stránka webu nebo adresa externí rezervace', ph: 'https://prolistky.cz/akce/…' })}</div>
