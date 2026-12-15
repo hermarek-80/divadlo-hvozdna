@@ -38,33 +38,6 @@
    "hidden": false
   },
   {
-   "id": "b2",
-   "title": "Adventní okénko",
-   "subtitle": "",
-   "tag1": "Advent",
-   "tag2": "ne 13. 12.",
-   "text": "Každou adventní neděli se zastavte u divadla. Svařák, punč, perníčky a vánoční atmosféra se sousedy a přáteli.",
-   "facts": [
-    {
-     "label": "Kdy",
-     "value": "každou adventní neděli",
-     "note": "14–18 h"
-    },
-    {
-     "label": "Vstup",
-     "value": "volný",
-     "note": ""
-    }
-   ],
-   "btnLabel": "Celý program",
-   "btnLink": "#program",
-   "img": "assets/advent.webp",
-   "pos": "center 35%",
-   "mpos": "50%",
-   "until": "2026-12-20",
-   "hidden": false
-  },
-  {
    "id": "b3",
    "title": "Vánoce v divadle",
    "subtitle": "O Šípkové Růžence",
