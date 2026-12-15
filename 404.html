@@ -598,9 +598,13 @@ textarea{height:110px;padding:12px}
 <div class="field"><label for="pd">Datum akce</label><input id="pd" type="date" required></div>
 <div class="field"><label for="pt">Typ akce</label><select id="pt"><option>Svatba</option><option>Oslava</option><option>Ples</option><option>Firemní akce</option><option>Jiné</option></select></div>
 <div class="field"><label for="pn">Počet hostů</label><input id="pn" type="text" inputmode="numeric" placeholder="např. 80"></div>
-<div class="field"><label for="pm">E-mail nebo telefon</label><input id="pm" type="text" required></div>
-<button class="btn" type="submit">Odeslat poptávku</button>
-<p class="note" id="pok" hidden style="margin:0">Náhled: poptávka se neodeslala. Ve skutečnosti by přišla správci.</p>
+<div class="field"><label for="pj">Jméno</label><input id="pj" type="text" autocomplete="name"></div>
+<div class="field"><label for="pm">E-mail nebo telefon</label><input id="pm" type="text" required autocomplete="email"></div>
+<div class="field"><label for="pp">Poznámka <span style="font-weight:400;color:var(--mute)">nepovinné</span></label><textarea id="pp" rows="3" style="resize:vertical"></textarea></div>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="pw">Web</label><input id="pw" type="text" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit" id="pbtn">Odeslat poptávku</button>
+<p class="note" style="margin:0;font-size:13px">Údaje použijeme jen k vyřízení poptávky. <a href="#gdpr">Ochrana osobních údajů</a></p>
+<p class="note" id="pok" hidden role="status" style="margin:0"></p>
 </form>
 </aside></div></div>
 </section>
@@ -781,7 +785,10 @@ $('#rf').onsubmit=e=>{e.preventDefault();const f=e.target,miss=[];if(!sel.length
 $('#again').onclick=()=>{freeSetRemove();sel=[];$('#rf').reset();$('#rf').hidden=false;$('#ok').hidden=true;draw()};
 function freeSetRemove(){sel.forEach(id=>freeSet.delete(id))}
 $('#nl').onsubmit=e=>{e.preventDefault();$('#nlok').hidden=false};
-$('#pf').onsubmit=e=>{e.preventDefault();$('#pok').hidden=false};
+const pfT0=Date.now();$('#pf').onsubmit=async e=>{e.preventDefault();const o=$('#pok'),b=$('#pbtn');o.hidden=true;b.disabled=true;b.textContent='Odesílám…';
+ try{const r=await fetch('poptavka.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({date:$('#pd').value,type:$('#pt').value,guests:$('#pn').value,name:$('#pj').value,contact:$('#pm').value,note:$('#pp').value,web:$('#pw').value,t:Date.now()-pfT0})});const d=await r.json();o.textContent=d.msg;o.style.color=d.ok?'var(--ink)':'#e07a6a';o.hidden=false;if(d.ok)e.target.reset()}
+ catch(x){o.textContent='Poptávku se nepodařilo odeslat. Zavolejte nám prosím na +420 604 296 127.';o.style.color='#e07a6a';o.hidden=false}
+ b.disabled=false;b.textContent='Odeslat poptávku'};
 /* router */
 const views=['historie','vanoce','uvod','program','repertoar','archiv','gdpr','rezervace','pronajem','kontakt','krouzek','galerie'];
 const BASE=(document.querySelector('base')||{}).getAttribute?.('href')||'/';
