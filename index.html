@@ -643,18 +643,21 @@ footer{background:#080707;border-top:1px solid var(--line)}
 .ft4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;padding-block:44px;font-size:15px;color:var(--ink2)}
 .ft4 div{display:flex;flex-direction:column;gap:4px}.ft4 b{color:var(--ink)}
 </style>
-<div class="ck" id="ck" hidden role="dialog" aria-label="Souhlas s cookies"><div class="wrap ckin"><div><b>Cookies a měření návštěvnosti</b><p>Rádi bychom měřili návštěvnost webu, abychom věděli, co vás zajímá. Měřicí nástroje spustíme jen s vaším souhlasem. <a href="#gdpr">Více informací</a></p>
-<div id="ckMore" hidden class="ckmore"><label class="chk2"><input type="checkbox" checked disabled> Nezbytné (vždy zapnuto)</label><label class="chk2"><input type="checkbox" id="ckStat"> Statistiky návštěvnosti (Google Analytics)</label><label class="chk2"><input type="checkbox" id="ckMkt"> Marketing (Meta Pixel)</label><button type="button" class="btn ghost" id="ckSave">Uložit volbu</button></div></div>
-<div class="ckb"><button type="button" class="btn" id="ckAll">Přijmout vše</button><button type="button" class="btn ghost" id="ckNec">Jen nezbytné</button><button type="button" class="lnk" id="ckSet">Nastavit</button></div></div></div>
-<style>.ck{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--bg2,#161412);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.35)}.ckin{display:flex;gap:16px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:18px}.ckin p{margin:4px 0 0;color:var(--ink2);font-size:15px;max-width:56em}.ckb{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ckmore{display:flex;flex-direction:column;gap:8px;margin-top:12px;align-items:flex-start}.chk2{display:flex;gap:10px;align-items:center;font-size:15px}.chk2 input{width:18px;height:18px;accent-color:var(--ink)}
-.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}.gdpr h2{font-size:clamp(24px,2.6vw,30px);margin:32px 0 10px}.gdpr p,.gdpr li{color:var(--ink2)}.gdpr ul{padding-left:20px}.gdpr li{margin-bottom:8px}.gdpr a,.gdpr .lnk{color:var(--ink)}</style>
+<div class="ck" id="ck" hidden role="dialog" aria-label="Souhlas s cookies"><p><b>Cookies.</b> Se souhlasem měříme návštěvnost webu. <a href="#gdpr">Více</a></p>
+<div id="ckMore" hidden class="ckmore"><label class="chk2"><input type="checkbox" checked disabled> Nezbytné</label><label class="chk2"><input type="checkbox" id="ckStat"> Statistiky návštěvnosti</label><label class="chk2"><input type="checkbox" id="ckMkt"> Marketing</label><button type="button" class="btn ghost sm2" id="ckSave">Uložit volbu</button></div>
+<div class="ckb"><button type="button" class="btn sm2" id="ckAll">Přijmout</button><button type="button" class="btn ghost sm2" id="ckNec">Odmítnout</button><button type="button" class="lnk" id="ckSet">Nastavit</button></div></div>
+<style>.ck{position:fixed;left:16px;bottom:16px;z-index:60;width:min(380px,calc(100vw - 32px));background:var(--bg2,#161412);border:1px solid var(--line2);border-radius:12px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.4);font-size:14px}
+.ck p{margin:0 0 12px;color:var(--ink2)}.ck p b{color:var(--ink)}.ck a{color:var(--ink)}.ckb{display:flex;gap:8px;align-items:center}.ck .sm2{min-height:36px;padding:0 14px;font-size:14px}
+.ckmore{display:flex;flex-direction:column;gap:8px;margin:0 0 12px;align-items:flex-start}.chk2{display:flex;gap:8px;align-items:center;font-size:14px}.chk2 input{width:16px;height:16px;accent-color:var(--ink)}
+.lnk{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;margin-left:4px}.gdpr h2{font-size:clamp(24px,2.6vw,30px);margin:32px 0 10px}.gdpr p,.gdpr li{color:var(--ink2)}.gdpr ul{padding-left:20px}.gdpr li{margin-bottom:8px}.gdpr a,.gdpr .lnk{color:var(--ink)}
+@media(max-width:520px){.ck{left:12px;right:12px;bottom:12px;width:auto}}</style>
 <footer><div class="wrap ft4">
 <div><b class="os" style="font-size:20px;font-weight:500">Divadlo Hvozdná</b><span>Kroužek divadelních ochotníků ve Hvozdné z.s.</span><span>IČO 66597714</span></div>
 <div><b>Kde nás najdete</b><span>Hlavní 148, 763 10 Hvozdná</span><a href="https://mapy.cz/zakladni?q=Hlavn%C3%AD%20148%20Hvozdn%C3%A1" target="_blank" rel="noopener">Mapa a parkování</a></div>
 <div><b>Rezervace vstupenek</b><span>Jana Polášková</span><span>+420 723 230 621</span></div>
 <div><b>Sledujte nás</b><a href="https://www.facebook.com/divadlohvozdna/?locale=cs_CZ" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/divadlo_hvozdna/" target="_blank" rel="noopener">Instagram</a><a href="https://vimeo.com/divadlohvozdna" target="_blank" rel="noopener">Vimeo</a></div>
 </div>
-<p class="wrap note" style="padding-bottom:24px;margin:0;display:flex;gap:8px 20px;flex-wrap:wrap"><span>© <span id="yr">2026</span> Kroužek divadelních ochotníků ve Hvozdné z.s.</span><a href="#gdpr">Ochrana osobních údajů</a><button type="button" class="lnk" id="ckOpen" hidden>Nastavení cookies</button></p>
+<p class="wrap note" style="padding-bottom:24px;margin:0;display:flex;gap:8px 20px;flex-wrap:wrap"><span>© <span id="yr">2026</span> Kroužek divadelních ochotníků ve Hvozdné z.s.</span><a href="#gdpr">Ochrana osobních údajů</a><button type="button" class="lnk" id="ckOpen">Nastavení cookies</button></p>
 </footer>
 
 <script>
@@ -775,7 +778,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-hz]');if(!
 addEventListener('hashchange',route);let TRK={ga:'',px:''},ckState=null,trkOn=false;
 try{ckState=JSON.parse(localStorage.getItem('ck')||'null')}catch(e){}
 function initTracking(s){TRK={ga:/^G-[A-Z0-9]{4,15}$/.test(s.ga4||'')?s.ga4:'',px:/^\d{8,20}$/.test(s.metaPixel||'')?s.metaPixel:''};
- $('#ckOpen').hidden=!(TRK.ga||TRK.px);if(!TRK.ga&&!TRK.px)return;if(ckState)applyConsent();else $('#ck').hidden=false}
+ if(ckState)applyConsent();else $('#ck').hidden=false}
 function applyConsent(){if(!ckState||!ckState.stat||trkOn)return;trkOn=true;
  if(TRK.ga){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+TRK.ga;document.head.append(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',TRK.ga,{anonymize_ip:true,send_page_view:false})}
  if(TRK.px&&ckState.mkt){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',TRK.px)}
@@ -783,7 +786,7 @@ function applyConsent(){if(!ckState||!ckState.stat||trkOn)return;trkOn=true;
 function trackPage(){if(!trkOn)return;if(window.gtag&&TRK.ga)gtag('event','page_view',{page_title:document.title,page_location:location.href});if(window.fbq&&ckState&&ckState.mkt)fbq('track','PageView')}
 function saveCk(stat,mkt){const had=trkOn;ckState={stat,mkt,t:Date.now()};try{localStorage.setItem('ck',JSON.stringify(ckState))}catch(e){}$('#ck').hidden=true;if(had&&!stat){location.reload();return}applyConsent()}
 $('#ckAll').onclick=()=>saveCk(true,true);$('#ckNec').onclick=()=>saveCk(false,false);
-$('#ckSet').onclick=()=>{$('#ckMore').hidden=!$('#ckMore').hidden};$('#ckSave').onclick=()=>saveCk($('#ckStat').checked,$('#ckMkt').checked);
+$('#ckSet').onclick=()=>{$('#ckStat').checked=!!(ckState&&ckState.stat);$('#ckMkt').checked=!!(ckState&&ckState.mkt);$('#ckMore').hidden=!$('#ckMore').hidden};$('#ckSave').onclick=()=>saveCk($('#ckStat').checked,$('#ckMkt').checked);
 document.addEventListener('click',e=>{if(e.target.closest('#ckOpen,[data-ck]')){$('#ckStat').checked=!!(ckState&&ckState.stat);$('#ckMkt').checked=!!(ckState&&ckState.mkt);$('#ckMore').hidden=false;$('#ck').hidden=false}});
 $('#yr').textContent=new Date().getFullYear();
 route();draw();
