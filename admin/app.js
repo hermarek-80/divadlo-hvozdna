@@ -177,6 +177,7 @@ function vProgram() {
     bindEditor(cur, k => { if (['title', 'date', 'time', 'hidden'].includes(k)) refreshItem(cur, 'program', cur.title, `${fmtD(cur.date)}${cur.time ? ' · ' + cur.time : ''}`); });
     bindImg(cur, 'img', 'imgPos', { max: 1600 }, vProgram);
     $('#dup').onclick = () => { const n = clone(cur); n.id = uid('p'); n.date = ''; C.program.push(n); sel.program = n.id; setDirty(); vProgram(); $('#ed input[data-k=date]')?.focus(); };
+    $('#toBanner').onclick = () => toBanner(cur);
     $('#del').onclick = () => { if (!confirm(`Smazat termín „${cur.title || 'bez názvu'}“?`)) return; C.program = C.program.filter(p => p !== cur); sel.program = null; setDirty(); vProgram(); };
     $$('#ed input[name=ctaType]').forEach(r => r.onchange = () => {
       const v = r.value;
@@ -218,7 +219,27 @@ ${ctaType(p) === 'int' ? `<div class="g2">${fld('Text tlačítka', 'cta', p.cta,
 </fieldset>
 ${chk('Skrýt na webu', 'hidden', p.hidden)}
 </div>
-<div class="edfoot"><button class="btn ghost" type="button" id="dup">Duplikovat (nový termín téže hry)</button><button class="btn danger" type="button" id="del">Smazat termín</button></div>`;
+<div class="edfoot"><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" id="dup">Duplikovat (nový termín téže hry)</button><button class="btn ghost" type="button" id="toBanner">Udělat z toho banner</button></span><button class="btn danger" type="button" id="del">Smazat termín</button></div>`;
+}
+
+function toBanner(p) {
+  if (!p.title) { toast('Nejdřív vyplňte název představení.', true); return; }
+  if (C.banners.some(b => b.title === p.title && b.until === p.date) && !confirm('Banner pro tento termín už existuje. Vytvořit další?')) return;
+  const parts = (p.meta || '').split('·').map(s => s.trim()).filter(Boolean);
+  const price = parts.find(s => /Kč|vstup/i.test(s));
+  const facts = [{ label: 'Kdy', value: fmtD(p.date), note: p.time || '' }];
+  const genre = parts[0] && parts[0] !== price && parts[0].length <= 30 && !/\d|naposled|derni/i.test(parts[0]) ? parts[0] : '';
+  if (genre) facts.push({ label: 'Žánr', value: genre, note: '' });
+  facts.push({ label: 'Pro koho', value: p.kids ? 'Pro děti' : 'Pro dospělé', note: '' });
+  if (price) facts.push({ label: 'Vstupné', value: price, note: '' });
+  const last = /naposled|derni/i.test(p.meta || '');
+  const n = { id: uid('b'), title: p.title, subtitle: '', tag1: last ? 'Hrajeme naposledy' : '', tag2: `${fmtD(p.date)}${p.time ? ' · ' + p.time : ''}`, text: '', facts,
+    btnLabel: p.cta || (p.link ? 'Více informací' : ''), btnLink: p.ctaLink || p.link || '', img: p.img, pos: /%.*%/.test(p.imgPos || '') ? p.imgPos : '50% 50%', mpos: (String(p.imgPos || '').match(/^\d+%/) || ['50%'])[0], until: p.date, hidden: false };
+  const i = C.banners.findIndex(b => b.until && b.until > p.date);
+  C.banners.splice(i < 0 ? C.banners.length : i, 0, n);
+  sel.banners = n.id; setDirty(); go('banners');
+  toast('Banner je předvyplněný. Doplňte text a uložte.');
+  $('#ed textarea[data-k=text]')?.focus();
 }
 
 /* ---------- BANNERY ---------- */
