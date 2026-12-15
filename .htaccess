@@ -1,6 +1,7 @@
 # Divadlo Hvozdná – nastavení serveru (Apache)
 
-ErrorDocument 404 /index.html
+DirectoryIndex index.php index.html
+ErrorDocument 404 /index.php
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -16,25 +17,30 @@ RewriteRule ^ https://www.divadlohvozdna.cz%{REQUEST_URI} [R=301,L]
 # Starý WordPress: složka se zálohou není veřejná
 RewriteRule ^stary-web(/|$) - [F,L]
 
-# Přesměrování adres ze starého webu
-RewriteRule ^historie/?$ /#historie [R=301,NE,L]
-RewriteRule ^program/?$ /#program [R=301,NE,L]
-RewriteRule ^(archiv|hrali-jsme)/?$ /#archiv [R=301,NE,L]
-RewriteRule ^galerie/?$ /#repertoar [R=301,NE,L]
-RewriteRule ^pronajem-budovy/?$ /#pronajem [R=301,NE,L]
-RewriteRule ^kontakty/?$ /#kontakt [R=301,NE,L]
-RewriteRule ^vanoce-v-divadle/?$ /#vanoce [R=301,NE,L]
-RewriteRule ^je-treba-zabit-sekala/?$ /#h-sekal [R=301,NE,L]
-RewriteRule ^pirati-a-lumie-ostrov-splnenych-prani/?$ /#h-pirati [R=301,NE,L]
+# Přesměrování adres ze starého webu (staré adresy končily lomítkem)
+RewriteRule ^historie/$ /historie [R=301,L]
+RewriteRule ^program/$ /program [R=301,L]
+RewriteRule ^(archiv|hrali-jsme)/$ /archiv [R=301,L]
+RewriteRule ^galerie/$ /repertoar [R=301,L]
+RewriteRule ^pronajem-budovy/$ /pronajem [R=301,L]
+RewriteRule ^kontakty/$ /kontakt [R=301,L]
+RewriteRule ^vanoce-v-divadle/$ /vanoce [R=301,L]
+RewriteRule ^je-treba-zabit-sekala/?$ /inscenace/sekal [R=301,L]
+RewriteRule ^pirati-a-lumie-ostrov-splnenych-prani/?$ /inscenace/pirati [R=301,L]
 RewriteRule ^facebook/?$ https://www.facebook.com/divadlohvozdna/ [R=301,L]
 RewriteRule ^(sponzori|dekujeme-za-podporu|ical|feed|author|archiv/nezarazene)(/.*)?$ / [R=301,L]
 RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php)(/.*)?$ / [R=301,L]
-# články /2024/05/nazev/ -> úvod s novinkami
 RewriteRule ^\d{4}/\d{2}(/.*)?$ / [R=301,L]
-# stránky představení /nazev-hry/ -> /#h-nazev-hry (neznámé hry skončí na úvodu)
+# stránky představení /nazev-hry/ -> /inscenace/nazev-hry
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9][a-z0-9\-]+)/$ /inscenace/$1 [R=301,L]
+
+# Nový web: mapa webu a všechny stránky obsluhuje index.php
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^index\.html$ / [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^([a-z0-9][a-z0-9\-]+)/?$ /#h-$1 [R=301,NE,L]
+RewriteRule ^ index.php [L]
 </IfModule>
 
 # Zabezpečení

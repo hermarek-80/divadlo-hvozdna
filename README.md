@@ -4,7 +4,10 @@ Nový web Kroužku divadelních ochotníků ve Hvozdné. Je to statická stránk
 
 ## Struktura
 
-- `index.html`: celý web. Stránky se přepínají přes kotvy (#program, #historie…).
+- `index.html`: celý web. Každá stránka má vlastní adresu (/program, /historie, /inscenace/osm-zen…).
+- `index.php`: na hostingu obsluhuje všechny adresy a doplní do stránky titulek, popis a náhled pro Google a Facebook.
+- `sitemap.php`: mapa webu pro vyhledávače (adresa /sitemap.xml), sestaví se sama z inscenací.
+- `404.html`: kopie index.html, aby fungovaly adresy i v náhledu na GitHub Pages.
 - `data/content.json`: bannery na úvodu, program a novinky. Web si je načítá při každém otevření a administrace je sem ukládá.
 - `admin/`: administrace (PHP 7.4+, bez databáze).
 - `uploads/`: fotky nahrané v administraci.

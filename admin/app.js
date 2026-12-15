@@ -365,7 +365,7 @@ function vShows() {
 function relink(a, b) { ['program', 'banners'].forEach(k => C[k].forEach(x => ['link', 'ctaLink', 'btnLink'].forEach(f => { if (x[f] === '#h-' + a) x[f] = '#h-' + b; }))); }
 function edShow(x) {
   const next = C.program.filter(p => p.link === '#h-' + x.s && p.date >= today()).sort((a, b) => a.date.localeCompare(b.date))[0];
-  return `<h2>${h(x.t)}</h2><p class="note sub">${x.cur ? 'Aktuální repertoár' : 'Archiv'} · <a href="../#h-${h(x.s)}" target="_blank" rel="noopener">Zobrazit na webu ↗</a>${next ? ` · další termín ${fmtD(next.date)}` : x.cur ? ' · žádný nadcházející termín v programu' : ''}</p>
+  return `<h2>${h(x.t)}</h2><p class="note sub">${x.cur ? 'Aktuální repertoár' : 'Archiv'} · <a href="../inscenace/${h(x.s)}" target="_blank" rel="noopener">Zobrazit na webu ↗</a>${next ? ` · další termín ${fmtD(next.date)}` : x.cur ? ' · žádný nadcházející termín v programu' : ''}</p>
 <div class="fg">
 <label class="chk" style="font-weight:600"><input type="checkbox" data-k="cur"${x.cur ? ' checked' : ''}> V aktuálním repertoáru <span class="note" style="font-weight:400">(vypnutím se přesune do archivu)</span></label>
 <div class="g2">${fld('Název', 't', x.t)}${fld('Podtitul', 'sub', x.sub, { hint: 'nepovinné' })}</div>
