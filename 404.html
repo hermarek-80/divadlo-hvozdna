@@ -164,7 +164,7 @@ textarea{height:110px;padding:12px}
 <div class="nwl" id="nwTop"></div>
 <div class="nwl" id="nwRest" hidden></div>
 <button class="btn ghost nwmore" type="button" id="nwBtn" aria-expanded="false" aria-controls="nwRest">Zobrazit další novinky</button>
-<div class="nlb"><div><h3>Novinky e-mailem</h3><p>Novinky z našeho divadla vám rádi budeme posílat e-mailem. Maximálně 2× měsíčně.</p></div><form id="nl" class="field" method="post" action="https://app.smartemailing.cz/public/web-forms-v2/display-form/3856-8otblqb8m45howbswgifr7aem137feizxwfwy0f386s5mgyrx5d0k3632wbhvx9xj29m3uo1a9jiwxcbv289nofa4ujbqr2e6mlr" target="seif"><label for="nlm">Váš e-mail</label><div style="display:flex;gap:8px"><input id="nlm" name="fields[df_emailaddress]" type="email" required autocomplete="email" placeholder="jmeno@email.cz"><button class="btn ghost" type="submit">Odebírat</button></div><input type="hidden" name="referrer" id="nlref"><input type="hidden" name="sessionid" value=""><input type="hidden" name="sessionUid" value=""><input type="hidden" name="_do" value="webFormHtmlRenderer-webFormForm-submit"><span class="note" style="font-size:13px">Odhlásit se můžete kdykoli. <a href="#gdpr">Ochrana osobních údajů</a></span><span class="note" id="nlok" hidden role="status" style="color:var(--ink)">Děkujeme! Vaši adresu jsme přidali mezi odběratele novinek.</span></form><iframe name="seif" title="Odeslání přihlášky k novinkám" hidden style="display:none"></iframe></div>
+<div class="nlb"><div><h3>Novinky e-mailem</h3><p>Novinky z našeho divadla vám rádi budeme posílat e-mailem. Maximálně 2× měsíčně.</p></div><form id="nl" class="field" method="post" action="https://app.smartemailing.cz/public/web-forms-v2/display-form/3856-8otblqb8m45howbswgifr7aem137feizxwfwy0f386s5mgyrx5d0k3632wbhvx9xj29m3uo1a9jiwxcbv289nofa4ujbqr2e6mlr" target="seif"><label for="nlm">Váš e-mail</label><div style="display:flex;gap:8px"><input id="nlm" name="fields[df_emailaddress]" type="email" required autocomplete="email" placeholder="jmeno@email.cz"><button class="btn ghost" type="submit">Odebírat</button></div><input type="hidden" name="referrer" id="nlref"><input type="hidden" name="sessionid" value=""><input type="hidden" name="sessionUid" value=""><input type="hidden" name="_do" value="webFormHtmlRenderer-webFormForm-submit"><span class="note" style="font-size:13px">Odhlásit se můžete kdykoli. <a href="#gdpr">Ochrana osobních údajů</a></span><span class="note" id="nlok" hidden role="status" style="color:var(--ink)">Děkujeme! Zkontrolujte e-mailovou schránku a nezapomeňte potvrdit vaši adresu.</span></form><iframe name="seif" title="Odeslání přihlášky k novinkám" hidden style="display:none"></iframe></div>
 </div>
 
 <div class="wrap duo" style="padding-bottom:clamp(36px,5vw,72px)">
@@ -565,6 +565,13 @@ textarea{height:110px;padding:12px}
 </section>
 
 <!-- JEDNODUCHÉ STRÁNKY -->
+<section class="view" id="v-odber"><div class="wrap" style="padding-block:clamp(56px,9vw,120px);max-width:760px">
+<span class="note">Novinky e-mailem</span>
+<h1 style="font-size:clamp(40px,6vw,72px);margin:6px 0 20px">Odběr je potvrzený</h1>
+<p style="font-size:clamp(17px,1.6vw,20px);color:var(--ink2);margin:0 0 12px">Děkujeme! Od teď vám budeme posílat novinky z Divadla Hvozdná: nové inscenace, termíny představení a akce v divadle.</p>
+<p style="font-size:clamp(17px,1.6vw,20px);color:var(--ink2);margin:0 0 32px">Píšeme maximálně 2× měsíčně a odhlásit se můžete kdykoli odkazem v každém e-mailu.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#program">Program divadla</a><a class="btn ghost" href="#uvod">Na úvodní stránku</a></div>
+</div></section>
 <section class="view" id="v-gdpr"><div class="wrap gdpr" style="padding-block:clamp(28px,4vw,56px);max-width:860px">
 <h1 style="font-size:clamp(40px,5vw,60px);margin-bottom:12px">Ochrana osobních údajů</h1>
 <p class="note">Platné od 1. 1. 2027</p>
@@ -683,7 +690,7 @@ function renderNews(){const ns=C.news.filter(n=>!n.hidden).sort((a,b)=>b.date.lo
  const art=n=>`<article class="nw">${n.img?`<button type="button" class="ph nwp" data-full="${safeUrl(n.img)}" aria-label="Zvětšit plakát: ${esc(n.title)}"><img src="${safeUrl(n.img)}" alt="" loading="lazy"></button>`:'<span></span>'}<div class="nwb"><time class="note">${fmtD(n.date,true).replace(/^\S+ /,'')}</time><h3>${esc(n.title)}</h3><div class="nwt">${n.html||''}</div></div></article>`;
  $('#nwTop').innerHTML=ns.slice(0,3).map(art).join('');$('#nwRest').innerHTML=ns.slice(3).map(art).join('');
  const b=$('#nwBtn');b.hidden=ns.length<=3;b.dataset.n=ns.length-3;b.textContent=`Zobrazit další novinky (${ns.length-3})`}
-const TT={uvod:'',program:'Program',repertoar:'Repertoár',archiv:'Archiv inscenací',historie:'Historie',pronajem:'Pronájem sálu',krouzek:'Dětský kroužek',kontakt:'Kontakt',vanoce:'Vánoce v divadle',gdpr:'Ochrana osobních údajů',rezervace:'Rezervace',galerie:'Galerie'};const DEF_T=document.title,DEF_D=document.querySelector('meta[name=description]').content;
+const TT={uvod:'',program:'Program',repertoar:'Repertoár',archiv:'Archiv inscenací',historie:'Historie',pronajem:'Pronájem sálu',krouzek:'Dětský kroužek',kontakt:'Kontakt',vanoce:'Vánoce v divadle',gdpr:'Ochrana osobních údajů',odber:'Odběr potvrzen',rezervace:'Rezervace',galerie:'Galerie'};const DEF_T=document.title,DEF_D=document.querySelector('meta[name=description]').content;
 function setMeta(v,h){let ti='',de='';if(v==='hd'){const s=[...REP,...HR].find(x=>'h-'+x.s===h);if(s){ti=s.t;de=(s.lead&&s.lead[0]||'').slice(0,155)}}else if(v==='repertoar')ti=h==='archiv'?TT.archiv:TT.repertoar;else ti=TT[v]||'';
  document.title=ti?ti+' – Divadlo Hvozdná':DEF_T;document.querySelector('meta[name=description]').content=de||DEF_D;
  const c=document.querySelector('link[rel=canonical]');if(c)c.href='https://www.divadlohvozdna.cz/'+(v==='uvod'?'':keyToPath(h)||'');trackPage()}
@@ -746,12 +753,12 @@ const pfT0=Date.now();$('#pf').onsubmit=async e=>{e.preventDefault();const o=$('
  catch(x){o.textContent='Poptávku se nepodařilo odeslat. Zavolejte nám prosím na +420 604 296 127.';o.style.color='#e07a6a';o.hidden=false}
  b.disabled=false;b.textContent='Odeslat poptávku'};
 /* router */
-const views=['historie','vanoce','uvod','program','repertoar','archiv','gdpr','pronajem','kontakt','krouzek','galerie'];
+const views=['odber','historie','vanoce','uvod','program','repertoar','archiv','gdpr','pronajem','kontakt','krouzek','galerie'];
 const BASE=(document.querySelector('base')||{}).getAttribute?.('href')||'/';
-const PAGES={program:'program',repertoar:'repertoar',archiv:'archiv',historie:'historie',pronajem:'pronajem',kontakt:'kontakt',krouzek:'krouzek',vanoce:'vanoce',galerie:'galerie',gdpr:'ochrana-osobnich-udaju'};
+const PAGES={program:'program',repertoar:'repertoar',archiv:'archiv',historie:'historie',pronajem:'pronajem',kontakt:'kontakt',krouzek:'krouzek',vanoce:'vanoce',galerie:'galerie',gdpr:'ochrana-osobnich-udaju',odber:'odber-potvrzen'};
 const keyToPath=k=>{if(!k||k==='uvod')return '';if(k.startsWith('h-'))return 'inscenace/'+k.slice(2);if(k.startsWith('rezervace-'))return 'rezervace/'+k.slice(10);if(k==='rezervace')return 'rezervace';if(k==='sekal'||k==='pirati')return 'inscenace/'+k;if(k==='hrali')return 'archiv';return PAGES[k]||null};
 const isRouteKey=k=>keyToPath(k)!==null;
-const pathToKey=p=>{p=p.replace(/\/+$/,'');if(!p)return '';let m;if(m=p.match(/^inscenace\/([\w-]+)$/))return 'h-'+m[1];if(m=p.match(/^rezervace\/([\w-]+)$/))return 'rezervace-'+m[1];if(p==='ochrana-osobnich-udaju')return 'gdpr';return p};
+const pathToKey=p=>{p=p.replace(/\/+$/,'');if(!p)return '';let m;if(m=p.match(/^inscenace\/([\w-]+)$/))return 'h-'+m[1];if(m=p.match(/^rezervace\/([\w-]+)$/))return 'rezervace-'+m[1];if(p==='ochrana-osobnich-udaju')return 'gdpr';if(p==='odber-potvrzen')return 'odber';return p};
 const curKey=()=>{let p=decodeURI(location.pathname);p=p.startsWith(BASE)?p.slice(BASE.length):p.replace(/^\//,'');if(p==='index.html'||p==='index.php')p='';return pathToKey(p)};
 const hrefFor=k=>BASE+keyToPath(k);
 function linkFix(root){root.querySelectorAll('a[href^="#"]').forEach(a=>{const k=a.getAttribute('href').slice(1);if(isRouteKey(k)){a.dataset.r=k==='hrali'?'archiv':k;a.setAttribute('href',hrefFor(k))}})}

@@ -31,9 +31,10 @@ $pages = [
     'galerie' => ['Galerie', ''],
     'ochrana-osobnich-udaju' => ['Ochrana osobních údajů', ''],
     'rezervace' => ['Rezervace', ''],
+    'odber-potvrzen' => ['Odběr potvrzen', ''],
 ];
 
-$title = ''; $desc = ''; $img = ''; $found = true; $noindex = ($path === 'rezervace');
+$title = ''; $desc = ''; $img = ''; $found = true; $noindex = ($path === 'rezervace' || $path === 'odber-potvrzen');
 if (isset($pages[$path])) {
     [$title, $desc] = $pages[$path];
 } elseif (preg_match('~^inscenace/([a-z0-9\-]+)$~', $path, $m)) {
