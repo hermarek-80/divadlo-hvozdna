@@ -438,6 +438,7 @@ function vSettings() {
   $('#main').innerHTML = `<section class="panel" style="max-width:760px" id="ed"><h2 style="margin-top:0">Měření návštěvnosti</h2>
 <p class="note" style="margin-top:0">Když vyplníte některý kód, zobrazí se návštěvníkům lišta se souhlasem s cookies a měření se spustí jen po jejich souhlasu. Prázdné pole = měření vypnuté.</p>
 <div class="fg">${fld('Google Analytics 4 – ID měření', 'ga4', s.ga4, { hint: 'najdete v Google Analytics → Správce → Datové proudy', ph: 'G-XXXXXXXXXX' })}
+${fld('Google Tag Manager – ID kontejneru', 'gtm', s.gtm, { hint: 'GA4 a další značky se pak nastavují v Tag Manageru', ph: 'GTM-XXXXXXX' })}
 ${fld('Meta (Facebook) Pixel – ID', 'metaPixel', s.metaPixel, { hint: 'jen pokud budete inzerovat na Facebooku/Instagramu', ph: '123456789012345' })}
 <p class="err" id="sErr" hidden></p></div>
 <h2 style="margin:32px 0 6px">Formuláře</h2><div class="fg">${fld('E-mail pro poptávky pronájmu', 'rentalEmail', s.rentalEmail || '', { type: 'text', hint: 'prázdné = vjonasek@seznam.cz', ph: 'vjonasek@seznam.cz' })}${fld('E-mail pro objednávky představení (zájezdy)', 'tourEmail', s.tourEmail || '', { type: 'text', hint: 'prázdné = info@divadlohvozdna.cz', ph: 'info@divadlohvozdna.cz' })}</div></section>`;
@@ -445,6 +446,7 @@ ${fld('Meta (Facebook) Pixel – ID', 'metaPixel', s.metaPixel, { hint: 'jen pok
     const bad = [];
     if (s.ga4 && !/^G-[A-Z0-9]{4,15}$/i.test(s.ga4.trim())) bad.push('ID Google Analytics má tvar G-XXXXXXXXXX');
     if (s.metaPixel && !/^\d{8,20}$/.test(s.metaPixel.trim())) bad.push('ID Meta Pixelu obsahuje jen číslice');
+    s.gtm = (s.gtm || '').trim().toUpperCase(); if (s.gtm && !/^GTM-[A-Z0-9]{4,12}$/.test(s.gtm)) bad.push('ID Tag Manageru má tvar GTM-XXXXXXX');
     s.ga4 = s.ga4.trim(); s.metaPixel = s.metaPixel.trim();
     $('#sErr').textContent = bad.join('. '); $('#sErr').hidden = !bad.length;
   });

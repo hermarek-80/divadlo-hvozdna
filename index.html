@@ -585,7 +585,7 @@ textarea{height:110px;padding:12px}
 <li><b>Prodej vstupenek přes externí služby</b> (např. ProLístky): údaje zpracovává provozovatel dané služby podle svých podmínek.</li>
 </ul>
 <h2>Cookies a měření návštěvnosti</h2>
-<p>Web používá jen nezbytné technické ukládání (např. zapamatování světlého či tmavého vzhledu). Měřicí nástroje (Google Analytics, Meta Pixel) se spustí jen tehdy, když s tím souhlasíte v liště o cookies. Souhlas můžete kdykoli změnit odkazem <button type="button" class="lnk" data-ck>Nastavení cookies</button> v patičce webu.</p>
+<p>Web používá jen nezbytné technické ukládání (např. zapamatování světlého či tmavého vzhledu). Měřicí nástroje (Google Tag Manager, Google Analytics, Meta Pixel) se spustí jen tehdy, když s tím souhlasíte v liště o cookies. Souhlas můžete kdykoli změnit odkazem <button type="button" class="lnk" data-ck>Nastavení cookies</button> v patičce webu.</p>
 <p>Videa ze záznamů se přehrávají ze služby Vimeo v režimu bez sledování. Písmo webu se načítá ze služby Google Fonts.</p>
 <h2>Komu údaje předáváme</h2>
 <p>Údaje nikomu neprodáváme. Zpracovávají je jen pověření členové spolku a poskytovatel webhostingu. Při měření návštěvnosti (jen se souhlasem) také Google a Meta.</p>
@@ -777,13 +777,15 @@ nbFix(document.body);linkFix(document);let nbT;new MutationObserver(()=>{clearTi
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hz]');if(!b)return;document.getElementById(b.dataset.hz)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(isRouteKey(k))go(k,true)});let TRK={ga:'',px:''},ckState=null,trkOn=false;
 try{ckState=JSON.parse(localStorage.getItem('ck')||'null')}catch(e){}
-function initTracking(s){TRK={ga:/^G-[A-Z0-9]{4,15}$/.test(s.ga4||'')?s.ga4:'',px:/^\d{8,20}$/.test(s.metaPixel||'')?s.metaPixel:''};
+function initTracking(s){TRK={gtm:/^GTM-[A-Z0-9]{4,12}$/.test(s.gtm||'')?s.gtm:'GTM-542XZDPC',ga:/^G-[A-Z0-9]{4,15}$/.test(s.ga4||'')?s.ga4:'',px:/^\d{8,20}$/.test(s.metaPixel||'')?s.metaPixel:''};
  if(ckState)applyConsent();else $('#ck').hidden=false}
 function applyConsent(){if(!ckState||!ckState.stat||trkOn)return;trkOn=true;
+ window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'granted',ad_storage:ckState.mkt?'granted':'denied',ad_user_data:ckState.mkt?'granted':'denied',ad_personalization:ckState.mkt?'granted':'denied'});
+ if(TRK.gtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtm.js?id='+TRK.gtm;document.head.append(g)}
  if(TRK.ga){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+TRK.ga;document.head.append(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',TRK.ga,{anonymize_ip:true,send_page_view:false})}
  if(TRK.px&&ckState.mkt){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',TRK.px)}
  trackPage()}
-function trackPage(){if(!trkOn)return;if(window.gtag&&TRK.ga)gtag('event','page_view',{page_title:document.title,page_location:location.href});if(window.fbq&&ckState&&ckState.mkt)fbq('track','PageView')}
+function trackPage(){if(!trkOn)return;if(TRK.gtm)dataLayer.push({event:'spa_page_view',page_title:document.title,page_location:location.href,page_path:location.pathname});if(window.gtag&&TRK.ga)gtag('event','page_view',{page_title:document.title,page_location:location.href});if(window.fbq&&ckState&&ckState.mkt)fbq('track','PageView')}
 function saveCk(stat,mkt){const had=trkOn;ckState={stat,mkt,t:Date.now()};try{localStorage.setItem('ck',JSON.stringify(ckState))}catch(e){}$('#ck').hidden=true;if(had&&!stat){location.reload();return}applyConsent()}
 $('#ckAll').onclick=()=>saveCk(true,true);$('#ckNec').onclick=()=>saveCk(false,false);
 $('#ckSet').onclick=()=>{$('#ckStat').checked=!!(ckState&&ckState.stat);$('#ckMkt').checked=!!(ckState&&ckState.mkt);$('#ckMore').hidden=!$('#ckMore').hidden};$('#ckSave').onclick=()=>saveCk($('#ckStat').checked,$('#ckMkt').checked);

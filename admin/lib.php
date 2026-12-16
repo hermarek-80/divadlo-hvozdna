@@ -231,6 +231,8 @@ function clean_content($c): array {
     $ga = strtoupper(s($st['ga4'] ?? '', 20));
     $px = s($st['metaPixel'] ?? '', 20);
     $out['settings'] = ['ga4' => preg_match('/^G-[A-Z0-9]{4,15}$/', $ga) ? $ga : '', 'metaPixel' => preg_match('/^\d{8,20}$/', $px) ? $px : ''];
+    $gt = strtoupper(s($st['gtm'] ?? '', 20));
+    $out['settings']['gtm'] = preg_match('/^GTM-[A-Z0-9]{4,12}$/', $gt) ? $gt : '';
     $re = s($st['rentalEmail'] ?? '', 120);
     $out['settings']['rentalEmail'] = filter_var($re, FILTER_VALIDATE_EMAIL) ? $re : '';
     $te = s($st['tourEmail'] ?? '', 120);
