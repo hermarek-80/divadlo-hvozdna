@@ -213,7 +213,7 @@ function clean_content($c): array {
         }
         $vid = [];
         foreach (array_slice((array)($h['video'] ?? []), 0, 12) as $x) {
-            if (is_array($x) && preg_match('/^\d{5,12}$/', (string)($x[0] ?? ''))) $vid[] = [(string)$x[0], s($x[1] ?? '', 120)];
+            if (is_array($x) && preg_match('/^(\d{5,12}|yt:[A-Za-z0-9_-]{11})$/', (string)($x[0] ?? ''))) $vid[] = [(string)$x[0], s($x[1] ?? '', 120)];
         }
         $rep = $h['rep'] ?? null;
         $out['shows'][] = [

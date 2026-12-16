@@ -290,7 +290,7 @@ ${b.facts.length < 4 ? '<div><button class="btn ghost sm" type="button" id="addF
 const slugify = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
 const linesToPairs = v => v.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(.*?)\s*(?::|\s[–-]\s)\s*(.+)$/); return m ? [m[1].trim(), m[2].trim()] : ['', l]; });
 const pairsToLines = a => (a || []).map(([r, n]) => r ? `${r}: ${n}` : n).join('\n');
-const vimeoId = s => (String(s).match(/(?:vimeo\.com\/(?:video\/)?|^)(\d{5,12})/) || [])[1] || '';
+const vimeoId = s => { s = String(s).trim(); const y = s.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/) || s.match(/^yt:([A-Za-z0-9_-]{11})$/); if (y) return 'yt:' + y[1]; return (s.match(/(?:vimeo\.com\/(?:video\/)?|^)(\d{5,12})/) || [])[1] || ''; };
 function vShows() {
   const cur = C.shows.find(x => x.s === sel.shows) || null;
   if (cur && !cur.hero && cur.ph[0]) cur.hero = cur.ph[0];
@@ -381,7 +381,7 @@ ${imgField('Úvodní fotka', x, 'hero', 'pos', { max: 2400, hint: 'když chybí,
 <label class="f"><span>Tvůrci <small>Funkce: Jméno, např. Režie: Jan Holcman</small></span><textarea data-f="crew" style="min-height:140px">${h(pairsToLines(x.crew))}</textarea></label>
 <label class="f"><span>Další údaje v boxu <small>např. Délka: 120 min, Vstupné: 200 Kč</small></span><textarea data-f="meta" style="min-height:70px">${h(pairsToLines(x.meta))}</textarea></label>
 <label class="f"><span>Přehlídky a ocenění <small>řádek: Název | popis | odkaz na recenzi (nepovinně)</small></span><textarea data-f="aw" style="min-height:70px">${h((x.aw || []).map(a => a.filter((v, i) => i < 2 || v).join(' | ')).join('\n'))}</textarea></label>
-<label class="f"><span>Záznamy z Vimea <small>řádek: odkaz na video | popisek (nepovinně)</small></span><textarea data-f="video" style="min-height:60px" placeholder="https://vimeo.com/1254180662">${h((x.video || []).map(([id, l]) => `https://vimeo.com/${id}${l ? ' | ' + l : ''}`).join('\n'))}</textarea></label>
+<label class="f"><span>Záznamy (Vimeo nebo YouTube) <small>řádek: odkaz na video | popisek (nepovinně)</small></span><textarea data-f="video" style="min-height:60px" placeholder="https://vimeo.com/1254180662">${h((x.video || []).map(([id, l]) => `${/^yt:/.test(id) ? 'https://youtu.be/' + id.slice(3) : 'https://vimeo.com/' + id}${l ? ' | ' + l : ''}`).join('\n'))}</textarea></label>
 <fieldset><legend>Fotogalerie (${x.ph.length})</legend>
 <div class="gal" id="gal">${x.ph.map((u, i) => `<div class="gi${u === (x.hero || x.ph[0]) ? ' hero' : ''}"><img src="${h(src(u))}" alt="" loading="lazy"><div class="ga"><button type="button" data-gi="${i}" data-ga="l" aria-label="Posunout dopředu">←</button><button type="button" data-gi="${i}" data-ga="r" aria-label="Posunout dozadu">→</button><button type="button" data-gi="${i}" data-ga="h" title="Použít jako úvodní fotku">★</button><button type="button" data-gi="${i}" data-ga="x" aria-label="Odebrat">×</button></div></div>`).join('')}</div>
 <div class="row" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="btn ghost sm" style="cursor:pointer">+ Přidat fotky<input type="file" id="galIn" accept="image/jpeg,image/png,image/webp" multiple hidden></label><span class="note" id="galSt">Můžete vybrat víc fotek najednou, nebo je sem přetáhnout. ★ = úvodní fotka.</span></div>
