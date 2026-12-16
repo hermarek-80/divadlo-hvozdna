@@ -164,7 +164,7 @@ textarea{height:110px;padding:12px}
 <div class="nwl" id="nwTop"></div>
 <div class="nwl" id="nwRest" hidden></div>
 <button class="btn ghost nwmore" type="button" id="nwBtn" aria-expanded="false" aria-controls="nwRest">Zobrazit další novinky</button>
-<div class="nlb"><div><h3>Novinky e-mailem</h3><p>Novinky z našeho divadla vám rádi budeme posílat e-mailem. Maximálně 2× měsíčně.</p></div><form id="nl" class="field"><label for="nlm">Váš e-mail</label><div style="display:flex;gap:8px"><input id="nlm" type="email" required placeholder="jmeno@email.cz"><button class="btn ghost" type="submit">Odebírat</button></div><span class="note" id="nlok" hidden>Díky, v ostrém provozu by teď přišel potvrzovací e-mail.</span></form></div>
+<div class="nlb"><div><h3>Novinky e-mailem</h3><p>Novinky z našeho divadla vám rádi budeme posílat e-mailem. Maximálně 2× měsíčně.</p></div><form id="nl" class="field" method="post" action="https://app.smartemailing.cz/public/web-forms-v2/display-form/3856-8otblqb8m45howbswgifr7aem137feizxwfwy0f386s5mgyrx5d0k3632wbhvx9xj29m3uo1a9jiwxcbv289nofa4ujbqr2e6mlr" target="seif"><label for="nlm">Váš e-mail</label><div style="display:flex;gap:8px"><input id="nlm" name="fields[df_emailaddress]" type="email" required autocomplete="email" placeholder="jmeno@email.cz"><button class="btn ghost" type="submit">Odebírat</button></div><input type="hidden" name="referrer" id="nlref"><input type="hidden" name="sessionid" value=""><input type="hidden" name="sessionUid" value=""><input type="hidden" name="_do" value="webFormHtmlRenderer-webFormForm-submit"><span class="note" style="font-size:13px">Odhlásit se můžete kdykoli. <a href="#gdpr">Ochrana osobních údajů</a></span><span class="note" id="nlok" hidden role="status" style="color:var(--ink)">Děkujeme! Vaši adresu jsme přidali mezi odběratele novinek.</span></form><iframe name="seif" title="Odeslání přihlášky k novinkám" hidden style="display:none"></iframe></div>
 </div>
 
 <div class="wrap duo" style="padding-bottom:clamp(36px,5vw,72px)">
@@ -574,7 +574,7 @@ textarea{height:110px;padding:12px}
 <ul>
 <li><b>Nákup vstupenek</b> probíhá v systému ProLístky (prolistky.cz). Údaje, které při nákupu vyplníte, zpracovává provozovatel ProLístků podle svých zásad ochrany osobních údajů.</li>
 <li><b>Poptávka pronájmu sálu</b>: kontakt a údaje o akci. Slouží k vyřízení poptávky a případně k uzavření smlouvy. Bez uzavření smlouvy je mažeme do 6 měsíců, jinak je uchováváme po dobu vyžadovanou zákonem.</li>
-<li><b>Novinky e-mailem</b>: e-mailová adresa, na základě vašeho souhlasu. Odhlásit se můžete kdykoli odkazem v každém e-mailu nebo napsáním na náš e-mail; adresu pak smažeme.</li>
+<li><b>Novinky e-mailem</b>: e-mailová adresa, na základě vašeho souhlasu. Rozesílku zajišťuje služba SmartEmailing (SmartSelling a.s.), která adresu zpracovává naším jménem. Odhlásit se můžete kdykoli odkazem v každém e-mailu nebo napsáním na náš e-mail; adresu pak smažeme.</li>
 <li><b>Prodej vstupenek přes externí služby</b> (např. ProLístky): údaje zpracovává provozovatel dané služby podle svých podmínek.</li>
 </ul>
 <h2>Cookies a měření návštěvnosti</h2>
@@ -733,7 +733,7 @@ $('#people').innerHTML=[['Předseda','Jakub Henzelý','+420 776 721 361','jakub.
 $('#albums').innerHTML=[['Je třeba zabít Sekala','2026','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/sekal-1.webp) center/cover'],['Piráti a Lumie','2026','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/pirati-3424.webp) center/cover'],['Osm žen','2025','linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8)),url(assets/osm-5.webp) center/cover'],['Vyšetřování ztráty třídní knihy','2026','#2B3A2A'],['Je naprosto nezbytné','2025','#2D2A44'],['Gin Game','2023','#3A2E24'],['Kocour v botách','2020','#43361A'],['Kupéčko','2020','#24363F']].map(([t,m,c])=>`<a class="card" href="#galerie" style="text-decoration:none"><div class="poster" style="aspect-ratio:3/2;border-radius:0;background:${c}"><small></small><b style="font-size:24px">${t}</b></div><div class="bd"><span class="note">${m}</span></div></a>`).join('');
 /* sál */
 
-$('#nl').onsubmit=e=>{e.preventDefault();$('#nlok').hidden=false};
+$('#nl').onsubmit=e=>{const f=e.target,m=$('#nlm');if(!m.value.trim()){e.preventDefault();return}$('#nlref').value=location.href;setTimeout(()=>{$('#nlok').hidden=false;m.value='';f.querySelector('button').disabled=true},50)};
 let ordT0=0,ordShow='';
 document.addEventListener('click',e=>{if(!e.target.closest('[data-order]'))return;ordShow=($('#hdTitle')?.innerText||'').replace(/\s+/g,' ').trim();$('#odT').textContent=ordShow;$('#ook').hidden=true;ordT0=Date.now();$('#odlg').showModal();setTimeout(()=>$('#ow').focus(),50)});
 $('#odx').onclick=()=>$('#odlg').close();$('#odlg').addEventListener('click',e=>{if(e.target.id==='odlg')$('#odlg').close()});
