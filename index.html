@@ -777,7 +777,7 @@ nbFix(document.body);linkFix(document);let nbT;new MutationObserver(()=>{clearTi
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hz]');if(!b)return;document.getElementById(b.dataset.hz)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(isRouteKey(k))go(k,true)});let TRK={ga:'',px:''},ckState=null,trkOn=false;
 try{ckState=JSON.parse(localStorage.getItem('ck')||'null')}catch(e){}
-function initTracking(s){TRK={gtm:/^GTM-[A-Z0-9]{4,12}$/.test(s.gtm||'')?s.gtm:'GTM-542XZDPC',ga:/^G-[A-Z0-9]{4,15}$/.test(s.ga4||'')?s.ga4:'',px:/^\d{8,20}$/.test(s.metaPixel||'')?s.metaPixel:''};
+function initTracking(s){TRK={gtm:/^GTM-[A-Z0-9]{4,12}$/.test(s.gtm||'')?s.gtm:'',ga:/^G-[A-Z0-9]{4,15}$/.test(s.ga4||'')?s.ga4:'',px:/^\d{8,20}$/.test(s.metaPixel||'')?s.metaPixel:''};
  if(ckState)applyConsent();else $('#ck').hidden=false}
 function applyConsent(){if(!ckState||!ckState.stat||trkOn)return;trkOn=true;
  window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'granted',ad_storage:ckState.mkt?'granted':'denied',ad_user_data:ckState.mkt?'granted':'denied',ad_personalization:ckState.mkt?'granted':'denied'});
